@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#10131c">
+
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -106,7 +105,11 @@ input[type=range]{padding:0;accent-color:#648aff}
 .text-link{display:block;text-align:center;margin-top:14px;background:none;color:#91aaff;font-size:11px;text-decoration:underline;padding:8px;width:100%}
 @media(max-width:360px){.logo{font-size:19px}.nav button{font-size:10px}.palette{gap:8px 6px}.preview-head button{font-size:10px;padding:8px 7px}.option{font-size:9px}}
 </style>
-</head>
+<meta name="theme-color" content="#10131c" data-pwa-app-maker-generated="true"><meta name="mobile-web-app-capable" content="yes" data-pwa-app-maker-generated="true"><meta name="apple-mobile-web-app-capable" content="yes" data-pwa-app-maker-generated="true"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-pwa-app-maker-generated="true"><meta name="apple-mobile-web-app-title" content="App Maker" data-pwa-app-maker-generated="true"><meta name="application-name" content="App Maker" data-pwa-app-maker-generated="true"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%23202431%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22256%22%20font-size%3D%22189%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22Arial%2Csans-serif%22%20fill%3D%22%23ffffff%22%3E%F0%9F%9B%A0%3C%2Ftext%3E%3C%2Fsvg%3E" data-pwa-app-maker-generated="true"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%23202431%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22256%22%20font-size%3D%22189%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22Arial%2Csans-serif%22%20fill%3D%22%23ffffff%22%3E%F0%9F%9B%A0%3C%2Ftext%3E%3C%2Fsvg%3E" data-pwa-app-maker-generated="true"><style id="pwa-app-maker-wrapper" data-pwa-app-maker-generated="true">
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+</style><link rel="manifest" href="./manifest.json"><link rel="icon" sizes="192x192" href="./icon-192.png"><link rel="icon" sizes="512x512" href="./icon-512.png"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"></head>
 <body>
 <div class="app">
 <header class="header">
@@ -1560,5 +1563,18 @@ try{
 }
 
 </script>
-</body>
-</html>
+
+<script id="pwa-app-maker-service-worker">
+(function(){
+ try{
+  if(!("serviceWorker" in navigator))return;
+  window.addEventListener("load",function(){
+   try{
+    navigator.serviceWorker.register("./sw.js",{scope:"./"})
+     .then(function(registration){console.log("PWA готов:",registration.scope);})
+     .catch(function(error){console.warn("Service Worker недоступен:",error);});
+   }catch(error){console.warn("Ошибка регистрации Service Worker:",error);}
+  });
+ }catch(error){console.warn("Service Worker initialization error:",error);}
+})();
+</script></body></html>
