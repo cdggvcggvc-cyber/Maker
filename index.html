@@ -47,6 +47,8 @@ textarea{height:300px;resize:vertical;font-family:monospace;font-size:12px;line-
 .hint{font-size:10px;color:var(--muted);line-height:1.6;margin-top:7px}
 .divider{height:1px;background:#30394a;margin:15px 0}
 .status{font-size:11px;color:#8eafff;margin-top:10px;line-height:1.5;overflow-wrap:anywhere;min-height:14px}
+.status.success{color:#65d6a1}
+.status.warning{color:#f0c46b}
 .icon-area{display:flex;align-items:center;gap:16px}
 .icon-preview{width:96px;height:96px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;border:1px solid #ffffff30;box-shadow:0 6px 25px #0005;color:#fff}
 .icon-preview.circle{border-radius:50%}
@@ -68,9 +70,9 @@ textarea{height:300px;resize:vertical;font-family:monospace;font-size:12px;line-
 input[type=range]{padding:0;accent-color:#648aff}
 .range-value{font-size:11px;color:#8eafff;text-align:right}
 .editor-info{display:flex;justify-content:space-between;color:#8993aa;font-size:10px;margin:8px 1px}
-.editor-buttons{display:flex;gap:8px;margin-bottom:10px}
-.editor-buttons button{flex:1}
-.project{padding:13px 0;border-bottom:1px solid #30394a}
+.editor-buttons{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.editor-buttons button{flex:1;min-width:90px}
+.project{padding:13px 0;border-bottom:1px solid #30394a;cursor:pointer}
 .project:last-child{border:0}
 .project-top{display:flex;gap:11px;align-items:center}
 .project-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;color:white}
@@ -146,6 +148,10 @@ input[type=range]{padding:0;accent-color:#648aff}
   <div class="divider"></div>
   <div class="field"><label class="label" for="fontStyle">Шрифт приложения</label><select id="fontStyle"><option value="original">Как в исходном коде</option><option value="modern">Современный без засечек</option><option value="mono">Игровой / Моноширинный</option></select></div>
   <div class="divider"></div>
+  <div class="field"><label class="label" for="buttonStyle">Стиль кнопок</label><select id="buttonStyle"><option value="original">Как в исходном коде</option><option value="12px">Мягкое скругление (12px)</option><option value="999px">Пилюли / Овальные (999px)</option><option value="4px">Строгие (4px)</option></select><div class="hint">Применяется к button, .btn и полям типа button / submit.</div></div>
+  <div class="divider"></div>
+  <div class="switch-row"><div><strong>Принудительная мобильная адаптация (Mobile-First)</strong><div class="hint">Мобильная ширина контента, удобные кнопки и поля, отключение масштабирования.</div></div><button type="button" class="switch" id="mobileSwitch" aria-label="Принудительная мобильная адаптация"></button></div>
+  <div class="divider"></div>
   <div class="switch-row"><div><strong>Изменять акцентный цвет</strong><div class="hint">Обновляет цвет системной панели и фон манифеста.</div></div><button type="button" class="switch on" id="accentSwitch" aria-label="Акцентный цвет"></button></div>
   <div class="field" style="margin-top:15px"><label class="label" for="accentColor">Акцентный цвет</label><div class="row"><input type="color" id="accentColor" value="#416ef0" style="height:44px;padding:4px"><input id="accentHex" value="#416ef0" maxlength="7"></div></div>
  </div>
@@ -155,7 +161,12 @@ input[type=range]{padding:0;accent-color:#648aff}
 <section class="page" id="page-code">
  <div class="card">
   <h2>01. Исходный HTML-код</h2>
-  <div class="editor-buttons"><button type="button" class="btn small" id="pasteBtn">📋 Вставить</button><button type="button" class="btn small danger" id="clearBtn">🗑 Очистить</button></div>
+  <div class="editor-buttons">
+   <button type="button" class="btn small" id="pasteBtn">📋 Вставить</button>
+   <button type="button" class="btn small" id="loadHtmlBtn">📂 Загрузить .html</button>
+   <button type="button" class="btn small danger" id="clearBtn">🗑 Очистить</button>
+  </div>
+  <input type="file" class="file-input" id="htmlFile" accept=".html,.htm,text/html">
   <textarea id="sourceCode" spellcheck="false" placeholder="Вставь сюда полный HTML-код своего приложения или игры..."></textarea>
   <div class="editor-info"><span id="lineCount">Строк: 0</span><span id="codeSize">Размер: 0 КБ</span></div>
   <div class="status" id="editorStatus"></div>
@@ -184,6 +195,8 @@ input[type=range]{padding:0;accent-color:#648aff}
 <section class="page" id="page-projects">
  <div class="card">
   <div class="row"><h2 style="margin:0">Мои приложения</h2><span class="version" id="projectCount">0 проектов</span></div>
+  <button type="button" class="btn green" id="saveProjectBtn">💾 Сохранить текущий проект в базу</button>
+  <div class="hint">Сохраняются исходный HTML-код и все настройки вкладки «Дизайн». Нажми на карточку проекта, чтобы загрузить его обратно в редактор.</div>
   <div id="projectsList"></div>
  </div>
  <div class="card">
@@ -292,6 +305,8 @@ function saveDraft(){
   symbolSize:$("symbolSize").value,
   native:$("nativeSwitch").classList.contains("on"),
   fontStyle:$("fontStyle").value,
+  buttonStyle:$("buttonStyle").value,
+  mobile:$("mobileSwitch").classList.contains("on"),
   accentEnabled:$("accentSwitch").classList.contains("on"),
   accentColor:$("accentColor").value,
   accentHex:$("accentHex").value,
@@ -316,6 +331,8 @@ function restoreDraft(){
   if(d.symbolSize!==undefined)$("symbolSize").value=d.symbolSize;
   if(typeof d.native==="boolean")$("nativeSwitch").classList.toggle("on",d.native);
   if(typeof d.fontStyle==="string")$("fontStyle").value=d.fontStyle;
+  if(typeof d.buttonStyle==="string")$("buttonStyle").value=d.buttonStyle;
+  if(typeof d.mobile==="boolean")$("mobileSwitch").classList.toggle("on",d.mobile);
   if(typeof d.accentEnabled==="boolean")$("accentSwitch").classList.toggle("on",d.accentEnabled);
   if(typeof d.accentColor==="string")$("accentColor").value=d.accentColor;
   if(typeof d.accentHex==="string")$("accentHex").value=d.accentHex;
@@ -414,6 +431,7 @@ function toggleSwitch(button){
  return button.classList.contains("on");
 }
 $("nativeSwitch").onclick=()=>toggleSwitch($("nativeSwitch"));
+$("mobileSwitch").onclick=()=>toggleSwitch($("mobileSwitch"));
 $("accentSwitch").onclick=()=>toggleSwitch($("accentSwitch"));
 
 $("accentColor").addEventListener("input",()=>{
@@ -425,7 +443,7 @@ $("accentHex").addEventListener("input",()=>{
  if(/^#[0-9a-fA-F]{6}$/.test(value))$("accentColor").value=value;
  saveDraft();
 });
-["orientation","fontStyle"].forEach(id=>$(id).addEventListener("change",saveDraft));
+["orientation","fontStyle","buttonStyle"].forEach(id=>$(id).addEventListener("change",saveDraft));
 
 function getSettings(){
  const packageName=transliterate($("packageName").value)||"my-app";
@@ -441,6 +459,8 @@ function getSettings(){
   symbolSize:Number($("symbolSize").value),
   native:$("nativeSwitch").classList.contains("on"),
   font:$("fontStyle").value,
+  buttonStyle:$("buttonStyle").value,
+  mobile:$("mobileSwitch").classList.contains("on"),
   accentEnabled,
   accent:accentEnabled?$("accentColor").value:"#416ef0"
  };
@@ -457,6 +477,53 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
  }
  if(settings.font==="modern")css+="html,body{font-family:Arial,Helvetica,sans-serif!important}";
  if(settings.font==="mono")css+="html,body{font-family:Consolas,Monaco,monospace!important}";
+
+ if(settings.buttonStyle&&settings.buttonStyle!=="original"){
+  const radius=settings.buttonStyle;
+  css+=`
+button,.btn,input[type="button"],input[type="submit"]{border-radius:${radius}!important}
+`;
+ }
+
+ if(settings.mobile){
+  css+=`
+html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+.pwa-mobile-wrapper{
+ width:100%;
+ max-width:100%;
+ min-height:100vh;
+ min-height:100svh;
+ margin-left:auto;
+ margin-right:auto;
+ overflow-wrap:anywhere;
+ word-wrap:break-word;
+}
+.pwa-mobile-wrapper img,
+.pwa-mobile-wrapper video,
+.pwa-mobile-wrapper canvas,
+.pwa-mobile-wrapper iframe{
+ max-width:100%;
+}
+.pwa-mobile-wrapper input,
+.pwa-mobile-wrapper textarea,
+.pwa-mobile-wrapper select{
+ max-width:100%;
+ min-height:48px;
+ font-size:16px;
+}
+.pwa-mobile-wrapper button,
+.pwa-mobile-wrapper .btn,
+.pwa-mobile-wrapper input[type="button"],
+.pwa-mobile-wrapper input[type="submit"]{
+ min-height:48px;
+ touch-action:manipulation;
+}
+.pwa-mobile-wrapper table{
+ max-width:100%;
+}
+`;
+ }
  return css;
 }
 
@@ -483,6 +550,30 @@ function injectHead(html,additions){
  return "<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"UTF-8\">"+additions+"</head><body>"+html+"</body></html>";
 }
 
+function setMobileViewport(html,enabled){
+ if(!enabled)return html;
+ const viewport='<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">';
+ const regex=/<meta\b(?=[^>]*\bname\s*=\s*["']viewport["'])[^>]*>/gi;
+ if(regex.test(html)){
+  regex.lastIndex=0;
+  return html.replace(regex,viewport);
+ }
+ return injectHead(html,viewport);
+}
+
+function wrapMobileContent(html,enabled){
+ if(!enabled)return html;
+ const bodyOpen=/<body\b[^>]*>/i;
+ const match=bodyOpen.exec(html);
+ if(!match)return html;
+ const start=match.index+match[0].length;
+ const closeIndex=html.toLowerCase().lastIndexOf("</body>");
+ if(closeIndex<start)return html;
+ const content=html.slice(start,closeIndex);
+ if(/class\s*=\s*["'][^"']*\bpwa-mobile-wrapper\b/i.test(content))return html;
+ return html.slice(0,start)+'<div class="pwa-mobile-wrapper">'+content+'</div>'+html.slice(closeIndex);
+}
+
 function makeSVG(settings){
  const color=COLORS.find(c=>c.value===settings.background);
  const defs=color&&color.a?`<linearGradient id="g"><stop stop-color="${color.a}"/><stop offset="1" stop-color="${color.b}"/></linearGradient>`:"";
@@ -502,6 +593,7 @@ function buildHtml(settings){
  const source=$("sourceCode").value.trim();
  if(!source){toast("Сначала вставь исходный HTML-код");return null;}
  let html=removeOldPwaLinks(source);
+ html=setMobileViewport(html,settings.mobile);
  const svg=encodeURIComponent(makeSVG(settings));
  const additions=`
 <meta name="theme-color" content="${settings.accent}">
@@ -514,7 +606,9 @@ function buildHtml(settings){
 <link rel="apple-touch-icon" href="data:image/svg+xml,${svg}">
 <style id="pwa-app-maker-wrapper">${makeWrapperCSS(settings)}</style>
 `;
- return injectHead(html,additions);
+ html=injectHead(html,additions);
+ html=wrapMobileContent(html,settings.mobile);
+ return html;
 }
 
 function buildPwaIndex(settings){
@@ -523,14 +617,13 @@ function buildPwaIndex(settings){
  html=removeOldPwaLinks(html);
  const additions=`
 <meta name="theme-color" content="${settings.accent}">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 `;
  html=injectHead(html,additions);
 
- // Удаляем старую регистрацию SW без буквального закрывающего script-тега в исходном JS.
  const closeScriptTag="<"+"/script>";
  const swPattern=/<script\b[^>]*id=["']pwa-app-maker-service-worker["'][\s\S]*?/gi;
  const swRegex=new RegExp(swPattern.source+closeScriptTag.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
@@ -576,8 +669,8 @@ function makeManifest(settings){
  };
 }
 
-function makeServiceWorker(packageName){
- const cacheName="pwa-"+packageName+"-v1";
+function makeServiceWorker(packageName,buildTimestamp){
+ const cacheName="pwa-"+packageName+"-"+buildTimestamp;
  return `"use strict";
 const CACHE_NAME=${JSON.stringify(cacheName)};
 const APP_FILES=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png"];
@@ -774,12 +867,13 @@ function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 /* ФАЙЛЫ PWA */
 
 async function buildPwaFiles(settings){
+ const buildTimestamp=Date.now();
  const icon192=await createPngIcon(192,settings);
  const icon512=await createPngIcon(512,settings);
  const index=buildPwaIndex(settings);
  if(!index)throw new Error("Не удалось подготовить index.html");
  const manifest=JSON.stringify(makeManifest(settings),null,2);
- const worker=makeServiceWorker(settings.packageName);
+ const worker=makeServiceWorker(settings.packageName,buildTimestamp);
  return[
   {name:"index.html",data:encoder.encode(index),type:"text/html;charset=utf-8"},
   {name:"manifest.json",data:encoder.encode(manifest),type:"application/manifest+json"},
@@ -813,16 +907,27 @@ function saveCurrentProject(code,settings){
  const existing=projects.find(p=>p.packageName===settings.packageName);
  const project={
   id:existing?existing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
-  name:settings.name,packageName:settings.packageName,code,
-  symbol:settings.symbol,background:settings.background,shape:settings.shape,
-  symbolSize:settings.symbolSize,orientation:settings.orientation,
-  native:settings.native,font:settings.font,accent:settings.accent,
-  accentEnabled:settings.accentEnabled,updated:Date.now()
+  name:settings.name,
+  packageName:settings.packageName,
+  code,
+  symbol:settings.symbol,
+  background:settings.background,
+  shape:settings.shape,
+  symbolSize:settings.symbolSize,
+  orientation:settings.orientation,
+  native:settings.native,
+  font:settings.font,
+  buttonStyle:settings.buttonStyle,
+  mobile:settings.mobile,
+  accent:settings.accent,
+  accentEnabled:settings.accentEnabled,
+  updated:Date.now()
  };
  if(existing)Object.assign(existing,project);
  else projects.unshift(project);
- saveProjects();
+ const saved=saveProjects();
  renderProjects();
+ return saved;
 }
 function formatDate(value){
  const date=new Date(value);
@@ -842,6 +947,17 @@ function renderProjects(){
  projects.forEach(project=>{
   const item=document.createElement("div");
   item.className="project";
+  item.setAttribute("role","button");
+  item.setAttribute("tabindex","0");
+  item.setAttribute("aria-label","Загрузить проект "+(project.name||"Без названия"));
+  item.onclick=()=>loadProject(project.id);
+  item.onkeydown=event=>{
+   if(event.key==="Enter"||event.key===" "){
+    event.preventDefault();
+    loadProject(project.id);
+   }
+  };
+
   const top=document.createElement("div");
   top.className="project-top";
   const icon=document.createElement("div");
@@ -866,10 +982,10 @@ function renderProjects(){
   actions.className="project-actions";
   const load=document.createElement("button");
   load.type="button";load.className="btn small primary";load.textContent="Загрузить в редактор";
-  load.onclick=()=>loadProject(project.id);
+  load.onclick=event=>{event.stopPropagation();loadProject(project.id);};
   const remove=document.createElement("button");
   remove.type="button";remove.className="btn small danger";remove.textContent="Удалить";
-  remove.onclick=()=>deleteProject(project.id);
+  remove.onclick=event=>{event.stopPropagation();deleteProject(project.id);};
   actions.append(load,remove);
   item.append(top,actions);
   list.appendChild(item);
@@ -885,11 +1001,13 @@ function loadProject(id){
  $("orientation").value=p.orientation||"portrait";
  $("symbolSize").value=p.symbolSize||50;
  $("fontStyle").value=p.font||"original";
+ $("buttonStyle").value=p.buttonStyle||"original";
  $("accentColor").value=p.accent||"#416ef0";
  $("accentHex").value=p.accent||"#416ef0";
  selectedBackground=p.background||COLORS[0].value;
  selectedShape=p.shape||"square";
  $("nativeSwitch").classList.toggle("on",p.native!==false);
+ $("mobileSwitch").classList.toggle("on",p.mobile===true);
  $("accentSwitch").classList.toggle("on",p.accentEnabled!==false);
  document.querySelectorAll("[data-shape]").forEach(b=>b.classList.toggle("selected",b.dataset.shape===selectedShape));
  renderPalette();updateIcon();updateEditorInfo();saveDraft();
@@ -908,6 +1026,21 @@ $("deleteAllBtn").onclick=()=>{
   projects=[];saveProjects();renderProjects();toast("База проектов очищена");
  });
 };
+
+function saveProjectFromEditor(){
+ const code=$("sourceCode").value.trim();
+ if(!code){
+  toast("Сначала добавь исходный HTML-код на вкладке «Сборка»");
+  showPage("code");
+  return;
+ }
+ const settings=getSettings();
+ if(saveCurrentProject(code,settings)){
+  saveDraft();
+  toast("Проект и все настройки сохранены в базу");
+ }
+}
+$("saveProjectBtn").onclick=saveProjectFromEditor;
 
 function prepareProject(){
  const settings=getSettings();
@@ -955,28 +1088,54 @@ $("rotateBtn").onclick=()=>{
 
 /* РЕДАКТОР */
 
+function updateCodeValidation(){
+ const code=$("sourceCode").value;
+ const hasHtml=/<\/html\s*>/i.test(code);
+ const hasBody=/<\/body\s*>/i.test(code);
+ const status=$("editorStatus");
+
+ if(!code.trim()){
+  status.textContent="";
+  status.className="status";
+  return;
+ }
+
+ if(hasHtml&&hasBody){
+  status.textContent="✓ Код готов к сборке";
+  status.className="status success";
+ }else{
+  const missing=[];
+  if(!hasBody)missing.push("</body>");
+  if(!hasHtml)missing.push("</html>");
+  status.textContent="⚠ Внимание: код может быть обрезан, нет "+missing.join(" и ");
+  status.className="status warning";
+ }
+}
+
 function updateEditorInfo(){
  const code=$("sourceCode").value;
  const lines=code?code.split("\n").length:0;
  const bytes=encoder.encode(code).length;
  $("lineCount").textContent="Строк: "+lines;
  $("codeSize").textContent="Размер: "+(bytes/1024).toFixed(2)+" КБ";
+ updateCodeValidation();
 }
 $("sourceCode").addEventListener("input",()=>{
  updateEditorInfo();
  detectSourceMetadata($("sourceCode").value);
  saveDraft();
 });
+
 $("clearBtn").onclick=()=>{
  if(!$("sourceCode").value)return;
  confirmBox("Очистить редактор?","Весь исходный код будет удалён из поля редактора.",()=>{
   $("sourceCode").value="";
   updateEditorInfo();
-  $("editorStatus").textContent="";
   saveDraft();
   toast("Редактор очищен");
  });
 };
+
 $("pasteBtn").onclick=async()=>{
  try{
   const text=await navigator.clipboard.readText();
@@ -985,14 +1144,37 @@ $("pasteBtn").onclick=async()=>{
   updateEditorInfo();
   detectSourceMetadata(text);
   saveDraft();
-  $("editorStatus").textContent="✓ Код вставлен из буфера обмена";
   toast("Код вставлен");
  }catch(e){
   $("sourceCode").focus();
   $("editorStatus").textContent="Разреши доступ к буферу или удерживай поле и выбери «Вставить».";
+  $("editorStatus").className="status warning";
   toast("Вставь код вручную");
  }
 };
+
+/* ЗАГРУЗКА HTML-ФАЙЛА */
+
+$("loadHtmlBtn").onclick=()=>$("htmlFile").click();
+
+$("htmlFile").addEventListener("change",async event=>{
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
+ try{
+  const code=await file.text();
+  if(!code.trim())throw new Error("Файл пустой");
+  $("sourceCode").value=code;
+  updateEditorInfo();
+  detectSourceMetadata(code);
+  saveDraft();
+  showPage("code");
+  toast("HTML-файл загружен в редактор");
+ }catch(error){
+  toast("Не удалось прочитать HTML-файл: "+error.message);
+ }finally{
+  event.target.value="";
+ }
+});
 
 /* ZIP */
 
