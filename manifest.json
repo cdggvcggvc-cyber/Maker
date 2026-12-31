@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "PWA Maker",
-  "short_name": "PWA Maker",
+  "name": "App Maker",
+  "short_name": "App Maker",
   "description": "Mobile web application",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#10131c",
-  "theme_color": "#286bfa",
+  "background_color": "#111827",
+  "theme_color": "#10131c",
   "icons": [
     {
       "src": "./icon-192.png",
