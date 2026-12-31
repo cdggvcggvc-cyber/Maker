@@ -2,2476 +2,1157 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10131c">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>PWA App Maker</title>
-
+<title>PWA APP MAKER 4.0</title>
 <style>
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:#10131c;
-color:#f2f4fa;
-font-family:Arial,sans-serif;
-font-size:15px
-}
-
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
-
-.app{
-max-width:600px;
-margin:auto;
-padding:20px 15px 45px
-}
-
-.header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:22px
-}
-
-.logo{
-font-size:23px;
-font-weight:900;
-letter-spacing:1px
-}
-
-.logo span{color:#6389ff}
-
-.subtitle{
-color:#858da3;
-font-size:12px;
-margin-top:5px
-}
-
-.version{
-background:#222b40;
-color:#8eafff;
-border-radius:20px;
-padding:7px 11px;
-font-size:11px;
-white-space:nowrap
-}
-
-.card{
-background:#1b202d;
-border:1px solid #2b3243;
-border-radius:17px;
-padding:17px;
-margin-bottom:15px
-}
-
-.card h2{
-font-size:16px;
-margin:0 0 16px
-}
-
-.card h3{
-font-size:14px;
-margin:0 0 12px
-}
-
-.label{
-display:block;
-color:#aab1c2;
-font-size:12px;
-margin-bottom:7px
-}
-
-.field{margin-bottom:14px}
-
-input,textarea{
-width:100%;
-background:#111621;
-color:#fff;
-border:1px solid #343d52;
-border-radius:11px;
-padding:13px;
-outline:none
-}
-
-input:focus,textarea:focus{border-color:#648aff}
-
-textarea{
-height:260px;
-resize:vertical;
-font-family:monospace;
-font-size:12px;
-line-height:1.5;
-tab-size:2
-}
-
+:root{--bg:#10131c;--card:#1b202d;--border:#2b3243;--blue:#416ef0;--text:#f2f4fa;--muted:#8993aa}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:14px;padding-bottom:calc(25px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit}
+button{border:0;cursor:pointer;color:inherit}
 button:active{transform:scale(.98)}
-
-.btn{
-width:100%;
-padding:14px;
-border-radius:11px;
-background:#30394d;
-color:white;
-font-weight:700;
-margin-top:8px
-}
-
-.btn.primary{background:#416ef0}
-.btn.blue{background:#263e76}
-.btn.danger{background:#743b48}
+.app{max-width:580px;margin:auto;padding:0 14px}
+.header{position:sticky;top:0;z-index:10;background:#10131cf2;backdrop-filter:blur(15px);padding:15px 2px 0;border-bottom:1px solid var(--border)}
+.headline{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
+.logo span{color:#648cff}
+.version{font-size:10px;color:#8eafff;background:#222b40;padding:7px 10px;border-radius:20px}
+.subtitle{font-size:11px;color:var(--muted);margin-top:4px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.nav button{background:transparent;color:#8d96aa;padding:13px 3px;font-size:12px;font-weight:700;border-bottom:3px solid transparent}
+.nav button.active{color:#80a1ff;border-color:var(--blue)}
+.page{display:none;padding-top:17px}
+.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:13px}
+.card h2{font-size:15px;margin:0 0 15px}
+.card h3{font-size:13px;margin:0 0 12px}
+.label{display:block;font-size:11px;color:#aab2c4;margin-bottom:7px}
+.field{margin-bottom:14px}
+input,textarea,select{width:100%;background:#111621;color:white;border:1px solid #343d52;border-radius:10px;padding:12px;outline:none;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:#648aff}
+select{appearance:auto}
+textarea{height:300px;resize:vertical;font-family:monospace;font-size:12px;line-height:1.5;tab-size:2}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:11px;background:#30394d;color:white;font-weight:700;margin-top:8px;min-height:43px}
+.btn.primary{background:var(--blue)}
 .btn.green{background:#237d5b}
 .btn.purple{background:#713bd1}
-.btn.github{background:#252b38;border:1px solid #46516a}
-
-.btn.small{
-width:auto;
-padding:9px 11px;
-font-size:12px;
-margin:0
-}
-
-.btn:disabled{
-opacity:.45;
-cursor:not-allowed
-}
-
-.row{
-display:flex;
-align-items:center;
-gap:9px
-}
-
-.row>*{
-flex:1;
-min-width:0
-}
-
-.icon-area{
-display:flex;
-align-items:center;
-gap:17px
-}
-
-.icon-preview{
-width:90px;
-height:90px;
-border-radius:23px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:43px;
-flex-shrink:0;
-box-shadow:0 7px 24px #0005;
-border:1px solid #ffffff20;
-overflow:hidden
-}
-
-.icon-options{flex:1}
-
-.colors{
-display:flex;
-gap:11px;
-margin-top:12px;
-flex-wrap:wrap
-}
-
-.color{
-width:32px;
-height:32px;
-border-radius:50%;
-border:3px solid transparent;
-outline:2px solid transparent;
-flex:0 0 32px
-}
-
-.color.selected{outline-color:#fff}
-.color[data-color="#18a66b"]{background:#18a66b}
-.color[data-color="#286bfa"]{background:#286bfa}
-.color[data-color="#803de8"]{background:#803de8}
-.color[data-color="#202431"]{background:#202431}
-
-.hint{
-font-size:11px;
-color:#858da3;
-line-height:1.5;
-margin-top:7px
-}
-
-.divider{
-height:1px;
-background:#30394a;
-margin:15px 0
-}
-
-.theme-options{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px
-}
-
-.theme-option{
-background:#111621;
-border:2px solid #343d52;
-border-radius:12px;
-padding:12px 9px;
-color:#cbd2e2;
-text-align:center;
-font-size:12px;
-font-weight:700;
-min-height:78px;
-transition:.2s
-}
-
-.theme-option.selected{
-border-color:#648aff;
-background:#202e4c;
-color:#fff;
-box-shadow:0 0 0 2px #416ef030
-}
-
-.theme-icon{
-display:block;
-font-size:22px;
-margin-bottom:7px
-}
-
-.theme-description{
-font-size:10px;
-color:#858da3;
-font-weight:400;
-margin-top:4px
-}
-
-.project{
-padding:13px 0;
-border-bottom:1px solid #30394a
-}
-
+.btn.danger{background:#743b48}
+.btn.github{background:#252d40;border:1px solid #46516a}
+.btn.small{width:auto;padding:9px 12px;font-size:11px;margin:0}
+.btn:disabled{opacity:.5;pointer-events:none}
+.row{display:flex;align-items:center;gap:8px}
+.row>*{flex:1;min-width:0}
+.hint{font-size:10px;color:var(--muted);line-height:1.6;margin-top:7px}
+.divider{height:1px;background:#30394a;margin:15px 0}
+.status{font-size:11px;color:#8eafff;margin-top:10px;line-height:1.5;overflow-wrap:anywhere;min-height:14px}
+.icon-area{display:flex;align-items:center;gap:16px}
+.icon-preview{width:96px;height:96px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;border:1px solid #ffffff30;box-shadow:0 6px 25px #0005;color:#fff}
+.icon-preview.circle{border-radius:50%}
+.icon-preview.square{border-radius:23px}
+.icon-options{flex:1;min-width:0}
+.palette{display:grid;grid-template-columns:repeat(7,1fr);gap:11px 8px;margin-top:12px}
+.swatch{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid transparent;outline:2px solid transparent}
+.swatch.selected{outline-color:white}
+.swatch:focus-visible{outline-color:#8eafff}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{padding:12px 8px;border:1px solid var(--border);background:#111621;color:#b9c3d7;border-radius:10px;text-align:center;font-size:11px}
+.option.selected{border-color:#648aff;background:#253557;color:white}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch-row strong{font-size:12px}
+.switch{width:45px;height:25px;border-radius:20px;background:#3a4355;position:relative;flex-shrink:0}
+.switch:after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;background:white;border-radius:50%;transition:.2s}
+.switch.on{background:#416ef0}
+.switch.on:after{left:23px}
+input[type=range]{padding:0;accent-color:#648aff}
+.range-value{font-size:11px;color:#8eafff;text-align:right}
+.editor-info{display:flex;justify-content:space-between;color:#8993aa;font-size:10px;margin:8px 1px}
+.editor-buttons{display:flex;gap:8px;margin-bottom:10px}
+.editor-buttons button{flex:1}
+.project{padding:13px 0;border-bottom:1px solid #30394a}
 .project:last-child{border:0}
-
-.project-name{
-font-weight:700;
-overflow-wrap:anywhere
-}
-
-.project-meta{
-color:#8992a8;
-font-size:11px;
-margin-top:5px
-}
-
-.project-actions{
-display:flex;
-gap:7px;
-margin-top:10px
-}
-
+.project-top{display:flex;gap:11px;align-items:center}
+.project-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;color:white}
+.project-info{min-width:0;flex:1}
+.project-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.project-meta{font-size:10px;color:var(--muted);margin-top:5px}
+.project-actions{display:flex;gap:7px;margin-top:12px}
 .project-actions button{flex:1}
-
-.empty{
-text-align:center;
-color:#858da3;
-padding:20px 0;
-font-size:13px
-}
-
-.status{
-font-size:12px;
-color:#8eaaff;
-margin-top:9px;
-min-height:16px;
-line-height:1.5;
-overflow-wrap:anywhere
-}
-
-.preview{
-position:fixed;
-inset:0;
-background:#080a10;
-z-index:20;
-display:none;
-flex-direction:column
-}
-
+.empty{text-align:center;padding:25px 5px;color:var(--muted);font-size:12px;line-height:1.8}
+.preview{position:fixed;inset:0;z-index:50;background:#080a10;display:none;flex-direction:column}
 .preview.show{display:flex}
-
-.preview-head{
-height:55px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 14px;
-background:#1b202d;
-border-bottom:1px solid #343b4d
-}
-
-.preview-head strong{font-size:14px}
-
-.preview iframe{
-width:100%;
-height:100%;
-border:0;
-background:white;
-flex:1
-}
-
-.preview-close{
-background:#333c50;
-color:#fff;
-border-radius:9px;
-padding:9px 15px
-}
-
-.toast{
-position:fixed;
-bottom:22px;
-left:50%;
-transform:translateX(-50%);
-background:#303b54;
-color:white;
-padding:12px 18px;
-border-radius:12px;
-z-index:40;
-box-shadow:0 5px 25px #0008;
-max-width:90%;
-text-align:center;
-font-size:13px;
-display:none
-}
-
-.toast.show{display:block}
-
-.modal-back{
-position:fixed;
-inset:0;
-background:#000b;
-z-index:30;
-display:none;
-align-items:center;
-justify-content:center;
-padding:20px
-}
-
+.preview-head{height:55px;min-height:55px;display:flex;align-items:center;gap:7px;padding:0 10px;background:#1b202d;border-bottom:1px solid var(--border)}
+.preview-head strong{font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview-head button{background:#30394d;border-radius:9px;padding:9px 10px;font-size:11px;white-space:nowrap}
+.preview iframe{border:0;width:100%;height:100%;background:white;flex:1}
+.modal-back{position:fixed;inset:0;z-index:70;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-back.show{display:flex}
-
-.modal{
-width:100%;
-max-width:400px;
-background:#202635;
-border:1px solid #39435b;
-border-radius:16px;
-padding:20px
-}
-
-.modal h3{margin:0 0 12px}
-
-.modal p{
-color:#aab2c5;
-font-size:13px;
-line-height:1.6
-}
-
-.footer{
-text-align:center;
-color:#687187;
-font-size:11px;
-margin-top:22px
-}
-
-.hidden-canvas{
-position:absolute;
-width:1px;
-height:1px;
-left:-10000px;
-top:-10000px;
-visibility:hidden
-}
-
-@media(max-width:360px){
-.theme-options{grid-template-columns:1fr 1fr}
-.theme-option{font-size:11px;padding:10px 5px}
-.icon-area{gap:12px}
-.icon-preview{width:76px;height:76px;font-size:36px}
-}
+.modal{width:100%;max-width:390px;background:#202635;border:1px solid #39435b;border-radius:17px;padding:20px}
+.modal h3{margin:0 0 10px;font-size:16px}
+.modal p{font-size:12px;color:#aab2c5;line-height:1.6}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#303b54;color:white;padding:12px 17px;border-radius:12px;z-index:100;display:none;width:max-content;max-width:90%;font-size:12px;box-shadow:0 5px 25px #0008;text-align:center}
+.toast.show{display:block}
+.footer{text-align:center;color:#687187;font-size:10px;padding:20px}
+.file-input{display:none}
+.text-link{display:block;text-align:center;margin-top:14px;background:none;color:#91aaff;font-size:11px;text-decoration:underline;padding:8px;width:100%}
+@media(max-width:360px){.logo{font-size:19px}.nav button{font-size:10px}.palette{gap:8px 6px}.preview-head button{font-size:10px;padding:8px 7px}}
 </style>
 </head>
-
 <body>
-
 <div class="app">
-
 <header class="header">
-<div>
-<div class="logo">PWA <span>APP MAKER</span></div>
-<div class="subtitle">Конструктор мобильных веб-приложений</div>
-</div>
-<div class="version">VERSION 3.0</div>
+ <div class="headline">
+  <div><div class="logo">PWA <span>APP MAKER</span></div><div class="subtitle">Конструктор приложений и мобильных игр</div></div>
+  <div class="version">VERSION 4.0</div>
+ </div>
+ <nav class="nav">
+  <button type="button" class="active" data-page="design">🎨 Дизайн</button>
+  <button type="button" data-page="code">⚙ Сборка</button>
+  <button type="button" data-page="projects">📁 Проекты</button>
+ </nav>
 </header>
 
-<div class="card">
-<h2>01. Основные настройки</h2>
+<section class="page active" id="page-design">
+ <div class="card">
+  <h2>01. Основные настройки</h2>
+  <div class="field"><label class="label" for="appName">Название приложения</label><input id="appName" value="My App" placeholder="Название приложения"></div>
+  <div class="field"><label class="label" for="packageName">Имя пакета (латиница)</label><input id="packageName" value="my-app" placeholder="my-app"><div class="hint">Используется для имени ZIP-архива и репозитория GitHub.</div></div>
+  <div class="field"><label class="label" for="orientation">Ориентация экрана</label><select id="orientation"><option value="portrait">Портретная (для приложений)</option><option value="landscape">Альбомная (для игр)</option><option value="any">Любая</option></select></div>
+ </div>
 
-<div class="field">
-<label class="label" for="appName">Название приложения</label>
-<input id="appName" type="text" value="My Finance" placeholder="Например, My Finance" oninput="updateFilename()">
-</div>
+ <div class="card">
+  <h2>02. Конструктор иконки</h2>
+  <div class="icon-area">
+   <div class="icon-preview square" id="iconPreview">🚀</div>
+   <div class="icon-options"><label class="label" for="iconSymbol">Символ или эмодзи</label><input id="iconSymbol" value="🚀" maxlength="4"><div class="hint">До 4 символов. Поддерживаются эмодзи и буквы.</div></div>
+  </div>
+  <div class="divider"></div>
+  <label class="label">Цвет фона иконки</label><div class="palette" id="palette"></div>
+  <div class="divider"></div>
+  <label class="label">Форма иконки</label>
+  <div class="option-grid">
+   <button type="button" class="option selected" data-shape="square">▣ Скруглённый квадрат</button>
+   <button type="button" class="option" data-shape="circle">◉ Круг</button>
+  </div>
+  <div class="divider"></div>
+  <div class="row"><label class="label">Размер символа</label><div class="range-value" id="symbolValue">50%</div></div>
+  <input type="range" id="symbolSize" min="35" max="65" value="50">
+ </div>
 
-<div class="field">
-<label class="label" for="fileName">Имя файла</label>
-<input id="fileName" type="text" value="my-finance" placeholder="my-finance" oninput="manualFilename=true;sanitizeFilename()">
-<div class="hint">Латиница, цифры и дефисы. Имя ZIP-архива будет иметь вид my-finance-pwa.zip.</div>
-</div>
-</div>
+ <div class="card">
+  <h2>03. Настройки приложения</h2>
+  <div class="switch-row"><div><strong>Режим нативного приложения / игры</strong><div class="hint">Отключение выделения текста и лишней прокрутки.</div></div><button type="button" class="switch on" id="nativeSwitch" aria-label="Режим нативного приложения"></button></div>
+  <div class="divider"></div>
+  <div class="field"><label class="label" for="fontStyle">Шрифт приложения</label><select id="fontStyle"><option value="original">Как в исходном коде</option><option value="modern">Современный без засечек</option><option value="mono">Игровой / Моноширинный</option></select></div>
+  <div class="divider"></div>
+  <div class="switch-row"><div><strong>Изменять акцентный цвет</strong><div class="hint">Обновляет цвет системной панели и фон манифеста.</div></div><button type="button" class="switch on" id="accentSwitch" aria-label="Акцентный цвет"></button></div>
+  <div class="field" style="margin-top:15px"><label class="label" for="accentColor">Акцентный цвет</label><div class="row"><input type="color" id="accentColor" value="#416ef0" style="height:44px;padding:4px"><input id="accentHex" value="#416ef0" maxlength="7"></div></div>
+ </div>
+ <button type="button" class="btn primary" id="goCode">Продолжить → Код и сборка</button>
+</section>
 
-<div class="card">
-<h2>02. Иконка приложения</h2>
+<section class="page" id="page-code">
+ <div class="card">
+  <h2>01. Исходный HTML-код</h2>
+  <div class="editor-buttons"><button type="button" class="btn small" id="pasteBtn">📋 Вставить</button><button type="button" class="btn small danger" id="clearBtn">🗑 Очистить</button></div>
+  <textarea id="sourceCode" spellcheck="false" placeholder="Вставь сюда полный HTML-код своего приложения или игры..."></textarea>
+  <div class="editor-info"><span id="lineCount">Строк: 0</span><span id="codeSize">Размер: 0 КБ</span></div>
+  <div class="status" id="editorStatus"></div>
+ </div>
+ <div class="card">
+  <h2>02. Проверка приложения</h2>
+  <p class="hint">Запусти проект в полноэкранном режиме. Можно переключать ориентацию для проверки мобильных игр.</p>
+  <button type="button" class="btn primary" id="testBtn">▶ Тест-запуск во весь экран</button>
+ </div>
+ <div class="card">
+  <h2>03. Финальная сборка</h2>
+  <div class="hint">Конструктор создаст полноценный ZIP-пакет с HTML, манифестом, Service Worker и двумя PNG-иконками.</div>
+  <button type="button" class="btn primary" id="zipBtn">📦 Скачать готовый PWA-пакет (.zip)</button>
+  <div class="status" id="zipStatus"></div>
+  <div class="row" style="margin-top:10px">
+   <button type="button" class="btn small green" id="filesBtn">⬇ 5 файлов без ZIP</button>
+   <button type="button" class="btn small" id="copyIndexBtn">📋 Копировать index.html</button>
+  </div>
+  <div class="divider"></div>
+  <button type="button" class="btn github" id="githubBtn">🚀 Открыть GitHub для загрузки</button>
+  <div class="hint">После скачивания распакуй архив, создай репозиторий и загрузи все пять файлов в его корневую папку.</div>
+  <button type="button" class="text-link" id="htmlBtn">Скачать только один .html (без установки)</button>
+ </div>
+</section>
 
-<div class="icon-area">
-<div class="icon-preview" id="iconPreview" style="background:#286bfa">🚀</div>
-
-<div class="icon-options">
-<label class="label" for="iconText">Символ или эмодзи</label>
-<input id="iconText" type="text" value="🚀" maxlength="8" oninput="updateIcon()">
-<div class="hint">Например: 🚀, 💰, M, F или ★</div>
-</div>
-</div>
-
-<div class="divider"></div>
-
-<label class="label">Цвет фона иконки</label>
-
-<div class="colors">
-<button type="button" class="color" data-color="#18a66b" onclick="selectColor(this)" aria-label="Зеленый"></button>
-<button type="button" class="color selected" data-color="#286bfa" onclick="selectColor(this)" aria-label="Синий"></button>
-<button type="button" class="color" data-color="#803de8" onclick="selectColor(this)" aria-label="Фиолетовый"></button>
-<button type="button" class="color" data-color="#202431" onclick="selectColor(this)" aria-label="Темный"></button>
-</div>
-</div>
-
-<div class="card">
-<h2>03. Стиль оформления</h2>
-
-<div class="theme-options">
-
-<button type="button" class="theme-option selected" data-theme="original" onclick="selectTheme(this)">
-<span class="theme-icon">🎨</span>
-Как в коде
-<div class="theme-description">Без изменений</div>
-</button>
-
-<button type="button" class="theme-option" data-theme="graphite" onclick="selectTheme(this)">
-<span class="theme-icon">🌑</span>
-Тёмный графит
-<div class="theme-description">Строгий тёмный стиль</div>
-</button>
-
-<button type="button" class="theme-option" data-theme="neon" onclick="selectTheme(this)">
-<span class="theme-icon">⚡</span>
-Кибер-неон
-<div class="theme-description">Неоновые акценты</div>
-</button>
-
-<button type="button" class="theme-option" data-theme="light" onclick="selectTheme(this)">
-<span class="theme-icon">☀️</span>
-Светлый минимализм
-<div class="theme-description">Чистый светлый стиль</div>
-</button>
-
-</div>
-
-<div class="hint" id="themeStatus">
-Выбран оригинальный стиль. Внешний вид сайта останется без изменений.
-</div>
-</div>
-
-<div class="card">
-<h2>04. Исходный HTML-код</h2>
-
-<div class="field">
-<label class="label" for="sourceCode">Вставь сюда HTML своего приложения</label>
-
-<textarea id="sourceCode" spellcheck="false" placeholder="<!DOCTYPE html>
-<html lang='ru'>
-<head>
-<meta charset='UTF-8'>
-<title>My App</title>
-</head>
-<body>
-<h1>Мое приложение</h1>
-</body>
-</html>"></textarea>
-</div>
-
-<div class="row">
-<button type="button" class="btn blue" onclick="pasteCode()">📋 Вставить из буфера</button>
-<button type="button" class="btn danger" onclick="clearCode()">🗑 Очистить</button>
-</div>
-
-<div class="status" id="clipboardStatus"></div>
-</div>
-
-<div class="card">
-<h2>05. Сборка приложения</h2>
-
-<p class="hint">
-Обычный HTML-файл подходит для быстрого просмотра. Для полноценной установки на Android используй PWA ZIP-пакет: в нём будут manifest.json, Service Worker и две PNG-иконки.
-</p>
-
-<button type="button" class="btn primary" onclick="buildApp()">⚙ Собрать приложение</button>
-
-<button type="button" class="btn green" onclick="testApp()">▶ Тест-запуск</button>
-
-<button type="button" class="btn blue" onclick="openFullscreen()">🌐 Открыть во весь экран (новая вкладка)</button>
-
-<button type="button" class="btn primary" onclick="downloadApp()">⬇ Скачать готовый файл (.html)</button>
-
-<button type="button" class="btn purple" onclick="downloadPwaZip()">📦 Скачать полноценный PWA-пакет (.zip)</button>
-
-<button type="button" class="btn blue" onclick="copyBuiltCode()">📋 Скопировать готовый код</button>
-
-<button type="button" class="btn github" onclick="publishGitHub()">🚀 Создать репозиторий на GitHub</button>
-
-<div class="status" id="buildStatus"></div>
-<div class="status" id="zipStatus"></div>
-<div class="status" id="githubStatus"></div>
-
-<div class="hint">
-После распаковки ZIP загрузи все пять файлов в корень GitHub Pages. Не переименовывай manifest.json, sw.js и PNG-иконки.
-</div>
-</div>
-
-<div class="card">
-
-<div class="row">
-<h2 style="margin:0">06. Мои приложения</h2>
-<span class="version" id="projectCount">0 проектов</span>
-</div>
-
-<div id="projectsList"></div>
-
-<div class="divider"></div>
-
-<button type="button" class="btn danger" onclick="clearProjects()">Удалить все проекты</button>
-</div>
-
-<div class="footer">
-PWA APP MAKER · HTML5 · CSS · JAVASCRIPT · VERSION 3.0
-</div>
-
+<section class="page" id="page-projects">
+ <div class="card">
+  <div class="row"><h2 style="margin:0">Мои приложения</h2><span class="version" id="projectCount">0 проектов</span></div>
+  <div id="projectsList"></div>
+ </div>
+ <div class="card">
+  <h2>Резервная копия базы проектов</h2>
+  <p class="hint">Сохрани все проекты в JSON-файл, чтобы перенести их на другой телефон или восстановить после очистки браузера.</p>
+  <button type="button" class="btn green" id="backupBtn">💾 Сохранить бэкап (.json)</button>
+  <button type="button" class="btn primary" id="restoreBtn">📂 Восстановить из файла</button>
+  <input type="file" class="file-input" id="restoreFile" accept=".json,application/json">
+  <div class="status" id="backupStatus"></div>
+ </div>
+ <div class="card"><h2>Управление базой</h2><button type="button" class="btn danger" id="deleteAllBtn">🗑 Удалить все проекты</button></div>
+</section>
+<div class="footer">PWA APP MAKER 4.0 · HTML5 · CSS3 · VANILLA JS</div>
 </div>
 
 <div class="preview" id="preview">
-<div class="preview-head">
-<strong id="previewTitle">Предпросмотр приложения</strong>
-<button type="button" class="preview-close" onclick="closePreview()">✕ Закрыть</button>
-</div>
-<iframe id="previewFrame" title="Предпросмотр приложения" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-pointer-lock"></iframe>
+ <div class="preview-head"><strong id="previewTitle">Предпросмотр</strong><button type="button" id="rotateBtn">📱 Портрет</button><button type="button" id="closePreview">✕ Закрыть</button></div>
+ <iframe id="previewFrame" title="Предпросмотр приложения" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-pointer-lock"></iframe>
 </div>
 
 <div class="modal-back" id="modalBack">
-<div class="modal">
-<h3 id="modalTitle">Подтверждение</h3>
-<p id="modalText"></p>
-<div class="row">
-<button type="button" class="btn" onclick="closeModal()">Отмена</button>
-<button type="button" class="btn danger" id="modalConfirm">Подтвердить</button>
+ <div class="modal"><h3 id="modalTitle">Подтверждение</h3><p id="modalText"></p><div class="row"><button type="button" class="btn" id="modalCancel">Отмена</button><button type="button" class="btn danger" id="modalConfirm">Подтвердить</button></div></div>
 </div>
-</div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
 const $=id=>document.getElementById(id);
+const STORAGE_KEY="pwa_app_maker_v4_projects";
+const DRAFT_KEY="pwa_app_maker_v4_draft";
+const encoder=new TextEncoder();
 
-const PROJECTS_KEY="pwa_app_maker_projects_v2";
+const COLORS=[
+ {name:"Синий",value:"#286bfa"},
+ {name:"Голубой",value:"#168bd4"},
+ {name:"Изумрудный",value:"#18a66b"},
+ {name:"Фиолетовый",value:"#803de8"},
+ {name:"Графит",value:"#202431"},
+ {name:"Оранжевый",value:"#f07827"},
+ {name:"Малиновый",value:"#d83270"},
+ {name:"Золотой",value:"#c99b32"},
+ {name:"Бирюзовый",value:"#12a9a0"},
+ {name:"Красный",value:"#d94747"},
+ {name:"Градиент синий",value:"gradient-blue",a:"#1769ed",b:"#773ff0"},
+ {name:"Градиент изумрудный",value:"gradient-green",a:"#087d68",b:"#54cf86"},
+ {name:"Градиент фиолетовый",value:"gradient-purple",a:"#5224b8",b:"#d04acb"},
+ {name:"Градиент графит",value:"gradient-dark",a:"#111827",b:"#515c70"}
+];
 
-let selectedColor="#286bfa";
-let selectedTheme="original";
-let manualFilename=false;
-let builtCode="";
+let selectedBackground=COLORS[0].value;
+let selectedShape="square";
 let projects=[];
-let toastTimeout=null;
-let activeBlobUrls=[];
+let toastTimer=null;
+let modalCallback=null;
+let previewLandscape=false;
 
-/* УВЕДОМЛЕНИЯ */
-
-function notify(message){
-const t=$("toast");
-t.textContent=message;
-t.classList.add("show");
-
-clearTimeout(toastTimeout);
-
-toastTimeout=setTimeout(()=>{
-t.classList.remove("show");
-},3200);
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove("show"),3200);
 }
 
-/* ТРАНСЛИТЕРАЦИЯ */
-
-function transliterate(str){
-
-const map={
-а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",
-ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",
-н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",
-ф:"f",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sch",
-ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"
+function confirmBox(title,message,callback){
+ $("modalTitle").textContent=title;
+ $("modalText").textContent=message;
+ $("modalBack").classList.add("show");
+ modalCallback=callback;
+}
+function closeModal(){
+ $("modalBack").classList.remove("show");
+ modalCallback=null;
+}
+$("modalCancel").onclick=closeModal;
+$("modalConfirm").onclick=()=>{
+ const callback=modalCallback;
+ closeModal();
+ if(callback)callback();
 };
 
-return String(str)
-.toLowerCase()
-.split("")
-.map(c=>map[c]!==undefined?map[c]:c)
-.join("")
-.replace(/[^a-z0-9]+/g,"-")
-.replace(/^-+|-+$/g,"")
-.replace(/-{2,}/g,"-");
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("goCode").onclick=()=>showPage("code");
 
+function transliterate(value){
+ const map={а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"};
+ return String(value).toLowerCase().split("").map(c=>map[c]!==undefined?map[c]:c).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").replace(/-{2,}/g,"-");
 }
 
-function updateFilename(){
+/* АВТОСОХРАНЕНИЕ ЧЕРНОВИКА */
 
-if(!manualFilename){
-$("fileName").value=
-transliterate($("appName").value)||"my-app";
+function saveDraft(){
+ const draft={
+  appName:$("appName").value,
+  packageName:$("packageName").value,
+  orientation:$("orientation").value,
+  iconSymbol:$("iconSymbol").value,
+  selectedBackground,
+  selectedShape,
+  symbolSize:$("symbolSize").value,
+  native:$("nativeSwitch").classList.contains("on"),
+  fontStyle:$("fontStyle").value,
+  accentEnabled:$("accentSwitch").classList.contains("on"),
+  accentColor:$("accentColor").value,
+  accentHex:$("accentHex").value,
+  sourceCode:$("sourceCode").value
+ };
+ try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));}
+ catch(e){console.warn("Черновик не сохранён",e);}
 }
 
+function restoreDraft(){
+ try{
+  const raw=localStorage.getItem(DRAFT_KEY);
+  if(!raw)return;
+  const d=JSON.parse(raw);
+  if(!d||typeof d!=="object")return;
+  if(typeof d.appName==="string")$("appName").value=d.appName;
+  if(typeof d.packageName==="string")$("packageName").value=d.packageName;
+  if(typeof d.orientation==="string")$("orientation").value=d.orientation;
+  if(typeof d.iconSymbol==="string")$("iconSymbol").value=d.iconSymbol;
+  if(typeof d.selectedBackground==="string")selectedBackground=d.selectedBackground;
+  if(typeof d.selectedShape==="string")selectedShape=d.selectedShape;
+  if(d.symbolSize!==undefined)$("symbolSize").value=d.symbolSize;
+  if(typeof d.native==="boolean")$("nativeSwitch").classList.toggle("on",d.native);
+  if(typeof d.fontStyle==="string")$("fontStyle").value=d.fontStyle;
+  if(typeof d.accentEnabled==="boolean")$("accentSwitch").classList.toggle("on",d.accentEnabled);
+  if(typeof d.accentColor==="string")$("accentColor").value=d.accentColor;
+  if(typeof d.accentHex==="string")$("accentHex").value=d.accentHex;
+  if(typeof d.sourceCode==="string")$("sourceCode").value=d.sourceCode;
+ }catch(e){console.warn("Не удалось восстановить черновик",e);}
 }
 
-function sanitizeFilename(){
-
-let v=$("fileName").value
-.toLowerCase()
-.replace(/[^a-z0-9-]+/g,"-")
-.replace(/^-+|-+$/g,"")
-.replace(/-{2,}/g,"-");
-
-$("fileName").value=v;
-
+function decodeEntities(value){
+ const area=document.createElement("textarea");
+ area.innerHTML=value;
+ return area.value;
 }
 
-function getSlug(){
-sanitizeFilename();
-return $("fileName").value||"my-app";
+function detectSourceMetadata(code){
+ if(!code)return;
+
+ const titleMatch=code.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i);
+ if(titleMatch){
+  const detected=decodeEntities(titleMatch[1].replace(/<[^>]*>/g,"").trim());
+  const current=$("appName").value.trim();
+  if(detected&&(!current||current==="My App")){
+   $("appName").value=detected;
+   $("packageName").value=transliterate(detected)||"my-app";
+  }
+ }
+
+ const metaMatch=code.match(/<meta\b(?=[^>]*\bname\s*=\s*["']theme-color["'])[^>]*>/i);
+ if(metaMatch){
+  const contentMatch=metaMatch[0].match(/\bcontent\s*=\s*["'](#[0-9a-fA-F]{6})["']/i);
+  if(contentMatch){
+   const color=contentMatch[1].toLowerCase();
+   $("accentColor").value=color;
+   $("accentHex").value=color;
+  }
+ }
+ updateIcon();
+ saveDraft();
 }
 
-/* ЭКРАНИРОВАНИЕ */
+$("appName").addEventListener("input",()=>{
+ $("packageName").value=transliterate($("appName").value)||"my-app";
+ saveDraft();
+});
+$("packageName").addEventListener("input",saveDraft);
 
-function escapeXML(s){
-
-return String(s).replace(/[<>&'"]/g,c=>({
-"<":"&lt;",
-">":"&gt;",
-"&":"&amp;",
-"'":"&apos;",
-'"':"&quot;"
-}[c]));
-
+function renderPalette(){
+ const palette=$("palette");
+ palette.innerHTML="";
+ COLORS.forEach(color=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="swatch";
+  button.title=color.name;
+  button.style.background=color.a?`linear-gradient(135deg,${color.a},${color.b})`:color.value;
+  button.classList.toggle("selected",selectedBackground===color.value);
+  button.onclick=()=>{
+   selectedBackground=color.value;
+   renderPalette();
+   updateIcon();
+   saveDraft();
+  };
+  palette.appendChild(button);
+ });
 }
 
-function escapeAttribute(s){
-return escapeXML(s);
+function getBackgroundStyle(){
+ const color=COLORS.find(c=>c.value===selectedBackground);
+ if(!color)return "#286bfa";
+ return color.a?`linear-gradient(135deg,${color.a},${color.b})`:color.value;
 }
-
-/* ИКОНКА */
 
 function updateIcon(){
-
-let value=$("iconText").value.trim()||"🚀";
-
-$("iconPreview").textContent=value;
-$("iconPreview").style.background=selectedColor;
-
+ const icon=$("iconPreview");
+ icon.textContent=$("iconSymbol").value.trim()||"🚀";
+ icon.style.background=getBackgroundStyle();
+ icon.className="icon-preview "+selectedShape;
+ icon.style.color="#ffffff";
+ icon.style.fontSize=Math.round(96*(Number($("symbolSize").value)/100))+"px";
+ $("symbolValue").textContent=$("symbolSize").value+"%";
 }
+$("iconSymbol").addEventListener("input",()=>{updateIcon();saveDraft();});
+$("symbolSize").addEventListener("input",()=>{updateIcon();saveDraft();});
 
-function selectColor(btn){
-
-selectedColor=btn.dataset.color;
-
-document.querySelectorAll(".color").forEach(b=>{
-b.classList.toggle("selected",b===btn);
+document.querySelectorAll("[data-shape]").forEach(button=>{
+ button.onclick=()=>{
+  selectedShape=button.dataset.shape;
+  document.querySelectorAll("[data-shape]").forEach(b=>b.classList.toggle("selected",b===button));
+  updateIcon();
+  saveDraft();
+ };
 });
 
-updateIcon();
-builtCode="";
-
+function toggleSwitch(button){
+ button.classList.toggle("on");
+ saveDraft();
+ return button.classList.contains("on");
 }
+$("nativeSwitch").onclick=()=>toggleSwitch($("nativeSwitch"));
+$("accentSwitch").onclick=()=>toggleSwitch($("accentSwitch"));
 
-function makeSVG(){
-
-let symbol=escapeXML($("iconText").value.trim()||"🚀");
-
-return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${selectedColor}"/><text x="256" y="270" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="230">${symbol}</text></svg>`;
-
-}
-
-function dataURI(str){
-return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(str);
-}
-
-/* ВЫБОР ТЕМЫ */
-
-const THEMES={
-original:{
-name:"Как в коде",
-description:"Внешний вид сайта останется без изменений."
-},
-
-graphite:{
-name:"Тёмный графит",
-description:"Тёмные поверхности, спокойные светлые тексты и синие акценты."
-},
-
-neon:{
-name:"Кибер-неон",
-description:"Тёмный фон, неоновые синие и фиолетовые акценты."
-},
-
-light:{
-name:"Светлый минимализм",
-description:"Светлый фон, белые карточки и синие акценты."
-}
-};
-
-function selectTheme(btn){
-
-selectedTheme=btn.dataset.theme;
-
-document.querySelectorAll(".theme-option").forEach(b=>{
-b.classList.toggle("selected",b.dataset.theme===selectedTheme);
+$("accentColor").addEventListener("input",()=>{
+ $("accentHex").value=$("accentColor").value;
+ saveDraft();
 });
-
-$("themeStatus").textContent=
-THEMES[selectedTheme].description;
-
-builtCode="";
-
-}
-
-function loadThemeButtons(){
-
-document.querySelectorAll(".theme-option").forEach(b=>{
-b.classList.toggle("selected",b.dataset.theme===selectedTheme);
+$("accentHex").addEventListener("input",()=>{
+ const value=$("accentHex").value;
+ if(/^#[0-9a-fA-F]{6}$/.test(value))$("accentColor").value=value;
+ saveDraft();
 });
+["orientation","fontStyle"].forEach(id=>$(id).addEventListener("change",saveDraft));
 
-$("themeStatus").textContent=
-(THEMES[selectedTheme]||THEMES.original).description;
-
+function getSettings(){
+ const packageName=transliterate($("packageName").value)||"my-app";
+ $("packageName").value=packageName;
+ const accentEnabled=$("accentSwitch").classList.contains("on");
+ return{
+  name:$("appName").value.trim()||"My App",
+  packageName,
+  orientation:$("orientation").value,
+  symbol:$("iconSymbol").value.trim()||"🚀",
+  background:selectedBackground,
+  shape:selectedShape,
+  symbolSize:Number($("symbolSize").value),
+  native:$("nativeSwitch").classList.contains("on"),
+  font:$("fontStyle").value,
+  accentEnabled,
+  accent:accentEnabled?$("accentColor").value:"#416ef0"
+ };
 }
 
-/* CSS ТЕМ */
-
-function makeThemeCSS(){
-
-if(selectedTheme==="original")return "";
-
-const themes={
-
-graphite:`
-
-:root{
-color-scheme:dark!important;
---pwa-bg:#17191f;
---pwa-card:#222630;
---pwa-text:#edf0f7;
---pwa-muted:#a0a8b8;
---pwa-accent:#6389ff;
---pwa-border:#353d4d;
---pwa-input:#171c26;
+function makeWrapperCSS(settings){
+ let css="";
+ if(settings.native){
+  css+=`
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+`;
+ }
+ if(settings.font==="modern")css+="html,body{font-family:Arial,Helvetica,sans-serif!important}";
+ if(settings.font==="mono")css+="html,body{font-family:Consolas,Monaco,monospace!important}";
+ return css;
 }
 
-html,body{
-background-color:var(--pwa-bg)!important;
-color:var(--pwa-text)!important;
+function escapeAttribute(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-body{color:var(--pwa-text)!important;}
-
-main,section,article,aside,
-[class*="card"],[class*="Card"],
-[class*="panel"],[class*="Panel"],
-[class*="container"],[class*="surface"]{
-border-color:var(--pwa-border)!important;
-}
-
-.card,[class*="card"],[class*="Card"],
-[class*="panel"],[class*="Panel"],
-[class*="widget"],[class*="Widget"],
-[class*="modal"],[class*="Modal"]{
-background-color:var(--pwa-card)!important;
-color:var(--pwa-text)!important;
-}
-
-input,textarea,select{
-background-color:var(--pwa-input)!important;
-color:var(--pwa-text)!important;
-border-color:var(--pwa-border)!important;
-}
-
-button{color:var(--pwa-text);}
-a{color:var(--pwa-accent)!important;}
-
-h1,h2,h3,h4,h5,h6,p,span,label{color:inherit;}
-
-::placeholder{color:var(--pwa-muted)!important;}
-
-`,
-
-neon:`
-
-:root{
-color-scheme:dark!important;
---pwa-bg:#090b16;
---pwa-card:#14182b;
---pwa-text:#eff4ff;
---pwa-muted:#9ba8c9;
---pwa-accent:#00d9ff;
---pwa-border:#303a68;
---pwa-input:#0c1020;
-}
-
-html,body{
-background-color:var(--pwa-bg)!important;
-color:var(--pwa-text)!important;
-}
-
-body{color:var(--pwa-text)!important;}
-
-main,section,article,aside,
-[class*="card"],[class*="Card"],
-[class*="panel"],[class*="Panel"],
-[class*="container"],[class*="surface"]{
-border-color:var(--pwa-border)!important;
-}
-
-.card,[class*="card"],[class*="Card"],
-[class*="panel"],[class*="Panel"],
-[class*="widget"],[class*="Widget"],
-[class*="modal"],[class*="Modal"]{
-background-color:var(--pwa-card)!important;
-color:var(--pwa-text)!important;
-}
-
-input,textarea,select{
-background-color:var(--pwa-input)!important;
-color:var(--pwa-text)!important;
-border-color:var(--pwa-border)!important;
-}
-
-button{color:var(--pwa-text);}
-a{color:var(--pwa-accent)!important;}
-
-button[class*="primary"],
-button[class*="main"],
-.btn-primary,
-[class*="primary-button"]{
-background-color:#5135c9!important;
-border-color:#00d9ff!important;
-}
-
-h1,h2,h3,h4{text-shadow:0 0 12px #00d9ff30;}
-
-::placeholder{color:var(--pwa-muted)!important;}
-
-`,
-
-light:`
-
-:root{
-color-scheme:light!important;
---pwa-bg:#f3f5f9;
---pwa-card:#ffffff;
---pwa-text:#20283a;
---pwa-muted:#747f93;
---pwa-accent:#3269e8;
---pwa-border:#e0e5ef;
---pwa-input:#f8f9fc;
-}
-
-html,body{
-background-color:var(--pwa-bg)!important;
-color:var(--pwa-text)!important;
-}
-
-body{color:var(--pwa-text)!important;}
-
-main,section,article,aside,
-[class*="card"],[class*="Card"],
-[class*="panel"],[class*="Panel"],
-[class*="container"],[class*="surface"]{
-border-color:var(--pwa-border)!important;
-}
-
-.card,[class*="card"],[class*="Card"],
-[class*="panel"],[class*="Panel"],
-[class*="widget"],[class*="Widget"],
-[class*="modal"],[class*="Modal"]{
-background-color:var(--pwa-card)!important;
-color:var(--pwa-text)!important;
-}
-
-input,textarea,select{
-background-color:var(--pwa-input)!important;
-color:var(--pwa-text)!important;
-border-color:var(--pwa-border)!important;
-}
-
-button{color:inherit;}
-a{color:var(--pwa-accent)!important;}
-
-::placeholder{color:var(--pwa-muted)!important;}
-
-`
-
-};
-
-return themes[selectedTheme]||"";
-
-}
-
-/* MANIFEST ДЛЯ ОДИНОЧНОГО HTML */
-
-function makeManifest(){
-
-const appName=$("appName").value.trim()||"My App";
-
-return{
-
-name:appName,
-
-short_name:appName.slice(0,12),
-
-description:"Mobile web application",
-
-start_url:"./",
-
-scope:"./",
-
-display:"standalone",
-
-orientation:"portrait",
-
-background_color:selectedTheme==="light"?"#f3f5f9":"#10131c",
-
-theme_color:selectedColor,
-
-icons:[
-{
-src:dataURI(makeSVG()),
-sizes:"192x192",
-type:"image/svg+xml",
-purpose:"any"
-},
-{
-src:dataURI(makeSVG()),
-sizes:"512x512",
-type:"image/svg+xml",
-purpose:"any"
-}
-]
-
-};
-
-}
-
-/* ВСТАВКА В HEAD */
 
 function injectHead(html,additions){
-
-let lower=html.toLowerCase();
-
-let headStart=lower.indexOf("<head");
-
-if(headStart<0){
-
-let htmlStart=lower.indexOf("<html");
-
-if(htmlStart>=0){
-
-let end=lower.indexOf(">",htmlStart);
-
-if(end>=0){
-
-return html.slice(0,end+1)+
-"\n<head>\n"+
-additions+
-"\n</head>\n"+
-html.slice(end+1);
-
+ const lower=html.toLowerCase();
+ const start=lower.indexOf("<head");
+ if(start>=0){
+  const end=lower.indexOf(">",start);
+  if(end>=0){
+   const close=lower.indexOf("</head>",end);
+   if(close>=0)return html.slice(0,close)+additions+"\n"+html.slice(close);
+   return html.slice(0,end+1)+additions+"</head>"+html.slice(end+1);
+  }
+ }
+ const htmlStart=lower.indexOf("<html");
+ if(htmlStart>=0){
+  const end=lower.indexOf(">",htmlStart);
+  if(end>=0)return html.slice(0,end+1)+"<head>"+additions+"</head>"+html.slice(end+1);
+ }
+ return "<!DOCTYPE html><html lang=\"ru\"><head><meta charset=\"UTF-8\">"+additions+"</head><body>"+html+"</body></html>";
 }
 
+function makeSVG(settings){
+ const color=COLORS.find(c=>c.value===settings.background);
+ const defs=color&&color.a?`<linearGradient id="g"><stop stop-color="${color.a}"/><stop offset="1" stop-color="${color.b}"/></linearGradient>`:"";
+ const fill=color&&color.a?"url(#g)":settings.background;
+ const shape=settings.shape==="circle"?'<circle cx="256" cy="256" r="256"':'<rect width="512" height="512" rx="112"';
+ const close=settings.shape==="circle"?'/>':'/>';
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs>${defs}</defs>${shape} fill="${fill}" ${close}<text x="256" y="256" font-size="${settings.symbolSize*4.5}" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" fill="#ffffff">${escapeAttribute(settings.symbol)}</text></svg>`;
 }
-
-return "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"UTF-8\">\n"+
-additions+
-"\n</head>\n<body>\n"+
-html+
-"\n</body>\n</html>";
-
-}
-
-let headEnd=lower.indexOf(">",headStart);
-
-if(headEnd<0)return html;
-
-let closeHead=lower.indexOf("</head",headEnd);
-
-if(closeHead>=0){
-
-return html.slice(0,closeHead)+
-"\n"+
-additions+
-"\n"+
-html.slice(closeHead);
-
-}
-
-return html.slice(0,headEnd+1)+
-"\n"+
-additions+
-"\n</head>\n"+
-html.slice(headEnd+1);
-
-}
-
-/* УДАЛЕНИЕ СТАРЫХ ССЫЛОК НА ИКОНКИ И MANIFEST */
 
 function removeOldPwaLinks(html){
-
-return html.replace(
-/<link\b(?=[^>]*\brel\s*=\s*["'][^"']*(?:manifest|icon|apple-touch-icon)[^"']*["'])[^>]*>/gi,
-""
-);
-
+ return html.replace(/<link\b(?=[^>]*\brel\s*=\s*["'][^"']*(?:manifest|icon|apple-touch-icon)[^"']*["'])[^>]*>/gi,"")
+ .replace(/<meta\b(?=[^>]*\bname\s*=\s*["']theme-color["'])[^>]*>/gi,"")
+ .replace(/<style\b[^>]*id=["']pwa-app-maker-wrapper["'][^>]*>[\s\S]*?<\/style\s*>/gi,"");
 }
 
-/* ОБЩИЕ МЕТАТЕГИ И ТЕМА */
-
-function makeCommonHeadAdditions(){
-
-const appName=$("appName").value.trim()||"My App";
-const svg=makeSVG();
-const themeCSS=makeThemeCSS();
-
-const themeStyle=themeCSS?
-`<style id="pwa-app-maker-theme">\n${themeCSS}\n</style>`:
-"";
-
-return `
-
-<meta name="theme-color" content="${escapeAttribute(selectedColor)}">
+function buildHtml(settings){
+ const source=$("sourceCode").value.trim();
+ if(!source){toast("Сначала вставь исходный HTML-код");return null;}
+ let html=removeOldPwaLinks(source);
+ const svg=encodeURIComponent(makeSVG(settings));
+ const additions=`
+<meta name="theme-color" content="${settings.accent}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="${escapeAttribute(appName)}">
-<meta name="application-name" content="${escapeAttribute(appName)}">
-
-<link rel="icon" type="image/svg+xml" href="${dataURI(svg)}">
-<link rel="apple-touch-icon" href="${dataURI(svg)}">
-
-${themeStyle}
-
+<meta name="apple-mobile-web-app-title" content="${escapeAttribute(settings.name)}">
+<meta name="application-name" content="${escapeAttribute(settings.name)}">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${svg}">
+<link rel="apple-touch-icon" href="data:image/svg+xml,${svg}">
+<style id="pwa-app-maker-wrapper">${makeWrapperCSS(settings)}</style>
 `;
-
+ return injectHead(html,additions);
 }
 
-/* СБОРКА ОДИНОЧНОГО HTML */
-
-function build(){
-
-let source=$("sourceCode").value.trim();
-
-if(!source){
-notify("Сначала вставь HTML-код приложения");
-return null;
-}
-
-let result=injectHead(
-source,
-makeCommonHeadAdditions()+
-`<link rel="manifest" href="${dataURI(JSON.stringify(makeManifest()))}">`
-);
-
-builtCode=result;
-
-$("buildStatus").textContent=
-"✓ Приложение собрано. Размер: "+
-new Blob([result]).size.toLocaleString("ru-RU")+
-" байт. Тема: "+THEMES[selectedTheme].name+".";
-
-saveCurrentProject(result);
-
-return result;
-
-}
-
-function buildApp(){
-
-let result=build();
-
-if(result)notify("Приложение успешно собрано!");
-
-}
-
-/* ТЕСТ-ЗАПУСК */
-
-function testApp(){
-
-let result=build();
-
-if(!result)return;
-
-$("previewTitle").textContent=
-$("appName").value||"Предпросмотр";
-
-$("previewFrame").srcdoc=result;
-
-$("preview").classList.add("show");
-
-}
-
-function closePreview(){
-
-$("previewFrame").srcdoc="";
-$("preview").classList.remove("show");
-
-}
-
-/* ОТКРЫТИЕ В НОВОЙ ВКЛАДКЕ */
-
-function openFullscreen(){
-
-let result=build();
-
-if(!result)return;
-
-try{
-
-let blob=new Blob(
-[result],
-{type:"text/html;charset=utf-8"}
-);
-
-let url=URL.createObjectURL(blob);
-
-activeBlobUrls.push(url);
-
-let newTab=window.open(url,"_blank");
-
-if(!newTab){
-
-URL.revokeObjectURL(url);
-activeBlobUrls=activeBlobUrls.filter(x=>x!==url);
-
-notify("Браузер заблокировал новую вкладку. Разреши всплывающие окна.");
-return;
-
-}
-
-notify("Сайт открыт в новой вкладке!");
-
-setTimeout(()=>{
-
-URL.revokeObjectURL(url);
-activeBlobUrls=activeBlobUrls.filter(x=>x!==url);
-
-},120000);
-
-}catch(e){
-
-notify("Не удалось открыть сайт. Попробуй ещё раз.");
-
-}
-
-}
-
-/* СКАЧИВАНИЕ HTML */
-
-function downloadApp(){
-
-let result=build();
-
-if(!result)return;
-
-let filename=getSlug();
-
-let blob=new Blob(
-[result],
-{type:"text/html;charset=utf-8"}
-);
-
-downloadBlob(blob,filename+".html");
-
-notify("HTML-файл подготовлен для скачивания");
-
-}
-
-function downloadBlob(blob,filename){
-
-let url=URL.createObjectURL(blob);
-
-let a=document.createElement("a");
-
-a.href=url;
-a.download=filename;
-
-document.body.appendChild(a);
-a.click();
-a.remove();
-
-setTimeout(()=>{
-URL.revokeObjectURL(url);
-},5000);
-
-}
-
-/* КОПИРОВАНИЕ */
-
-async function copyText(text){
-
-try{
-
-if(navigator.clipboard&&navigator.clipboard.writeText){
-await navigator.clipboard.writeText(text);
-return true;
-}
-
-}catch(e){}
-
-try{
-
-let ta=document.createElement("textarea");
-
-ta.value=text;
-ta.style.position="fixed";
-ta.style.opacity="0";
-ta.style.left="-9999px";
-
-document.body.appendChild(ta);
-
-ta.focus();
-ta.select();
-
-let ok=document.execCommand("copy");
-
-ta.remove();
-
-return ok;
-
-}catch(e){
-
-return false;
-
-}
-
-}
-
-async function copyBuiltCode(){
-
-let result=build();
-
-if(!result)return;
-
-let ok=await copyText(result);
-
-notify(
-ok?
-"Готовый код скопирован!":
-"Не удалось скопировать. Попробуй скачать файл."
-);
-
-}
-
-/* ВСТАВКА */
-
-async function pasteCode(){
-
-let area=$("sourceCode");
-
-try{
-
-if(!navigator.clipboard||!navigator.clipboard.readText){
-throw new Error("Clipboard unavailable");
-}
-
-let text=await navigator.clipboard.readText();
-
-area.value=text;
-
-$("clipboardStatus").textContent=
-"✓ Текст вставлен из буфера обмена";
-
-builtCode="";
-
-notify("Код вставлен");
-
-}catch(e){
-
-area.focus();
-area.select();
-
-$("clipboardStatus").textContent=
-"Браузер запретил доступ к буферу. Нажми и удерживай поле, затем выбери «Вставить».";
-
-notify("Разреши доступ к буферу или вставь текст вручную");
-
-}
-
-}
-
-/* GITHUB */
-
-async function publishGitHub(){
-
-let result=build();
-
-if(!result)return;
-
-let githubTab=window.open("about:blank","_blank");
-
-let ok=await copyText(result);
-
-if(ok){
-
-$("githubStatus").textContent=
-"✓ HTML скопирован. Создай репозиторий и вставь код в index.html.";
-
-notify("Готовый код скопирован! Создай репозиторий и вставь его в index.html");
-
-}else{
-
-$("githubStatus").textContent=
-"Не удалось автоматически скопировать код. Используй кнопку «Скопировать готовый код».";
-
-notify("Не удалось скопировать код. Попробуй вручную.");
-
-}
-
-if(githubTab){
-
-githubTab.location.href="https://github.com/new";
-
-}else{
-
-notify("Разреши открытие новой вкладки и перейди на GitHub.");
-
-}
-
-}
-
-/* =====================================================
-   ГЕНЕРАЦИЯ PNG-ИКОНКИ ЧЕРЕЗ CANVAS
-===================================================== */
-
-function createPngIcon(size){
-
-return new Promise((resolve,reject)=>{
-
-try{
-
-const canvas=document.createElement("canvas");
-
-canvas.width=size;
-canvas.height=size;
-canvas.className="hidden-canvas";
-
-document.body.appendChild(canvas);
-
-const ctx=canvas.getContext("2d");
-
-if(!ctx){
-canvas.remove();
-reject(new Error("Canvas недоступен"));
-return;
-}
-
-const radius=size*0.22;
-
-ctx.clearRect(0,0,size,size);
-
-ctx.fillStyle=selectedColor;
-ctx.fillRect(0,0,size,size);
-
-/* Скругленный фон */
-
-ctx.globalCompositeOperation="destination-in";
-ctx.beginPath();
-ctx.moveTo(radius,0);
-ctx.lineTo(size-radius,0);
-ctx.quadraticCurveTo(size,0,size,radius);
-ctx.lineTo(size,size-radius);
-ctx.quadraticCurveTo(size,size,size-radius,size);
-ctx.lineTo(radius,size);
-ctx.quadraticCurveTo(0,size,0,size-radius);
-ctx.lineTo(0,radius);
-ctx.quadraticCurveTo(0,0,radius,0);
-ctx.closePath();
-ctx.fill();
-
-ctx.globalCompositeOperation="source-over";
-
-/* Эмодзи или символ */
-
-const symbol=$("iconText").value.trim()||"🚀";
-
-let fontSize=size*0.48;
-
-if(symbol.length>3)fontSize=size*0.36;
-if(symbol.length>5)fontSize=size*0.29;
-
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-ctx.font=`${fontSize}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Arial,sans-serif`;
-
-ctx.fillStyle="#ffffff";
-ctx.shadowColor="#00000040";
-ctx.shadowBlur=size*0.025;
-ctx.shadowOffsetY=size*0.015;
-
-ctx.fillText(symbol,size/2,size/2+size*0.025,size*0.82);
-
-ctx.shadowBlur=0;
-ctx.shadowOffsetY=0;
-
-const dataUrl=canvas.toDataURL("image/png");
-
-canvas.remove();
-
-const base64=dataUrl.split(",")[1];
-
-const binary=atob(base64);
-const bytes=new Uint8Array(binary.length);
-
-for(let i=0;i<binary.length;i++){
-bytes[i]=binary.charCodeAt(i);
-}
-
-resolve(bytes);
-
-}catch(error){
-reject(error);
-}
-
-});
-
-}
-
-/* =====================================================
-   ПОДГОТОВКА PWA INDEX.HTML
-===================================================== */
-
-function buildPwaIndex(baseHtml){
-
-let html=removeOldPwaLinks(baseHtml);
-
-const appName=$("appName").value.trim()||"My App";
-
-const additions=`
-
-<meta name="theme-color" content="${escapeAttribute(selectedColor)}">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="${escapeAttribute(appName)}">
-<meta name="application-name" content="${escapeAttribute(appName)}">
-
+function buildPwaIndex(settings){
+ let html=buildHtml(settings);
+ if(!html)return null;
+ html=removeOldPwaLinks(html);
+ const additions=`
+<meta name="theme-color" content="${settings.accent}">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-
 `;
+ html=injectHead(html,additions);
 
-html=injectHead(html,additions);
+ // Удаляем старую регистрацию SW без буквального закрывающего script-тега в исходном JS.
+ const closeScriptTag="<"+"/script>";
+ const swPattern=/<script\b[^>]*id=["']pwa-app-maker-service-worker["'][\s\S]*?/gi;
+ const swRegex=new RegExp(swPattern.source+closeScriptTag.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+ html=html.replace(swRegex,"");
 
-/* Регистрируем Service Worker только в настоящем размещенном PWA */
-
-const serviceWorkerScript=`
-
+ const swScript=`
 <script id="pwa-app-maker-service-worker">
 (function(){
-if("serviceWorker" in navigator){
-window.addEventListener("load",function(){
-navigator.serviceWorker.register("./sw.js",{scope:"./"})
-.then(function(registration){
-console.log("PWA Service Worker зарегистрирован:",registration.scope);
-})
-.catch(function(error){
-console.error("Ошибка регистрации Service Worker:",error);
-});
-});
-}
+ if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+   navigator.serviceWorker.register("./sw.js",{scope:"./"})
+    .then(function(registration){console.log("PWA готов:",registration.scope);})
+    .catch(function(error){console.error("Ошибка Service Worker:",error);});
+  });
+ }
 })();
-<\/script>
+`+closeScriptTag;
 
+ const bodyEnd=html.toLowerCase().lastIndexOf("</body>");
+ if(bodyEnd>=0)html=html.slice(0,bodyEnd)+swScript+"\n"+html.slice(bodyEnd);
+ else html+=swScript;
+ return html;
+}
+
+function makeManifest(settings){
+ const color=COLORS.find(c=>c.value===settings.background);
+ const background=color&&color.a?color.a:settings.background;
+ return{
+  id:"./",
+  name:settings.name,
+  short_name:settings.name.slice(0,12),
+  description:"Mobile web application",
+  start_url:"./index.html",
+  scope:"./",
+  display:"standalone",
+  orientation:settings.orientation,
+  background_color:background,
+  theme_color:settings.accent,
+  icons:[
+   {src:"./icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
+   {src:"./icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"}
+  ]
+ };
+}
+
+function makeServiceWorker(packageName){
+ const cacheName="pwa-"+packageName+"-v1";
+ return `"use strict";
+const CACHE_NAME=${JSON.stringify(cacheName)};
+const APP_FILES=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png"];
+self.addEventListener("install",event=>{
+ event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)).then(()=>self.skipWaiting()));
+});
+self.addEventListener("activate",event=>{
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
+self.addEventListener("fetch",event=>{
+ const request=event.request;
+ if(request.method!=="GET")return;
+ const url=new URL(request.url);
+ if(url.origin!==self.location.origin)return;
+ if(request.mode==="navigate"){
+  event.respondWith(fetch(request).then(response=>{
+   if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}
+   return response;
+  }).catch(()=>caches.match(request).then(cached=>cached||caches.match("./index.html"))));
+  return;
+ }
+ event.respondWith(caches.match(request).then(cached=>{
+  if(cached)return cached;
+  return fetch(request).then(response=>{
+   if(response.ok&&response.type==="basic"){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}
+   return response;
+  });
+ }));
+});
+self.addEventListener("message",event=>{
+ if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();
+});
 `;
-
-/* Не допускаем повторной вставки скрипта конструктора */
-
-html=html.replace(
-/<script\b[^>]*id=["']pwa-app-maker-service-worker["'][\s\S]*?<\/script>/gi,
-""
-);
-
-const lower=html.toLowerCase();
-const bodyEnd=lower.lastIndexOf("</body>");
-
-if(bodyEnd>=0){
-
-html=html.slice(0,bodyEnd)+
-serviceWorkerScript+
-"\n"+
-html.slice(bodyEnd);
-
-}else{
-
-html+=serviceWorkerScript;
-
 }
 
-return html;
+/* PNG: цветной эмодзи превращается в белую альфа-маску */
 
+function createPngIcon(size,settings){
+ return new Promise((resolve,reject)=>{
+  let canvas;
+  try{
+   canvas=document.createElement("canvas");
+   canvas.width=size;
+   canvas.height=size;
+   const ctx=canvas.getContext("2d");
+   if(!ctx)throw new Error("Canvas недоступен");
+
+   const color=COLORS.find(c=>c.value===settings.background);
+   const radius=settings.shape==="circle"?size/2:size*.22;
+
+   ctx.clearRect(0,0,size,size);
+   ctx.save();
+   ctx.beginPath();
+   if(settings.shape==="circle"){
+    ctx.arc(size/2,size/2,size/2,0,Math.PI*2);
+   }else{
+    ctx.moveTo(radius,0);
+    ctx.lineTo(size-radius,0);
+    ctx.quadraticCurveTo(size,0,size,radius);
+    ctx.lineTo(size,size-radius);
+    ctx.quadraticCurveTo(size,size,size-radius,size);
+    ctx.lineTo(radius,size);
+    ctx.quadraticCurveTo(0,size,0,size-radius);
+    ctx.lineTo(0,radius);
+    ctx.quadraticCurveTo(0,0,radius,0);
+   }
+   ctx.closePath();
+   ctx.clip();
+
+   if(color&&color.a){
+    const gradient=ctx.createLinearGradient(0,0,size,size);
+    gradient.addColorStop(0,color.a);
+    gradient.addColorStop(1,color.b);
+    ctx.fillStyle=gradient;
+   }else ctx.fillStyle=settings.background;
+   ctx.fillRect(0,0,size,size);
+
+   const glyphCanvas=document.createElement("canvas");
+   glyphCanvas.width=size;
+   glyphCanvas.height=size;
+   const glyphCtx=glyphCanvas.getContext("2d");
+   if(!glyphCtx)throw new Error("Не удалось создать маску символа");
+
+   const fontSize=size*settings.symbolSize/100*1.8;
+   glyphCtx.font=`${fontSize}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Arial,sans-serif`;
+   glyphCtx.textAlign="center";
+   glyphCtx.textBaseline="middle";
+   glyphCtx.fillStyle="#ffffff";
+   glyphCtx.fillText(settings.symbol,size/2,size/2,size*.82);
+
+   glyphCtx.globalCompositeOperation="source-in";
+   glyphCtx.fillStyle="#ffffff";
+   glyphCtx.fillRect(0,0,size,size);
+
+   ctx.shadowColor="#00000045";
+   ctx.shadowBlur=size*.025;
+   ctx.shadowOffsetY=size*.015;
+   ctx.drawImage(glyphCanvas,0,0);
+   ctx.restore();
+
+   canvas.toBlob(blob=>{
+    canvas.remove();
+    if(!blob){reject(new Error("Не удалось создать PNG"));return;}
+    blob.arrayBuffer().then(buffer=>resolve(new Uint8Array(buffer))).catch(reject);
+   },"image/png");
+  }catch(error){
+   if(canvas)canvas.remove();
+   reject(error);
+  }
+ });
 }
 
-/* =====================================================
-   MANIFEST.JSON ДЛЯ ПОЛНОЦЕННОГО PWA
-===================================================== */
-
-function makePwaManifest(){
-
-const appName=$("appName").value.trim()||"My App";
-
-const backgroundColor=
-selectedTheme==="light"?
-"#f3f5f9":
-selectedTheme==="neon"?
-"#090b16":
-selectedTheme==="graphite"?
-"#17191f":
-"#10131c";
-
-return{
-
-id:"./",
-
-name:appName,
-
-short_name:appName.slice(0,12),
-
-description:"Mobile web application",
-
-start_url:"./index.html",
-
-scope:"./",
-
-display:"standalone",
-
-orientation:"portrait",
-
-background_color:backgroundColor,
-
-theme_color:selectedColor,
-
-icons:[
-{
-src:"./icon-192.png",
-sizes:"192x192",
-type:"image/png",
-purpose:"any"
-},
-{
-src:"./icon-512.png",
-sizes:"512x512",
-type:"image/png",
-purpose:"any"
-}
-]
-
-};
-
-}
-
-/* =====================================================
-   SERVICE WORKER
-===================================================== */
-
-function makeServiceWorker(){
-
-return `/* PWA APP MAKER SERVICE WORKER */
-
-"use strict";
-
-const CACHE_NAME = "pwa-app-cache-v1";
-
-const APP_FILES = [
-"./",
-"./index.html",
-"./manifest.json",
-"./icon-192.png",
-"./icon-512.png",
-"./sw.js"
-];
-
-/* Установка и предварительное кэширование */
-
-self.addEventListener("install", function(event){
-
-event.waitUntil(
-caches.open(CACHE_NAME)
-.then(function(cache){
-return cache.addAll(APP_FILES);
-})
-.then(function(){
-return self.skipWaiting();
-})
-);
-
-});
-
-/* Активация и очистка старых кэшей */
-
-self.addEventListener("activate", function(event){
-
-event.waitUntil(
-caches.keys()
-.then(function(cacheNames){
-
-return Promise.all(
-cacheNames.map(function(cacheName){
-
-if(cacheName !== CACHE_NAME){
-return caches.delete(cacheName);
-}
-
-return Promise.resolve();
-
-})
-);
-
-})
-.then(function(){
-return self.clients.claim();
-})
-);
-
-});
-
-/* Обработка запросов */
-
-self.addEventListener("fetch", function(event){
-
-const request = event.request;
-
-if(request.method !== "GET"){
-return;
-}
-
-const requestUrl = new URL(request.url);
-
-if(requestUrl.origin !== self.location.origin){
-return;
-}
-
-/* Для переходов по страницам сначала пробуем сеть */
-
-if(request.mode === "navigate"){
-
-event.respondWith(
-
-fetch(request)
-.then(function(response){
-
-const responseCopy = response.clone();
-
-caches.open(CACHE_NAME)
-.then(function(cache){
-cache.put(request,responseCopy);
-});
-
-return response;
-
-})
-.catch(function(){
-
-return caches.match(request)
-.then(function(cached){
-
-return cached || caches.match("./index.html");
-
-});
-
-})
-
-);
-
-return;
-
-}
-
-/* Для остальных файлов используем Cache First */
-
-event.respondWith(
-
-caches.match(request)
-.then(function(cached){
-
-if(cached){
-return cached;
-}
-
-return fetch(request)
-.then(function(response){
-
-if(
-response &&
-response.status === 200 &&
-response.type === "basic"
-){
-
-const responseCopy = response.clone();
-
-caches.open(CACHE_NAME)
-.then(function(cache){
-cache.put(request,responseCopy);
-});
-
-}
-
-return response;
-
-});
-
-})
-
-);
-
-});
-
-/* Сообщение для принудительной активации новой версии */
-
-self.addEventListener("message", function(event){
-
-if(event.data && event.data.type === "SKIP_WAITING"){
-self.skipWaiting();
-}
-
-});
-
-`;
-
-}
-
-/* =====================================================
-   ZIP: CRC32 БЕЗ СТОРОННИХ БИБЛИОТЕК
-===================================================== */
-
-const CRC32_TABLE=(function(){
-
-const table=new Uint32Array(256);
-
-for(let n=0;n<256;n++){
-
-let c=n;
-
-for(let k=0;k<8;k++){
-
-if(c&1){
-c=0xEDB88320^(c>>>1);
-}else{
-c=c>>>1;
-}
-
-}
-
-table[n]=c>>>0;
-
-}
-
-return table;
-
+/* ZIP STORE */
+
+const CRC_TABLE=(()=>{
+ const table=new Uint32Array(256);
+ for(let n=0;n<256;n++){
+  let c=n;
+  for(let k=0;k<8;k++)c=(c&1)?0xEDB88320^(c>>>1):c>>>1;
+  table[n]=c>>>0;
+ }
+ return table;
 })();
-
 function crc32(bytes){
-
-let crc=0xFFFFFFFF;
-
-for(let i=0;i<bytes.length;i++){
-
-crc=CRC32_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
-
+ let crc=0xFFFFFFFF;
+ for(let i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&255]^(crc>>>8);
+ return (crc^0xFFFFFFFF)>>>0;
 }
-
-return (crc^0xFFFFFFFF)>>>0;
-
+function concatArrays(arrays){
+ const total=arrays.reduce((sum,a)=>sum+a.length,0);
+ const result=new Uint8Array(total);
+ let offset=0;
+ for(const array of arrays){result.set(array,offset);offset+=array.length;}
+ return result;
 }
-
-/* =====================================================
-   ZIP: ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-===================================================== */
-
-function concatUint8Arrays(arrays){
-
-let totalLength=0;
-
-for(const arr of arrays){
-totalLength+=arr.length;
+function u16(view,offset,value){view.setUint16(offset,value,true);}
+function u32(view,offset,value){view.setUint32(offset,value>>>0,true);}
+function dosDate(){
+ const d=new Date();
+ const year=Math.max(1980,Math.min(2107,d.getFullYear()));
+ return{time:(d.getHours()<<11)|(d.getMinutes()<<5)|Math.floor(d.getSeconds()/2),date:((year-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()};
 }
-
-const result=new Uint8Array(totalLength);
-
-let offset=0;
-
-for(const arr of arrays){
-
-result.set(arr,offset);
-offset+=arr.length;
-
-}
-
-return result;
-
-}
-
-function writeUint16(view,offset,value){
-view.setUint16(offset,value,true);
-}
-
-function writeUint32(view,offset,value){
-view.setUint32(offset,value>>>0,true);
-}
-
-function getDosDateTime(date){
-
-let year=date.getFullYear();
-
-if(year<1980)year=1980;
-if(year>2107)year=2107;
-
-const dosTime=
-(date.getHours()<<11)|
-(date.getMinutes()<<5)|
-Math.floor(date.getSeconds()/2);
-
-const dosDate=
-((year-1980)<<9)|
-((date.getMonth()+1)<<5)|
-date.getDate();
-
-return{
-time:dosTime,
-date:dosDate
-};
-
-}
-
-/* =====================================================
-   ZIP: АРХИВ БЕЗ СЖАТИЯ
-   Метод ZIP 0 (STORE) — стандартный ZIP.
-   CRC32 и центральный каталог формируются вручную.
-===================================================== */
-
 function createZip(files){
+ const localParts=[];
+ const centralParts=[];
+ let offset=0;
+ const dt=dosDate();
+ for(const file of files){
+  const name=encoder.encode(file.name);
+  const data=file.data instanceof Uint8Array?file.data:encoder.encode(String(file.data));
+  if(data.length>0xFFFFFFFF)throw new Error("Файл слишком большой");
+  const crc=crc32(data);
+  const local=new Uint8Array(30+name.length);
+  const lv=new DataView(local.buffer);
+  u32(lv,0,0x04034b50);u16(lv,4,20);u16(lv,6,0x0800);u16(lv,8,0);
+  u16(lv,10,dt.time);u16(lv,12,dt.date);u32(lv,14,crc);
+  u32(lv,18,data.length);u32(lv,22,data.length);u16(lv,26,name.length);u16(lv,28,0);
+  local.set(name,30);
+  localParts.push(local,data);
 
-const encoder=new TextEncoder();
-
-const localParts=[];
-const centralParts=[];
-
-let localOffset=0;
-
-const now=getDosDateTime(new Date());
-
-for(const file of files){
-
-const nameBytes=encoder.encode(file.name);
-
-const data=
-file.data instanceof Uint8Array?
-file.data:
-encoder.encode(String(file.data));
-
-const checksum=crc32(data);
-
-const localHeader=new Uint8Array(30+nameBytes.length);
-const localView=new DataView(localHeader.buffer);
-
-writeUint32(localView,0,0x04034b50);
-writeUint16(localView,4,20);
-writeUint16(localView,6,0x0800);
-writeUint16(localView,8,0);
-writeUint16(localView,10,now.time);
-writeUint16(localView,12,now.date);
-writeUint32(localView,14,checksum);
-writeUint32(localView,18,data.length);
-writeUint32(localView,22,data.length);
-writeUint16(localView,26,nameBytes.length);
-writeUint16(localView,28,0);
-
-localHeader.set(nameBytes,30);
-
-localParts.push(localHeader);
-localParts.push(data);
-
-/* Центральная запись */
-
-const centralHeader=new Uint8Array(46+nameBytes.length);
-const centralView=new DataView(centralHeader.buffer);
-
-writeUint32(centralView,0,0x02014b50);
-writeUint16(centralView,4,20);
-writeUint16(centralView,6,20);
-writeUint16(centralView,8,0x0800);
-writeUint16(centralView,10,0);
-writeUint16(centralView,12,now.time);
-writeUint16(centralView,14,now.date);
-writeUint32(centralView,16,checksum);
-writeUint32(centralView,20,data.length);
-writeUint32(centralView,24,data.length);
-writeUint16(centralView,28,nameBytes.length);
-writeUint16(centralView,30,0);
-writeUint16(centralView,32,0);
-writeUint16(centralView,34,0);
-writeUint16(centralView,36,0);
-writeUint32(centralView,38,0);
-writeUint32(centralView,42,localOffset);
-
-centralHeader.set(nameBytes,46);
-
-centralParts.push(centralHeader);
-
-localOffset+=localHeader.length+data.length;
-
+  const central=new Uint8Array(46+name.length);
+  const cv=new DataView(central.buffer);
+  u32(cv,0,0x02014b50);u16(cv,4,20);u16(cv,6,20);u16(cv,8,0x0800);
+  u16(cv,10,0);u16(cv,12,dt.time);u16(cv,14,dt.date);u32(cv,16,crc);
+  u32(cv,20,data.length);u32(cv,24,data.length);u16(cv,28,name.length);
+  u16(cv,30,0);u16(cv,32,0);u16(cv,34,0);u16(cv,36,0);u32(cv,38,0);u32(cv,42,offset);
+  central.set(name,46);
+  centralParts.push(central);
+  offset+=local.length+data.length;
+ }
+ if(files.length>65535)throw new Error("Слишком много файлов");
+ const centralDirectory=concatArrays(centralParts);
+ const localData=concatArrays(localParts);
+ const end=new Uint8Array(22);
+ const ev=new DataView(end.buffer);
+ u32(ev,0,0x06054b50);u16(ev,4,0);u16(ev,6,0);
+ u16(ev,8,files.length);u16(ev,10,files.length);
+ u32(ev,12,centralDirectory.length);u32(ev,16,localData.length);u16(ev,20,0);
+ return concatArrays([localData,centralDirectory,end]);
 }
 
-/* Центральный каталог */
+function downloadBlob(blob,filename){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 
-const centralDirectory=concatUint8Arrays(centralParts);
+/* ФАЙЛЫ PWA */
 
-const localData=concatUint8Arrays(localParts);
-
-const endRecord=new Uint8Array(22);
-const endView=new DataView(endRecord.buffer);
-
-writeUint32(endView,0,0x06054b50);
-writeUint16(endView,4,0);
-writeUint16(endView,6,0);
-writeUint16(endView,8,files.length);
-writeUint16(endView,10,files.length);
-writeUint32(endView,12,centralDirectory.length);
-writeUint32(endView,16,localData.length);
-writeUint16(endView,20,0);
-
-return concatUint8Arrays([
-localData,
-centralDirectory,
-endRecord
-]);
-
+async function buildPwaFiles(settings){
+ const icon192=await createPngIcon(192,settings);
+ const icon512=await createPngIcon(512,settings);
+ const index=buildPwaIndex(settings);
+ if(!index)throw new Error("Не удалось подготовить index.html");
+ const manifest=JSON.stringify(makeManifest(settings),null,2);
+ const worker=makeServiceWorker(settings.packageName);
+ return[
+  {name:"index.html",data:encoder.encode(index),type:"text/html;charset=utf-8"},
+  {name:"manifest.json",data:encoder.encode(manifest),type:"application/manifest+json"},
+  {name:"sw.js",data:encoder.encode(worker),type:"text/javascript;charset=utf-8"},
+  {name:"icon-192.png",data:icon192,type:"image/png"},
+  {name:"icon-512.png",data:icon512,type:"image/png"}
+ ];
 }
 
-/* =====================================================
-   СБОРКА И СКАЧИВАНИЕ PWA ZIP
-===================================================== */
-
-async function downloadPwaZip(){
-
-const source=$("sourceCode").value.trim();
-
-if(!source){
-notify("Сначала вставь HTML-код приложения");
-return;
-}
-
-const button=document.querySelector(
-'button[onclick="downloadPwaZip()"]'
-);
-
-if(button){
-button.disabled=true;
-button.textContent="⏳ Создание PWA-пакета...";
-}
-
-$("zipStatus").textContent="Подготовка файлов и PNG-иконок...";
-
-try{
-
-/* Собираем базовый HTML с выбранной темой */
-
-const baseHtml=build();
-
-if(!baseHtml){
-return;
-}
-
-/* Формируем итоговый index.html для размещения на сервере */
-
-const pwaIndex=buildPwaIndex(baseHtml);
-
-/* Рисуем две PNG-иконки */
-
-const icon192=await createPngIcon(192);
-const icon512=await createPngIcon(512);
-
-/* Настоящий JSON-манифест */
-
-const manifest=makePwaManifest();
-const manifestText=JSON.stringify(manifest,null,2);
-
-/* Service Worker */
-
-const serviceWorker=makeServiceWorker();
-
-/* Ровно пять файлов в ZIP */
-
-const files=[
-
-{
-name:"index.html",
-data:new TextEncoder().encode(pwaIndex)
-},
-
-{
-name:"manifest.json",
-data:new TextEncoder().encode(manifestText)
-},
-
-{
-name:"sw.js",
-data:new TextEncoder().encode(serviceWorker)
-},
-
-{
-name:"icon-192.png",
-data:icon192
-},
-
-{
-name:"icon-512.png",
-data:icon512
-}
-
-];
-
-/* Создаем ZIP */
-
-$("zipStatus").textContent="Формирование ZIP-архива...";
-
-const zipBytes=createZip(files);
-
-const zipBlob=new Blob(
-[zipBytes],
-{type:"application/zip"}
-);
-
-const filename=getSlug()+"-pwa.zip";
-
-downloadBlob(zipBlob,filename);
-
-$("zipStatus").textContent=
-"✓ PWA-пакет создан: "+filename+
-". В архиве 5 файлов. Размер: "+
-zipBlob.size.toLocaleString("ru-RU")+" байт.";
-
-notify("PWA ZIP-пакет успешно создан!");
-
-}catch(error){
-
-console.error("PWA ZIP error:",error);
-
-$("zipStatus").textContent=
-"Ошибка сборки PWA-пакета: "+
-(error&&error.message?error.message:"неизвестная ошибка");
-
-notify("Не удалось создать ZIP. Попробуй ещё раз.");
-
-}finally{
-
-if(button){
-button.disabled=false;
-button.textContent="📦 Скачать полноценный PWA-пакет (.zip)";
-}
-
-}
-
-}
-
-/* =====================================================
-   РАБОТА С ПРОЕКТАМИ
-===================================================== */
+/* ПРОЕКТЫ */
 
 function readProjects(){
-
-try{
-
-let raw=localStorage.getItem(PROJECTS_KEY);
-
-if(raw){
-
-const parsed=JSON.parse(raw);
-
-return Array.isArray(parsed)?parsed:[];
-
+ try{
+  const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return [];}
 }
-
-/* Перенос проектов из предыдущей версии */
-
-let old=localStorage.getItem("pwa_app_maker_projects_v1");
-
-if(old){
-
-const parsed=JSON.parse(old);
-
-return Array.isArray(parsed)?parsed:[];
-
-}
-
-return [];
-
-}catch(e){
-
-return [];
-
-}
-
-}
-
 function saveProjects(){
-
-try{
-
-localStorage.setItem(
-PROJECTS_KEY,
-JSON.stringify(projects)
-);
-
-return true;
-
-}catch(e){
-
-notify("Хранилище переполнено или недоступно");
-return false;
-
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(projects));return true;}
+ catch(e){toast("Не удалось сохранить проекты: хранилище переполнено");return false;}
 }
-
+function getProjectWord(n){
+ const last=n%10;
+ const lastTwo=n%100;
+ if(lastTwo>=11&&lastTwo<=14)return "проектов";
+ if(last===1)return "проект";
+ if(last>=2&&last<=4)return "проекта";
+ return "проектов";
 }
-
-function saveCurrentProject(code){
-
-let name=$("appName").value.trim()||"My App";
-
-let filename=getSlug();
-
-let existing=projects.find(p=>p.filename===filename);
-
-let project={
-
-id:existing?
-existing.id:
-Date.now().toString(36)+Math.random().toString(36).slice(2,6),
-
-name,
-
-filename,
-
-code,
-
-icon:$("iconText").value.trim()||"🚀",
-
-color:selectedColor,
-
-theme:selectedTheme,
-
-updated:Date.now()
-
-};
-
-if(existing){
-
-Object.assign(existing,project);
-
-}else{
-
-projects.unshift(project);
-
+function saveCurrentProject(code,settings){
+ const existing=projects.find(p=>p.packageName===settings.packageName);
+ const project={
+  id:existing?existing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+  name:settings.name,packageName:settings.packageName,code,
+  symbol:settings.symbol,background:settings.background,shape:settings.shape,
+  symbolSize:settings.symbolSize,orientation:settings.orientation,
+  native:settings.native,font:settings.font,accent:settings.accent,
+  accentEnabled:settings.accentEnabled,updated:Date.now()
+ };
+ if(existing)Object.assign(existing,project);
+ else projects.unshift(project);
+ saveProjects();
+ renderProjects();
 }
-
-saveProjects();
-renderProjects();
-
+function formatDate(value){
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?"Дата неизвестна":date.toLocaleString("ru-RU");
 }
-
-/* ПРАВИЛЬНОЕ СКЛОНЕНИЕ СЧЕТЧИКА */
-
-function getProjectWord(number){
-
-const n=Math.abs(number)%100;
-const last=n%10;
-
-if(n>=11&&n<=14){
-return "проектов";
-}
-
-if(last===1){
-return "проект";
-}
-
-if(last>=2&&last<=4){
-return "проекта";
-}
-
-return "проектов";
-
-}
-
-function formatProjectDate(value){
-
-const fallback=new Date().toLocaleString("ru-RU");
-
-if(value===null||value===undefined||value===""){
-return fallback;
-}
-
-const date=new Date(value);
-
-if(!Number.isNaN(date.getTime())){
-return date.toLocaleString("ru-RU");
-}
-
-if(typeof value==="string"&&value.trim()){
-return value.trim();
-}
-
-return fallback;
-
-}
-
-/* ОТОБРАЖЕНИЕ ПРОЕКТОВ */
-
 function renderProjects(){
-
-$("projectCount").textContent=
-projects.length+" "+getProjectWord(projects.length);
-
-let list=$("projectsList");
-
-if(!projects.length){
-
-list.innerHTML=
-'<div class="empty">Пока нет сохраненных проектов.<br>Собери первое приложение!</div>';
-
-return;
-
+ $("projectCount").textContent=projects.length+" "+getProjectWord(projects.length);
+ const list=$("projectsList");
+ list.innerHTML="";
+ if(!projects.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="Пока нет сохранённых проектов. Собери своё первое приложение!";
+  list.appendChild(empty);
+  return;
+ }
+ projects.forEach(project=>{
+  const item=document.createElement("div");
+  item.className="project";
+  const top=document.createElement("div");
+  top.className="project-top";
+  const icon=document.createElement("div");
+  icon.className="project-icon";
+  icon.textContent=project.symbol||"🚀";
+  const color=COLORS.find(c=>c.value===project.background);
+  icon.style.background=color&&color.a?`linear-gradient(135deg,${color.a},${color.b})`:project.background||"#286bfa";
+  const info=document.createElement("div");
+  info.className="project-info";
+  const name=document.createElement("div");
+  name.className="project-name";
+  name.textContent=project.name||"Без названия";
+  const meta=document.createElement("div");
+  meta.className="project-meta";
+  meta.textContent=formatDate(project.updated);
+  const packageInfo=document.createElement("div");
+  packageInfo.className="project-meta";
+  packageInfo.textContent=(project.packageName||"my-app")+"-pwa.zip";
+  info.append(name,meta,packageInfo);
+  top.append(icon,info);
+  const actions=document.createElement("div");
+  actions.className="project-actions";
+  const load=document.createElement("button");
+  load.type="button";load.className="btn small primary";load.textContent="Загрузить в редактор";
+  load.onclick=()=>loadProject(project.id);
+  const remove=document.createElement("button");
+  remove.type="button";remove.className="btn small danger";remove.textContent="Удалить";
+  remove.onclick=()=>deleteProject(project.id);
+  actions.append(load,remove);
+  item.append(top,actions);
+  list.appendChild(item);
+ });
 }
-
-list.innerHTML=projects.map(p=>`
-
-<div class="project">
-
-<div class="row">
-
-<div class="project-name">
-${escapeXML(p.icon||"🚀")} ${escapeXML(p.name||"Без названия")}
-</div>
-
-<span class="version">
-${escapeXML(p.filename||"my-app")}.html
-</span>
-
-</div>
-
-<div class="project-meta">
-Изменено: ${escapeXML(formatProjectDate(p.updated))}
-</div>
-
-<div class="project-meta">
-Тема: ${escapeXML((THEMES[p.theme]||THEMES.original).name)}
-</div>
-
-<div class="project-actions">
-
-<button type="button" class="btn small primary" onclick="loadProject('${escapeXML(p.id)}')">
-Загрузить
-</button>
-
-<button type="button" class="btn small danger" onclick="deleteProject('${escapeXML(p.id)}')">
-Удалить
-</button>
-
-</div>
-
-</div>
-
-`).join("");
-
-}
-
-/* ЗАГРУЗКА ПРОЕКТА */
-
 function loadProject(id){
-
-let p=projects.find(x=>x.id===id);
-
-if(!p)return;
-
-$("appName").value=p.name||"My App";
-
-$("fileName").value=p.filename||"my-app";
-
-manualFilename=true;
-
-$("sourceCode").value=p.code||"";
-
-$("iconText").value=p.icon||"🚀";
-
-selectedColor=p.color||"#286bfa";
-
-selectedTheme=THEMES[p.theme]?p.theme:"original";
-
-document.querySelectorAll(".color").forEach(b=>{
-
-b.classList.toggle(
-"selected",
-b.dataset.color===selectedColor
-);
-
-});
-
-loadThemeButtons();
-updateIcon();
-
-builtCode="";
-
-$("buildStatus").textContent=
-"Проект загружен в редактор. Для новой сборки нажми «Собрать приложение».";
-
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
-
-notify("Проект загружен");
-
+ const p=projects.find(x=>x.id===id);
+ if(!p)return;
+ $("appName").value=p.name||"My App";
+ $("packageName").value=p.packageName||"my-app";
+ $("sourceCode").value=p.code||"";
+ $("iconSymbol").value=p.symbol||"🚀";
+ $("orientation").value=p.orientation||"portrait";
+ $("symbolSize").value=p.symbolSize||50;
+ $("fontStyle").value=p.font||"original";
+ $("accentColor").value=p.accent||"#416ef0";
+ $("accentHex").value=p.accent||"#416ef0";
+ selectedBackground=p.background||COLORS[0].value;
+ selectedShape=p.shape||"square";
+ $("nativeSwitch").classList.toggle("on",p.native!==false);
+ $("accentSwitch").classList.toggle("on",p.accentEnabled!==false);
+ document.querySelectorAll("[data-shape]").forEach(b=>b.classList.toggle("selected",b.dataset.shape===selectedShape));
+ renderPalette();updateIcon();updateEditorInfo();saveDraft();
+ showPage("design");
+ toast("Проект загружен в редактор");
 }
-
-/* УДАЛЕНИЕ ПРОЕКТА */
-
 function deleteProject(id){
-
-showConfirm(
-"Удалить проект?",
-"Сохраненный проект будет удален из списка.",
-()=>{
-
-projects=projects.filter(p=>p.id!==id);
-
-saveProjects();
-renderProjects();
-
-notify("Проект удален");
-
+ confirmBox("Удалить проект?","Проект будет удалён из локального хранилища.",()=>{
+  projects=projects.filter(p=>p.id!==id);
+  saveProjects();renderProjects();toast("Проект удалён");
+ });
 }
-);
-
-/* МОДАЛЬНОЕ ОКНО */
-
-}
-
-function showConfirm(title,text,callback){
-
-$("modalTitle").textContent=title;
-$("modalText").textContent=text;
-
-$("modalBack").classList.add("show");
-
-$("modalConfirm").onclick=()=>{
-
-$("modalBack").classList.remove("show");
-
-callback();
-
+$("deleteAllBtn").onclick=()=>{
+ if(!projects.length){toast("Список проектов пуст");return;}
+ confirmBox("Удалить все проекты?","Все проекты будут удалены без возможности восстановления.",()=>{
+  projects=[];saveProjects();renderProjects();toast("База проектов очищена");
+ });
 };
 
+function prepareProject(){
+ const settings=getSettings();
+ const code=$("sourceCode").value.trim();
+ if(!code){toast("Вставь HTML-код перед сборкой");return null;}
+ const html=buildHtml(settings);
+ if(!html)return null;
+ saveCurrentProject(code,settings);
+ saveDraft();
+ return{settings,html};
 }
 
-function closeModal(){
-$("modalBack").classList.remove("show");
+/* ПРЕДПРОСМОТР */
+
+function testApp(){
+ const result=prepareProject();
+ if(!result)return;
+ const pwaHtml=buildPwaIndex(result.settings);
+ if(!pwaHtml)return;
+ $("previewTitle").textContent=result.settings.name;
+ $("previewFrame").srcdoc=pwaHtml;
+ $("preview").classList.add("show");
+ previewLandscape=false;
+ updateRotationButton();
 }
-
-/* ОЧИСТКА РЕДАКТОРА */
-
-function clearCode(){
-
-if(!$("sourceCode").value)return;
-
-showConfirm(
-"Очистить редактор?",
-"Весь HTML-код в редакторе будет удален.",
-()=>{
-
-$("sourceCode").value="";
-builtCode="";
-
-$("buildStatus").textContent="";
-$("clipboardStatus").textContent="";
-$("zipStatus").textContent="";
-
-notify("Редактор очищен");
-
+$("testBtn").onclick=testApp;
+function closePreview(){
+ $("previewFrame").srcdoc="";
+ $("preview").classList.remove("show");
 }
-);
-
+$("closePreview").onclick=closePreview;
+function updateRotationButton(){
+ $("rotateBtn").textContent=previewLandscape?"📲 Альбом":"📱 Портрет";
 }
+$("rotateBtn").onclick=()=>{
+ previewLandscape=!previewLandscape;
+ updateRotationButton();
+ const frame=$("previewFrame");
+ frame.style.width="100%";
+ frame.style.height="100%";
+ if(frame.contentWindow){
+  try{frame.contentWindow.dispatchEvent(new Event("resize"));}catch(e){}
+ }
+};
 
-/* УДАЛЕНИЕ ВСЕХ ПРОЕКТОВ */
+/* РЕДАКТОР */
 
-function clearProjects(){
-
-if(!projects.length){
-notify("Список проектов уже пуст");
-return;
+function updateEditorInfo(){
+ const code=$("sourceCode").value;
+ const lines=code?code.split("\n").length:0;
+ const bytes=encoder.encode(code).length;
+ $("lineCount").textContent="Строк: "+lines;
+ $("codeSize").textContent="Размер: "+(bytes/1024).toFixed(2)+" КБ";
 }
+$("sourceCode").addEventListener("input",()=>{
+ updateEditorInfo();
+ detectSourceMetadata($("sourceCode").value);
+ saveDraft();
+});
+$("clearBtn").onclick=()=>{
+ if(!$("sourceCode").value)return;
+ confirmBox("Очистить редактор?","Весь исходный код будет удалён из поля редактора.",()=>{
+  $("sourceCode").value="";
+  updateEditorInfo();
+  $("editorStatus").textContent="";
+  saveDraft();
+  toast("Редактор очищен");
+ });
+};
+$("pasteBtn").onclick=async()=>{
+ try{
+  const text=await navigator.clipboard.readText();
+  if(!text){toast("Буфер обмена пуст");return;}
+  $("sourceCode").value=text;
+  updateEditorInfo();
+  detectSourceMetadata(text);
+  saveDraft();
+  $("editorStatus").textContent="✓ Код вставлен из буфера обмена";
+  toast("Код вставлен");
+ }catch(e){
+  $("sourceCode").focus();
+  $("editorStatus").textContent="Разреши доступ к буферу или удерживай поле и выбери «Вставить».";
+  toast("Вставь код вручную");
+ }
+};
 
-showConfirm(
-"Удалить все проекты?",
-"Все сохраненные проекты будут удалены без возможности восстановления.",
-()=>{
+/* ZIP */
 
-projects=[];
-
-saveProjects();
-renderProjects();
-
-notify("Список проектов очищен");
-
+async function downloadPwaZip(){
+ const button=$("zipBtn");
+ button.disabled=true;
+ button.textContent="⏳ Создание архива...";
+ try{
+  const result=prepareProject();
+  if(!result)return;
+  $("zipStatus").textContent="Создание файлов и PNG-иконок...";
+  const files=await buildPwaFiles(result.settings);
+  $("zipStatus").textContent="Формирование ZIP-архива...";
+  const zip=createZip(files);
+  const blob=new Blob([zip],{type:"application/zip"});
+  downloadBlob(blob,result.settings.packageName+"-pwa.zip");
+  $("zipStatus").textContent="✓ Архив создан. 5 файлов. Размер: "+(blob.size/1024).toFixed(2)+" КБ.";
+  toast("PWA-пакет успешно создан!");
+ }catch(error){
+  console.error(error);
+  $("zipStatus").textContent="Ошибка: "+error.message;
+  toast("Ошибка при создании ZIP");
+ }finally{
+  button.disabled=false;
+  button.textContent="📦 Скачать готовый PWA-пакет (.zip)";
+ }
 }
-);
+$("zipBtn").onclick=downloadPwaZip;
 
-/* Конец функции */
+/* СКАЧИВАНИЕ ПЯТИ ФАЙЛОВ ПО ОТДЕЛЬНОСТИ */
 
-}
+$("filesBtn").onclick=async()=>{
+ const button=$("filesBtn");
+ button.disabled=true;
+ const original=button.textContent;
+ try{
+  const result=prepareProject();
+  if(!result)return;
+  $("zipStatus").textContent="Подготовка пяти файлов...";
+  const files=await buildPwaFiles(result.settings);
+  for(let i=0;i<files.length;i++){
+   const file=files[i];
+   const blob=new Blob([file.data],{type:file.type});
+   downloadBlob(blob,file.name);
+   $("zipStatus").textContent="Скачивание "+(i+1)+" из 5: "+file.name;
+   if(i<files.length-1)await sleep(300);
+  }
+  $("zipStatus").textContent="✓ Все 5 файлов отправлены на скачивание.";
+  toast("Подготовлены 5 отдельных файлов");
+ }catch(error){
+  console.error(error);
+  $("zipStatus").textContent="Ошибка: "+error.message;
+  toast("Не удалось подготовить файлы");
+ }finally{
+  button.disabled=false;
+  button.textContent=original;
+ }
+};
 
-/* =====================================================
-   ИНИЦИАЛИЗАЦИЯ
-===================================================== */
+/* КОПИРОВАНИЕ ГОТОВОГО INDEX.HTML */
 
-projects=readProjects();
+$("copyIndexBtn").onclick=async()=>{
+ try{
+  const result=prepareProject();
+  if(!result)return;
+  const index=buildPwaIndex(result.settings);
+  if(!index)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   await navigator.clipboard.writeText(index);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=index;
+   area.style.position="fixed";
+   area.style.opacity="0";
+   document.body.appendChild(area);
+   area.select();
+   const copied=document.execCommand("copy");
+   area.remove();
+   if(!copied)throw new Error("Браузер не разрешил копирование");
+  }
+  toast("Готовый index.html скопирован");
+ }catch(error){
+  console.error(error);
+  toast("Не удалось скопировать. Проверь разрешение буфера обмена.");
+ }
+};
 
-renderProjects();
+/* ОДИН HTML */
 
+$("htmlBtn").onclick=()=>{
+ const result=prepareProject();
+ if(!result)return;
+ const blob=new Blob([result.html],{type:"text/html;charset=utf-8"});
+ downloadBlob(blob,result.settings.packageName+".html");
+ toast("HTML-файл скачивается");
+};
+
+/* GITHUB */
+
+$("githubBtn").onclick=()=>{
+ const settings=getSettings();
+ if(!$("sourceCode").value.trim()){toast("Сначала вставь HTML-код");return;}
+ const result=prepareProject();
+ if(!result)return;
+ const url="https://github.com/new?name="+encodeURIComponent(settings.packageName);
+ const tab=window.open(url,"_blank");
+ if(!tab){toast("Разреши открытие новой вкладки");return;}
+ toast("GitHub открыт. Создай репозиторий и загрузи 5 файлов из ZIP.");
+};
+
+/* РЕЗЕРВНАЯ КОПИЯ */
+
+$("backupBtn").onclick=()=>{
+ const backup={application:"PWA APP MAKER",version:"4.0",created:new Date().toISOString(),projects};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});
+ downloadBlob(blob,"pwa-app-maker-backup.json");
+ $("backupStatus").textContent="✓ Резервная копия подготовлена.";
+ toast("Бэкап сохранён");
+};
+$("restoreBtn").onclick=()=>$("restoreFile").click();
+
+$("restoreFile").addEventListener("change",async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ try{
+  const text=await file.text();
+  const data=JSON.parse(text);
+  const imported=Array.isArray(data)?data:data.projects;
+  if(!Array.isArray(imported))throw new Error("В файле не найдена база проектов");
+  const valid=imported.filter(p=>p&&typeof p==="object"&&typeof p.code==="string"&&typeof p.id==="string");
+  if(!valid.length&&imported.length)throw new Error("В файле нет корректных проектов");
+  confirmBox("Восстановить проекты?","Найдено проектов: "+valid.length+". Они будут добавлены к текущей базе. Совпадающие ID будут обновлены.",()=>{
+   valid.forEach(p=>{
+    const index=projects.findIndex(x=>x.id===p.id);
+    if(index>=0)projects[index]=p;
+    else projects.push(p);
+   });
+   saveProjects();renderProjects();
+   $("backupStatus").textContent="✓ Восстановлено проектов: "+valid.length;
+   toast("Резервная копия восстановлена");
+  });
+ }catch(error){
+  $("backupStatus").textContent="Ошибка: "+error.message;
+  toast("Не удалось прочитать JSON-файл");
+ }finally{
+  event.target.value="";
+ }
+});
+
+/* ИНИЦИАЛИЗАЦИЯ */
+
+restoreDraft();
+renderPalette();
+document.querySelectorAll("[data-shape]").forEach(b=>b.classList.toggle("selected",b.dataset.shape===selectedShape));
 updateIcon();
-
-updateFilename();
-
-loadThemeButtons();
+updateEditorInfo();
+projects=readProjects();
+renderProjects();
+saveDraft();
 
 </script>
-
 </body>
 </html>
