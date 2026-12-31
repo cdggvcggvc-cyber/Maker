@@ -1,110 +1,449 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10131c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>PWA App Maker</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131c;color:#f2f4fa;font-family:Arial,sans-serif;font-size:15px}
+
+body{
+margin:0;
+background:#10131c;
+color:#f2f4fa;
+font-family:Arial,sans-serif;
+font-size:15px
+}
+
 button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
-.app{max-width:600px;margin:auto;padding:20px 15px 45px}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+
+.app{
+max-width:600px;
+margin:auto;
+padding:20px 15px 45px
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:22px
+}
+
+.logo{
+font-size:23px;
+font-weight:900;
+letter-spacing:1px
+}
+
 .logo span{color:#6389ff}
-.subtitle{color:#858da3;font-size:12px;margin-top:5px}
-.version{background:#222b40;color:#8eafff;border-radius:20px;padding:7px 11px;font-size:11px}
-.card{background:#1b202d;border:1px solid #2b3243;border-radius:17px;padding:17px;margin-bottom:15px}
-.card h2{font-size:16px;margin:0 0 16px}
-.card h3{font-size:14px;margin:0 0 12px}
-.label{display:block;color:#aab1c2;font-size:12px;margin-bottom:7px}
+
+.subtitle{
+color:#858da3;
+font-size:12px;
+margin-top:5px
+}
+
+.version{
+background:#222b40;
+color:#8eafff;
+border-radius:20px;
+padding:7px 11px;
+font-size:11px;
+white-space:nowrap
+}
+
+.card{
+background:#1b202d;
+border:1px solid #2b3243;
+border-radius:17px;
+padding:17px;
+margin-bottom:15px
+}
+
+.card h2{
+font-size:16px;
+margin:0 0 16px
+}
+
+.card h3{
+font-size:14px;
+margin:0 0 12px
+}
+
+.label{
+display:block;
+color:#aab1c2;
+font-size:12px;
+margin-bottom:7px
+}
+
 .field{margin-bottom:14px}
-input,textarea{width:100%;background:#111621;color:#fff;border:1px solid #343d52;border-radius:11px;padding:13px;outline:none}
+
+input,textarea{
+width:100%;
+background:#111621;
+color:#fff;
+border:1px solid #343d52;
+border-radius:11px;
+padding:13px;
+outline:none
+}
+
 input:focus,textarea:focus{border-color:#648aff}
-textarea{height:260px;resize:vertical;font-family:monospace;font-size:12px;line-height:1.5;tab-size:2}
+
+textarea{
+height:260px;
+resize:vertical;
+font-family:monospace;
+font-size:12px;
+line-height:1.5;
+tab-size:2
+}
+
 button:active{transform:scale(.98)}
-.btn{width:100%;padding:14px;border-radius:11px;background:#30394d;color:white;font-weight:700;margin-top:8px}
+
+.btn{
+width:100%;
+padding:14px;
+border-radius:11px;
+background:#30394d;
+color:white;
+font-weight:700;
+margin-top:8px
+}
+
 .btn.primary{background:#416ef0}
 .btn.blue{background:#263e76}
 .btn.danger{background:#743b48}
 .btn.green{background:#237d5b}
-.btn.small{width:auto;padding:9px 11px;font-size:12px;margin:0}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;align-items:center;gap:9px}
-.row>*{flex:1;min-width:0}
-.icon-area{display:flex;align-items:center;gap:17px}
-.icon-preview{width:90px;height:90px;border-radius:23px;display:flex;align-items:center;justify-content:center;font-size:43px;flex-shrink:0;box-shadow:0 7px 24px #0005;border:1px solid #ffffff20}
+.btn.purple{background:#713bd1}
+.btn.github{background:#252b38;border:1px solid #46516a}
+
+.btn.small{
+width:auto;
+padding:9px 11px;
+font-size:12px;
+margin:0
+}
+
+.btn:disabled{
+opacity:.45;
+cursor:not-allowed
+}
+
+.row{
+display:flex;
+align-items:center;
+gap:9px
+}
+
+.row>*{
+flex:1;
+min-width:0
+}
+
+.icon-area{
+display:flex;
+align-items:center;
+gap:17px
+}
+
+.icon-preview{
+width:90px;
+height:90px;
+border-radius:23px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:43px;
+flex-shrink:0;
+box-shadow:0 7px 24px #0005;
+border:1px solid #ffffff20;
+overflow:hidden
+}
+
 .icon-options{flex:1}
-.colors{display:flex;gap:11px;margin-top:12px;flex-wrap:wrap}
-.color{width:32px;height:32px;border-radius:50%;border:3px solid transparent;outline:2px solid transparent}
+
+.colors{
+display:flex;
+gap:11px;
+margin-top:12px;
+flex-wrap:wrap
+}
+
+.color{
+width:32px;
+height:32px;
+border-radius:50%;
+border:3px solid transparent;
+outline:2px solid transparent;
+flex:0 0 32px
+}
+
 .color.selected{outline-color:#fff}
 .color[data-color="#18a66b"]{background:#18a66b}
 .color[data-color="#286bfa"]{background:#286bfa}
 .color[data-color="#803de8"]{background:#803de8}
 .color[data-color="#202431"]{background:#202431}
-.hint{font-size:11px;color:#858da3;line-height:1.5;margin-top:7px}
-.divider{height:1px;background:#30394a;margin:15px 0}
-.project{padding:13px 0;border-bottom:1px solid #30394a}
+
+.hint{
+font-size:11px;
+color:#858da3;
+line-height:1.5;
+margin-top:7px
+}
+
+.divider{
+height:1px;
+background:#30394a;
+margin:15px 0
+}
+
+.theme-options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.theme-option{
+background:#111621;
+border:2px solid #343d52;
+border-radius:12px;
+padding:12px 9px;
+color:#cbd2e2;
+text-align:center;
+font-size:12px;
+font-weight:700;
+min-height:78px;
+transition:.2s
+}
+
+.theme-option.selected{
+border-color:#648aff;
+background:#202e4c;
+color:#fff;
+box-shadow:0 0 0 2px #416ef030
+}
+
+.theme-icon{
+display:block;
+font-size:22px;
+margin-bottom:7px
+}
+
+.theme-description{
+font-size:10px;
+color:#858da3;
+font-weight:400;
+margin-top:4px
+}
+
+.project{
+padding:13px 0;
+border-bottom:1px solid #30394a
+}
+
 .project:last-child{border:0}
-.project-name{font-weight:700;overflow-wrap:anywhere}
-.project-meta{color:#8992a8;font-size:11px;margin-top:5px}
-.project-actions{display:flex;gap:7px;margin-top:10px}
+
+.project-name{
+font-weight:700;
+overflow-wrap:anywhere
+}
+
+.project-meta{
+color:#8992a8;
+font-size:11px;
+margin-top:5px
+}
+
+.project-actions{
+display:flex;
+gap:7px;
+margin-top:10px
+}
+
 .project-actions button{flex:1}
-.empty{text-align:center;color:#858da3;padding:20px 0;font-size:13px}
-.status{font-size:12px;color:#8eaaff;margin-top:9px;min-height:16px}
-.preview{position:fixed;inset:0;background:#080a10;z-index:20;display:none;flex-direction:column}
+
+.empty{
+text-align:center;
+color:#858da3;
+padding:20px 0;
+font-size:13px
+}
+
+.status{
+font-size:12px;
+color:#8eaaff;
+margin-top:9px;
+min-height:16px;
+line-height:1.5;
+overflow-wrap:anywhere
+}
+
+.preview{
+position:fixed;
+inset:0;
+background:#080a10;
+z-index:20;
+display:none;
+flex-direction:column
+}
+
 .preview.show{display:flex}
-.preview-head{height:55px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#1b202d;border-bottom:1px solid #343b4d}
+
+.preview-head{
+height:55px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 14px;
+background:#1b202d;
+border-bottom:1px solid #343b4d
+}
+
 .preview-head strong{font-size:14px}
-.preview iframe{width:100%;height:100%;border:0;background:white;flex:1}
-.preview-close{background:#333c50;color:#fff;border-radius:9px;padding:9px 15px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#303b54;color:white;padding:12px 18px;border-radius:12px;z-index:40;box-shadow:0 5px 25px #0008;max-width:90%;text-align:center;font-size:13px;display:none}
+
+.preview iframe{
+width:100%;
+height:100%;
+border:0;
+background:white;
+flex:1
+}
+
+.preview-close{
+background:#333c50;
+color:#fff;
+border-radius:9px;
+padding:9px 15px
+}
+
+.toast{
+position:fixed;
+bottom:22px;
+left:50%;
+transform:translateX(-50%);
+background:#303b54;
+color:white;
+padding:12px 18px;
+border-radius:12px;
+z-index:40;
+box-shadow:0 5px 25px #0008;
+max-width:90%;
+text-align:center;
+font-size:13px;
+display:none
+}
+
 .toast.show{display:block}
-.modal-back{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+
+.modal-back{
+position:fixed;
+inset:0;
+background:#000b;
+z-index:30;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px
+}
+
 .modal-back.show{display:flex}
-.modal{width:100%;max-width:400px;background:#202635;border:1px solid #39435b;border-radius:16px;padding:20px}
+
+.modal{
+width:100%;
+max-width:400px;
+background:#202635;
+border:1px solid #39435b;
+border-radius:16px;
+padding:20px
+}
+
 .modal h3{margin:0 0 12px}
-.modal p{color:#aab2c5;font-size:13px;line-height:1.6}
-.footer{text-align:center;color:#687187;font-size:11px;margin-top:22px}
+
+.modal p{
+color:#aab2c5;
+font-size:13px;
+line-height:1.6
+}
+
+.footer{
+text-align:center;
+color:#687187;
+font-size:11px;
+margin-top:22px
+}
+
+.hidden-canvas{
+position:absolute;
+width:1px;
+height:1px;
+left:-10000px;
+top:-10000px;
+visibility:hidden
+}
+
+@media(max-width:360px){
+.theme-options{grid-template-columns:1fr 1fr}
+.theme-option{font-size:11px;padding:10px 5px}
+.icon-area{gap:12px}
+.icon-preview{width:76px;height:76px;font-size:36px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <header class="header">
 <div>
 <div class="logo">PWA <span>APP MAKER</span></div>
 <div class="subtitle">Конструктор мобильных веб-приложений</div>
 </div>
-<div class="version">VERSION 1.0</div>
+<div class="version">VERSION 3.0</div>
 </header>
 
 <div class="card">
 <h2>01. Основные настройки</h2>
+
 <div class="field">
 <label class="label" for="appName">Название приложения</label>
 <input id="appName" type="text" value="My Finance" placeholder="Например, My Finance" oninput="updateFilename()">
 </div>
+
 <div class="field">
 <label class="label" for="fileName">Имя файла</label>
 <input id="fileName" type="text" value="my-finance" placeholder="my-finance" oninput="manualFilename=true;sanitizeFilename()">
-<div class="hint">Латиница, цифры и дефисы. Расширение .html добавится автоматически.</div>
+<div class="hint">Латиница, цифры и дефисы. Имя ZIP-архива будет иметь вид my-finance-pwa.zip.</div>
 </div>
 </div>
 
 <div class="card">
 <h2>02. Иконка приложения</h2>
+
 <div class="icon-area">
 <div class="icon-preview" id="iconPreview" style="background:#286bfa">🚀</div>
+
 <div class="icon-options">
 <label class="label" for="iconText">Символ или эмодзи</label>
 <input id="iconText" type="text" value="🚀" maxlength="8" oninput="updateIcon()">
 <div class="hint">Например: 🚀, 💰, M, F или ★</div>
 </div>
 </div>
+
 <div class="divider"></div>
+
 <label class="label">Цвет фона иконки</label>
+
 <div class="colors">
 <button type="button" class="color" data-color="#18a66b" onclick="selectColor(this)" aria-label="Зеленый"></button>
 <button type="button" class="color selected" data-color="#286bfa" onclick="selectColor(this)" aria-label="Синий"></button>
@@ -114,9 +453,47 @@ button:active{transform:scale(.98)}
 </div>
 
 <div class="card">
-<h2>03. Исходный HTML-код</h2>
+<h2>03. Стиль оформления</h2>
+
+<div class="theme-options">
+
+<button type="button" class="theme-option selected" data-theme="original" onclick="selectTheme(this)">
+<span class="theme-icon">🎨</span>
+Как в коде
+<div class="theme-description">Без изменений</div>
+</button>
+
+<button type="button" class="theme-option" data-theme="graphite" onclick="selectTheme(this)">
+<span class="theme-icon">🌑</span>
+Тёмный графит
+<div class="theme-description">Строгий тёмный стиль</div>
+</button>
+
+<button type="button" class="theme-option" data-theme="neon" onclick="selectTheme(this)">
+<span class="theme-icon">⚡</span>
+Кибер-неон
+<div class="theme-description">Неоновые акценты</div>
+</button>
+
+<button type="button" class="theme-option" data-theme="light" onclick="selectTheme(this)">
+<span class="theme-icon">☀️</span>
+Светлый минимализм
+<div class="theme-description">Чистый светлый стиль</div>
+</button>
+
+</div>
+
+<div class="hint" id="themeStatus">
+Выбран оригинальный стиль. Внешний вид сайта останется без изменений.
+</div>
+</div>
+
+<div class="card">
+<h2>04. Исходный HTML-код</h2>
+
 <div class="field">
 <label class="label" for="sourceCode">Вставь сюда HTML своего приложения</label>
+
 <textarea id="sourceCode" spellcheck="false" placeholder="<!DOCTYPE html>
 <html lang='ru'>
 <head>
@@ -128,34 +505,63 @@ button:active{transform:scale(.98)}
 </body>
 </html>"></textarea>
 </div>
+
 <div class="row">
 <button type="button" class="btn blue" onclick="pasteCode()">📋 Вставить из буфера</button>
 <button type="button" class="btn danger" onclick="clearCode()">🗑 Очистить</button>
 </div>
+
 <div class="status" id="clipboardStatus"></div>
 </div>
 
 <div class="card">
-<h2>04. Сборка приложения</h2>
-<p class="hint">Конструктор добавит иконку, мобильные метатеги и встроенный Web App Manifest в HTML-код.</p>
+<h2>05. Сборка приложения</h2>
+
+<p class="hint">
+Обычный HTML-файл подходит для быстрого просмотра. Для полноценной установки на Android используй PWA ZIP-пакет: в нём будут manifest.json, Service Worker и две PNG-иконки.
+</p>
+
 <button type="button" class="btn primary" onclick="buildApp()">⚙ Собрать приложение</button>
+
 <button type="button" class="btn green" onclick="testApp()">▶ Тест-запуск</button>
+
+<button type="button" class="btn blue" onclick="openFullscreen()">🌐 Открыть во весь экран (новая вкладка)</button>
+
 <button type="button" class="btn primary" onclick="downloadApp()">⬇ Скачать готовый файл (.html)</button>
+
+<button type="button" class="btn purple" onclick="downloadPwaZip()">📦 Скачать полноценный PWA-пакет (.zip)</button>
+
 <button type="button" class="btn blue" onclick="copyBuiltCode()">📋 Скопировать готовый код</button>
+
+<button type="button" class="btn github" onclick="publishGitHub()">🚀 Создать репозиторий на GitHub</button>
+
 <div class="status" id="buildStatus"></div>
+<div class="status" id="zipStatus"></div>
+<div class="status" id="githubStatus"></div>
+
+<div class="hint">
+После распаковки ZIP загрузи все пять файлов в корень GitHub Pages. Не переименовывай manifest.json, sw.js и PNG-иконки.
+</div>
 </div>
 
 <div class="card">
+
 <div class="row">
-<h2 style="margin:0">05. Мои приложения</h2>
+<h2 style="margin:0">06. Мои приложения</h2>
 <span class="version" id="projectCount">0 проектов</span>
 </div>
+
 <div id="projectsList"></div>
+
 <div class="divider"></div>
+
 <button type="button" class="btn danger" onclick="clearProjects()">Удалить все проекты</button>
 </div>
 
-<div class="footer">PWA APP MAKER · HTML5 · CSS · JAVASCRIPT</div>
+<div class="footer">
+PWA APP MAKER · HTML5 · CSS · JAVASCRIPT · VERSION 3.0
+</div>
+
 </div>
 
 <div class="preview" id="preview">
@@ -176,336 +582,1897 @@ button:active{transform:scale(.98)}
 </div>
 </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
 const $=id=>document.getElementById(id);
-const PROJECTS_KEY="pwa_app_maker_projects_v1";
+
+const PROJECTS_KEY="pwa_app_maker_projects_v2";
+
 let selectedColor="#286bfa";
+let selectedTheme="original";
 let manualFilename=false;
 let builtCode="";
 let projects=[];
 let toastTimeout=null;
+let activeBlobUrls=[];
+
+/* УВЕДОМЛЕНИЯ */
 
 function notify(message){
 const t=$("toast");
 t.textContent=message;
 t.classList.add("show");
+
 clearTimeout(toastTimeout);
-toastTimeout=setTimeout(()=>t.classList.remove("show"),2600);
+
+toastTimeout=setTimeout(()=>{
+t.classList.remove("show");
+},3200);
 }
 
+/* ТРАНСЛИТЕРАЦИЯ */
+
 function transliterate(str){
+
 const map={
-а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"
+а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",
+ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",
+н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",
+ф:"f",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sch",
+ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"
 };
-return String(str).toLowerCase().split("").map(c=>map[c]!==undefined?map[c]:c).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").replace(/-{2,}/g,"-");
+
+return String(str)
+.toLowerCase()
+.split("")
+.map(c=>map[c]!==undefined?map[c]:c)
+.join("")
+.replace(/[^a-z0-9]+/g,"-")
+.replace(/^-+|-+$/g,"")
+.replace(/-{2,}/g,"-");
+
 }
 
 function updateFilename(){
+
 if(!manualFilename){
-$("fileName").value=transliterate($("appName").value)||"my-app";
+$("fileName").value=
+transliterate($("appName").value)||"my-app";
 }
+
 }
 
 function sanitizeFilename(){
-let v=$("fileName").value.toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"").replace(/-{2,}/g,"-");
+
+let v=$("fileName").value
+.toLowerCase()
+.replace(/[^a-z0-9-]+/g,"-")
+.replace(/^-+|-+$/g,"")
+.replace(/-{2,}/g,"-");
+
 $("fileName").value=v;
+
 }
 
+function getSlug(){
+sanitizeFilename();
+return $("fileName").value||"my-app";
+}
+
+/* ЭКРАНИРОВАНИЕ */
+
+function escapeXML(s){
+
+return String(s).replace(/[<>&'"]/g,c=>({
+"<":"&lt;",
+">":"&gt;",
+"&":"&amp;",
+"'":"&apos;",
+'"':"&quot;"
+}[c]));
+
+}
+
+function escapeAttribute(s){
+return escapeXML(s);
+}
+
+/* ИКОНКА */
+
 function updateIcon(){
+
 let value=$("iconText").value.trim()||"🚀";
+
 $("iconPreview").textContent=value;
 $("iconPreview").style.background=selectedColor;
+
 }
 
 function selectColor(btn){
-selectedColor=btn.dataset.color;
-document.querySelectorAll(".color").forEach(b=>b.classList.toggle("selected",b===btn));
-updateIcon();
-}
 
-function escapeXML(s){
-return String(s).replace(/[<>&'"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]));
+selectedColor=btn.dataset.color;
+
+document.querySelectorAll(".color").forEach(b=>{
+b.classList.toggle("selected",b===btn);
+});
+
+updateIcon();
+builtCode="";
+
 }
 
 function makeSVG(){
+
 let symbol=escapeXML($("iconText").value.trim()||"🚀");
+
 return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${selectedColor}"/><text x="256" y="270" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="230">${symbol}</text></svg>`;
+
 }
 
 function dataURI(str){
 return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(str);
 }
 
-function makeManifest(){
-return {
-name:$("appName").value.trim()||"My App",
-short_name:($("appName").value.trim()||"My App").slice(0,12),
-description:"Mobile web application",
-start_url:"./",
-scope:"./",
-display:"standalone",
-orientation:"portrait",
-background_color:"#10131c",
-theme_color:selectedColor,
-icons:[
-{src:dataURI(makeSVG()),sizes:"192x192",type:"image/svg+xml",purpose:"any"},
-{src:dataURI(makeSVG()),sizes:"512x512",type:"image/svg+xml",purpose:"any"}
-]
+/* ВЫБОР ТЕМЫ */
+
+const THEMES={
+original:{
+name:"Как в коде",
+description:"Внешний вид сайта останется без изменений."
+},
+
+graphite:{
+name:"Тёмный графит",
+description:"Тёмные поверхности, спокойные светлые тексты и синие акценты."
+},
+
+neon:{
+name:"Кибер-неон",
+description:"Тёмный фон, неоновые синие и фиолетовые акценты."
+},
+
+light:{
+name:"Светлый минимализм",
+description:"Светлый фон, белые карточки и синие акценты."
+}
 };
+
+function selectTheme(btn){
+
+selectedTheme=btn.dataset.theme;
+
+document.querySelectorAll(".theme-option").forEach(b=>{
+b.classList.toggle("selected",b.dataset.theme===selectedTheme);
+});
+
+$("themeStatus").textContent=
+THEMES[selectedTheme].description;
+
+builtCode="";
+
 }
 
-function injectHead(html, additions){
+function loadThemeButtons(){
+
+document.querySelectorAll(".theme-option").forEach(b=>{
+b.classList.toggle("selected",b.dataset.theme===selectedTheme);
+});
+
+$("themeStatus").textContent=
+(THEMES[selectedTheme]||THEMES.original).description;
+
+}
+
+/* CSS ТЕМ */
+
+function makeThemeCSS(){
+
+if(selectedTheme==="original")return "";
+
+const themes={
+
+graphite:`
+
+:root{
+color-scheme:dark!important;
+--pwa-bg:#17191f;
+--pwa-card:#222630;
+--pwa-text:#edf0f7;
+--pwa-muted:#a0a8b8;
+--pwa-accent:#6389ff;
+--pwa-border:#353d4d;
+--pwa-input:#171c26;
+}
+
+html,body{
+background-color:var(--pwa-bg)!important;
+color:var(--pwa-text)!important;
+}
+
+body{color:var(--pwa-text)!important;}
+
+main,section,article,aside,
+[class*="card"],[class*="Card"],
+[class*="panel"],[class*="Panel"],
+[class*="container"],[class*="surface"]{
+border-color:var(--pwa-border)!important;
+}
+
+.card,[class*="card"],[class*="Card"],
+[class*="panel"],[class*="Panel"],
+[class*="widget"],[class*="Widget"],
+[class*="modal"],[class*="Modal"]{
+background-color:var(--pwa-card)!important;
+color:var(--pwa-text)!important;
+}
+
+input,textarea,select{
+background-color:var(--pwa-input)!important;
+color:var(--pwa-text)!important;
+border-color:var(--pwa-border)!important;
+}
+
+button{color:var(--pwa-text);}
+a{color:var(--pwa-accent)!important;}
+
+h1,h2,h3,h4,h5,h6,p,span,label{color:inherit;}
+
+::placeholder{color:var(--pwa-muted)!important;}
+
+`,
+
+neon:`
+
+:root{
+color-scheme:dark!important;
+--pwa-bg:#090b16;
+--pwa-card:#14182b;
+--pwa-text:#eff4ff;
+--pwa-muted:#9ba8c9;
+--pwa-accent:#00d9ff;
+--pwa-border:#303a68;
+--pwa-input:#0c1020;
+}
+
+html,body{
+background-color:var(--pwa-bg)!important;
+color:var(--pwa-text)!important;
+}
+
+body{color:var(--pwa-text)!important;}
+
+main,section,article,aside,
+[class*="card"],[class*="Card"],
+[class*="panel"],[class*="Panel"],
+[class*="container"],[class*="surface"]{
+border-color:var(--pwa-border)!important;
+}
+
+.card,[class*="card"],[class*="Card"],
+[class*="panel"],[class*="Panel"],
+[class*="widget"],[class*="Widget"],
+[class*="modal"],[class*="Modal"]{
+background-color:var(--pwa-card)!important;
+color:var(--pwa-text)!important;
+}
+
+input,textarea,select{
+background-color:var(--pwa-input)!important;
+color:var(--pwa-text)!important;
+border-color:var(--pwa-border)!important;
+}
+
+button{color:var(--pwa-text);}
+a{color:var(--pwa-accent)!important;}
+
+button[class*="primary"],
+button[class*="main"],
+.btn-primary,
+[class*="primary-button"]{
+background-color:#5135c9!important;
+border-color:#00d9ff!important;
+}
+
+h1,h2,h3,h4{text-shadow:0 0 12px #00d9ff30;}
+
+::placeholder{color:var(--pwa-muted)!important;}
+
+`,
+
+light:`
+
+:root{
+color-scheme:light!important;
+--pwa-bg:#f3f5f9;
+--pwa-card:#ffffff;
+--pwa-text:#20283a;
+--pwa-muted:#747f93;
+--pwa-accent:#3269e8;
+--pwa-border:#e0e5ef;
+--pwa-input:#f8f9fc;
+}
+
+html,body{
+background-color:var(--pwa-bg)!important;
+color:var(--pwa-text)!important;
+}
+
+body{color:var(--pwa-text)!important;}
+
+main,section,article,aside,
+[class*="card"],[class*="Card"],
+[class*="panel"],[class*="Panel"],
+[class*="container"],[class*="surface"]{
+border-color:var(--pwa-border)!important;
+}
+
+.card,[class*="card"],[class*="Card"],
+[class*="panel"],[class*="Panel"],
+[class*="widget"],[class*="Widget"],
+[class*="modal"],[class*="Modal"]{
+background-color:var(--pwa-card)!important;
+color:var(--pwa-text)!important;
+}
+
+input,textarea,select{
+background-color:var(--pwa-input)!important;
+color:var(--pwa-text)!important;
+border-color:var(--pwa-border)!important;
+}
+
+button{color:inherit;}
+a{color:var(--pwa-accent)!important;}
+
+::placeholder{color:var(--pwa-muted)!important;}
+
+`
+
+};
+
+return themes[selectedTheme]||"";
+
+}
+
+/* MANIFEST ДЛЯ ОДИНОЧНОГО HTML */
+
+function makeManifest(){
+
+const appName=$("appName").value.trim()||"My App";
+
+return{
+
+name:appName,
+
+short_name:appName.slice(0,12),
+
+description:"Mobile web application",
+
+start_url:"./",
+
+scope:"./",
+
+display:"standalone",
+
+orientation:"portrait",
+
+background_color:selectedTheme==="light"?"#f3f5f9":"#10131c",
+
+theme_color:selectedColor,
+
+icons:[
+{
+src:dataURI(makeSVG()),
+sizes:"192x192",
+type:"image/svg+xml",
+purpose:"any"
+},
+{
+src:dataURI(makeSVG()),
+sizes:"512x512",
+type:"image/svg+xml",
+purpose:"any"
+}
+]
+
+};
+
+}
+
+/* ВСТАВКА В HEAD */
+
+function injectHead(html,additions){
+
 let lower=html.toLowerCase();
+
 let headStart=lower.indexOf("<head");
+
 if(headStart<0){
+
 let htmlStart=lower.indexOf("<html");
+
 if(htmlStart>=0){
+
 let end=lower.indexOf(">",htmlStart);
-if(end>=0)return html.slice(0,end+1)+"\n<head>\n"+additions+"\n</head>\n"+html.slice(end+1);
+
+if(end>=0){
+
+return html.slice(0,end+1)+
+"\n<head>\n"+
+additions+
+"\n</head>\n"+
+html.slice(end+1);
+
 }
-return "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"UTF-8\">\n"+additions+"\n</head>\n<body>\n"+html+"\n</body>\n</html>";
+
 }
+
+return "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"UTF-8\">\n"+
+additions+
+"\n</head>\n<body>\n"+
+html+
+"\n</body>\n</html>";
+
+}
+
 let headEnd=lower.indexOf(">",headStart);
+
 if(headEnd<0)return html;
+
 let closeHead=lower.indexOf("</head",headEnd);
-if(closeHead>=0)return html.slice(0,closeHead)+additions+"\n"+html.slice(closeHead);
-return html.slice(0,headEnd+1)+"\n"+additions+"\n</head>\n"+html.slice(headEnd+1);
+
+if(closeHead>=0){
+
+return html.slice(0,closeHead)+
+"\n"+
+additions+
+"\n"+
+html.slice(closeHead);
+
 }
+
+return html.slice(0,headEnd+1)+
+"\n"+
+additions+
+"\n</head>\n"+
+html.slice(headEnd+1);
+
+}
+
+/* УДАЛЕНИЕ СТАРЫХ ССЫЛОК НА ИКОНКИ И MANIFEST */
+
+function removeOldPwaLinks(html){
+
+return html.replace(
+/<link\b(?=[^>]*\brel\s*=\s*["'][^"']*(?:manifest|icon|apple-touch-icon)[^"']*["'])[^>]*>/gi,
+""
+);
+
+}
+
+/* ОБЩИЕ МЕТАТЕГИ И ТЕМА */
+
+function makeCommonHeadAdditions(){
+
+const appName=$("appName").value.trim()||"My App";
+const svg=makeSVG();
+const themeCSS=makeThemeCSS();
+
+const themeStyle=themeCSS?
+`<style id="pwa-app-maker-theme">\n${themeCSS}\n</style>`:
+"";
+
+return `
+
+<meta name="theme-color" content="${escapeAttribute(selectedColor)}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="${escapeAttribute(appName)}">
+<meta name="application-name" content="${escapeAttribute(appName)}">
+
+<link rel="icon" type="image/svg+xml" href="${dataURI(svg)}">
+<link rel="apple-touch-icon" href="${dataURI(svg)}">
+
+${themeStyle}
+
+`;
+
+}
+
+/* СБОРКА ОДИНОЧНОГО HTML */
 
 function build(){
+
 let source=$("sourceCode").value.trim();
+
 if(!source){
 notify("Сначала вставь HTML-код приложения");
 return null;
 }
-let appName=$("appName").value.trim()||"My App";
-let svg=makeSVG();
-let manifest=makeManifest();
-let additions=`
-<meta name="theme-color" content="${selectedColor}">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="${escapeXML(appName)}">
-<meta name="application-name" content="${escapeXML(appName)}">
-<link rel="icon" type="image/svg+xml" href="${dataURI(svg)}">
-<link rel="apple-touch-icon" href="${dataURI(svg)}">
-<link rel="manifest" href="data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifest))}">
-`;
-let result=injectHead(source,additions);
+
+let result=injectHead(
+source,
+makeCommonHeadAdditions()+
+`<link rel="manifest" href="${dataURI(JSON.stringify(makeManifest()))}">`
+);
+
 builtCode=result;
-$("buildStatus").textContent="✓ Приложение собрано. Размер: "+new Blob([result]).size.toLocaleString("ru-RU")+" байт.";
+
+$("buildStatus").textContent=
+"✓ Приложение собрано. Размер: "+
+new Blob([result]).size.toLocaleString("ru-RU")+
+" байт. Тема: "+THEMES[selectedTheme].name+".";
+
 saveCurrentProject(result);
+
 return result;
+
 }
 
 function buildApp(){
+
 let result=build();
+
 if(result)notify("Приложение успешно собрано!");
+
 }
 
+/* ТЕСТ-ЗАПУСК */
+
 function testApp(){
+
 let result=build();
+
 if(!result)return;
-$("previewTitle").textContent=$("appName").value||"Предпросмотр";
+
+$("previewTitle").textContent=
+$("appName").value||"Предпросмотр";
+
 $("previewFrame").srcdoc=result;
+
 $("preview").classList.add("show");
+
 }
 
 function closePreview(){
+
 $("previewFrame").srcdoc="";
 $("preview").classList.remove("show");
+
 }
 
-function downloadApp(){
+/* ОТКРЫТИЕ В НОВОЙ ВКЛАДКЕ */
+
+function openFullscreen(){
+
 let result=build();
+
 if(!result)return;
-let filename=transliterate($("fileName").value)||"my-app";
-let blob=new Blob([result],{type:"text/html;charset=utf-8"});
+
+try{
+
+let blob=new Blob(
+[result],
+{type:"text/html;charset=utf-8"}
+);
+
 let url=URL.createObjectURL(blob);
+
+activeBlobUrls.push(url);
+
+let newTab=window.open(url,"_blank");
+
+if(!newTab){
+
+URL.revokeObjectURL(url);
+activeBlobUrls=activeBlobUrls.filter(x=>x!==url);
+
+notify("Браузер заблокировал новую вкладку. Разреши всплывающие окна.");
+return;
+
+}
+
+notify("Сайт открыт в новой вкладке!");
+
+setTimeout(()=>{
+
+URL.revokeObjectURL(url);
+activeBlobUrls=activeBlobUrls.filter(x=>x!==url);
+
+},120000);
+
+}catch(e){
+
+notify("Не удалось открыть сайт. Попробуй ещё раз.");
+
+}
+
+}
+
+/* СКАЧИВАНИЕ HTML */
+
+function downloadApp(){
+
+let result=build();
+
+if(!result)return;
+
+let filename=getSlug();
+
+let blob=new Blob(
+[result],
+{type:"text/html;charset=utf-8"}
+);
+
+downloadBlob(blob,filename+".html");
+
+notify("HTML-файл подготовлен для скачивания");
+
+}
+
+function downloadBlob(blob,filename){
+
+let url=URL.createObjectURL(blob);
+
 let a=document.createElement("a");
+
 a.href=url;
-a.download=filename+".html";
+a.download=filename;
+
 document.body.appendChild(a);
 a.click();
 a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-notify("Файл подготовлен для скачивания");
+
+setTimeout(()=>{
+URL.revokeObjectURL(url);
+},5000);
+
 }
 
+/* КОПИРОВАНИЕ */
+
 async function copyText(text){
+
 try{
+
 if(navigator.clipboard&&navigator.clipboard.writeText){
 await navigator.clipboard.writeText(text);
 return true;
 }
+
 }catch(e){}
+
 try{
+
 let ta=document.createElement("textarea");
+
 ta.value=text;
 ta.style.position="fixed";
 ta.style.opacity="0";
+ta.style.left="-9999px";
+
 document.body.appendChild(ta);
+
 ta.focus();
 ta.select();
+
 let ok=document.execCommand("copy");
+
 ta.remove();
+
 return ok;
-}catch(e){return false}
+
+}catch(e){
+
+return false;
+
+}
+
 }
 
 async function copyBuiltCode(){
+
 let result=build();
+
 if(!result)return;
+
 let ok=await copyText(result);
-notify(ok?"Готовый код скопирован":"Не удалось скопировать. Попробуй скачать файл.");
+
+notify(
+ok?
+"Готовый код скопирован!":
+"Не удалось скопировать. Попробуй скачать файл."
+);
+
 }
+
+/* ВСТАВКА */
 
 async function pasteCode(){
+
 let area=$("sourceCode");
+
 try{
-if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error("Clipboard unavailable");
+
+if(!navigator.clipboard||!navigator.clipboard.readText){
+throw new Error("Clipboard unavailable");
+}
+
 let text=await navigator.clipboard.readText();
+
 area.value=text;
-$("clipboardStatus").textContent="✓ Текст вставлен из буфера обмена";
+
+$("clipboardStatus").textContent=
+"✓ Текст вставлен из буфера обмена";
+
+builtCode="";
+
 notify("Код вставлен");
+
 }catch(e){
+
 area.focus();
 area.select();
-$("clipboardStatus").textContent="Браузер запретил доступ к буферу. Нажми и удерживай поле, затем выбери «Вставить».";
+
+$("clipboardStatus").textContent=
+"Браузер запретил доступ к буферу. Нажми и удерживай поле, затем выбери «Вставить».";
+
 notify("Разреши доступ к буферу или вставь текст вручную");
-}
+
 }
 
-function clearCode(){
-if(!$("sourceCode").value)return;
-showConfirm("Очистить редактор?","Весь HTML-код в редакторе будет удален.",()=>{
-$("sourceCode").value="";
-builtCode="";
-$("buildStatus").textContent="";
-$("clipboardStatus").textContent="";
-notify("Редактор очищен");
+}
+
+/* GITHUB */
+
+async function publishGitHub(){
+
+let result=build();
+
+if(!result)return;
+
+let githubTab=window.open("about:blank","_blank");
+
+let ok=await copyText(result);
+
+if(ok){
+
+$("githubStatus").textContent=
+"✓ HTML скопирован. Создай репозиторий и вставь код в index.html.";
+
+notify("Готовый код скопирован! Создай репозиторий и вставь его в index.html");
+
+}else{
+
+$("githubStatus").textContent=
+"Не удалось автоматически скопировать код. Используй кнопку «Скопировать готовый код».";
+
+notify("Не удалось скопировать код. Попробуй вручную.");
+
+}
+
+if(githubTab){
+
+githubTab.location.href="https://github.com/new";
+
+}else{
+
+notify("Разреши открытие новой вкладки и перейди на GitHub.");
+
+}
+
+}
+
+/* =====================================================
+   ГЕНЕРАЦИЯ PNG-ИКОНКИ ЧЕРЕЗ CANVAS
+===================================================== */
+
+function createPngIcon(size){
+
+return new Promise((resolve,reject)=>{
+
+try{
+
+const canvas=document.createElement("canvas");
+
+canvas.width=size;
+canvas.height=size;
+canvas.className="hidden-canvas";
+
+document.body.appendChild(canvas);
+
+const ctx=canvas.getContext("2d");
+
+if(!ctx){
+canvas.remove();
+reject(new Error("Canvas недоступен"));
+return;
+}
+
+const radius=size*0.22;
+
+ctx.clearRect(0,0,size,size);
+
+ctx.fillStyle=selectedColor;
+ctx.fillRect(0,0,size,size);
+
+/* Скругленный фон */
+
+ctx.globalCompositeOperation="destination-in";
+ctx.beginPath();
+ctx.moveTo(radius,0);
+ctx.lineTo(size-radius,0);
+ctx.quadraticCurveTo(size,0,size,radius);
+ctx.lineTo(size,size-radius);
+ctx.quadraticCurveTo(size,size,size-radius,size);
+ctx.lineTo(radius,size);
+ctx.quadraticCurveTo(0,size,0,size-radius);
+ctx.lineTo(0,radius);
+ctx.quadraticCurveTo(0,0,radius,0);
+ctx.closePath();
+ctx.fill();
+
+ctx.globalCompositeOperation="source-over";
+
+/* Эмодзи или символ */
+
+const symbol=$("iconText").value.trim()||"🚀";
+
+let fontSize=size*0.48;
+
+if(symbol.length>3)fontSize=size*0.36;
+if(symbol.length>5)fontSize=size*0.29;
+
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.font=`${fontSize}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Arial,sans-serif`;
+
+ctx.fillStyle="#ffffff";
+ctx.shadowColor="#00000040";
+ctx.shadowBlur=size*0.025;
+ctx.shadowOffsetY=size*0.015;
+
+ctx.fillText(symbol,size/2,size/2+size*0.025,size*0.82);
+
+ctx.shadowBlur=0;
+ctx.shadowOffsetY=0;
+
+const dataUrl=canvas.toDataURL("image/png");
+
+canvas.remove();
+
+const base64=dataUrl.split(",")[1];
+
+const binary=atob(base64);
+const bytes=new Uint8Array(binary.length);
+
+for(let i=0;i<binary.length;i++){
+bytes[i]=binary.charCodeAt(i);
+}
+
+resolve(bytes);
+
+}catch(error){
+reject(error);
+}
+
+});
+
+}
+
+/* =====================================================
+   ПОДГОТОВКА PWA INDEX.HTML
+===================================================== */
+
+function buildPwaIndex(baseHtml){
+
+let html=removeOldPwaLinks(baseHtml);
+
+const appName=$("appName").value.trim()||"My App";
+
+const additions=`
+
+<meta name="theme-color" content="${escapeAttribute(selectedColor)}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="${escapeAttribute(appName)}">
+<meta name="application-name" content="${escapeAttribute(appName)}">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+`;
+
+html=injectHead(html,additions);
+
+/* Регистрируем Service Worker только в настоящем размещенном PWA */
+
+const serviceWorkerScript=`
+
+<script id="pwa-app-maker-service-worker">
+(function(){
+if("serviceWorker" in navigator){
+window.addEventListener("load",function(){
+navigator.serviceWorker.register("./sw.js",{scope:"./"})
+.then(function(registration){
+console.log("PWA Service Worker зарегистрирован:",registration.scope);
+})
+.catch(function(error){
+console.error("Ошибка регистрации Service Worker:",error);
+});
 });
 }
+})();
+<\/script>
+
+`;
+
+/* Не допускаем повторной вставки скрипта конструктора */
+
+html=html.replace(
+/<script\b[^>]*id=["']pwa-app-maker-service-worker["'][\s\S]*?<\/script>/gi,
+""
+);
+
+const lower=html.toLowerCase();
+const bodyEnd=lower.lastIndexOf("</body>");
+
+if(bodyEnd>=0){
+
+html=html.slice(0,bodyEnd)+
+serviceWorkerScript+
+"\n"+
+html.slice(bodyEnd);
+
+}else{
+
+html+=serviceWorkerScript;
+
+}
+
+return html;
+
+}
+
+/* =====================================================
+   MANIFEST.JSON ДЛЯ ПОЛНОЦЕННОГО PWA
+===================================================== */
+
+function makePwaManifest(){
+
+const appName=$("appName").value.trim()||"My App";
+
+const backgroundColor=
+selectedTheme==="light"?
+"#f3f5f9":
+selectedTheme==="neon"?
+"#090b16":
+selectedTheme==="graphite"?
+"#17191f":
+"#10131c";
+
+return{
+
+id:"./",
+
+name:appName,
+
+short_name:appName.slice(0,12),
+
+description:"Mobile web application",
+
+start_url:"./index.html",
+
+scope:"./",
+
+display:"standalone",
+
+orientation:"portrait",
+
+background_color:backgroundColor,
+
+theme_color:selectedColor,
+
+icons:[
+{
+src:"./icon-192.png",
+sizes:"192x192",
+type:"image/png",
+purpose:"any"
+},
+{
+src:"./icon-512.png",
+sizes:"512x512",
+type:"image/png",
+purpose:"any"
+}
+]
+
+};
+
+}
+
+/* =====================================================
+   SERVICE WORKER
+===================================================== */
+
+function makeServiceWorker(){
+
+return `/* PWA APP MAKER SERVICE WORKER */
+
+"use strict";
+
+const CACHE_NAME = "pwa-app-cache-v1";
+
+const APP_FILES = [
+"./",
+"./index.html",
+"./manifest.json",
+"./icon-192.png",
+"./icon-512.png",
+"./sw.js"
+];
+
+/* Установка и предварительное кэширование */
+
+self.addEventListener("install", function(event){
+
+event.waitUntil(
+caches.open(CACHE_NAME)
+.then(function(cache){
+return cache.addAll(APP_FILES);
+})
+.then(function(){
+return self.skipWaiting();
+})
+);
+
+});
+
+/* Активация и очистка старых кэшей */
+
+self.addEventListener("activate", function(event){
+
+event.waitUntil(
+caches.keys()
+.then(function(cacheNames){
+
+return Promise.all(
+cacheNames.map(function(cacheName){
+
+if(cacheName !== CACHE_NAME){
+return caches.delete(cacheName);
+}
+
+return Promise.resolve();
+
+})
+);
+
+})
+.then(function(){
+return self.clients.claim();
+})
+);
+
+});
+
+/* Обработка запросов */
+
+self.addEventListener("fetch", function(event){
+
+const request = event.request;
+
+if(request.method !== "GET"){
+return;
+}
+
+const requestUrl = new URL(request.url);
+
+if(requestUrl.origin !== self.location.origin){
+return;
+}
+
+/* Для переходов по страницам сначала пробуем сеть */
+
+if(request.mode === "navigate"){
+
+event.respondWith(
+
+fetch(request)
+.then(function(response){
+
+const responseCopy = response.clone();
+
+caches.open(CACHE_NAME)
+.then(function(cache){
+cache.put(request,responseCopy);
+});
+
+return response;
+
+})
+.catch(function(){
+
+return caches.match(request)
+.then(function(cached){
+
+return cached || caches.match("./index.html");
+
+});
+
+})
+
+);
+
+return;
+
+}
+
+/* Для остальных файлов используем Cache First */
+
+event.respondWith(
+
+caches.match(request)
+.then(function(cached){
+
+if(cached){
+return cached;
+}
+
+return fetch(request)
+.then(function(response){
+
+if(
+response &&
+response.status === 200 &&
+response.type === "basic"
+){
+
+const responseCopy = response.clone();
+
+caches.open(CACHE_NAME)
+.then(function(cache){
+cache.put(request,responseCopy);
+});
+
+}
+
+return response;
+
+});
+
+})
+
+);
+
+});
+
+/* Сообщение для принудительной активации новой версии */
+
+self.addEventListener("message", function(event){
+
+if(event.data && event.data.type === "SKIP_WAITING"){
+self.skipWaiting();
+}
+
+});
+
+`;
+
+}
+
+/* =====================================================
+   ZIP: CRC32 БЕЗ СТОРОННИХ БИБЛИОТЕК
+===================================================== */
+
+const CRC32_TABLE=(function(){
+
+const table=new Uint32Array(256);
+
+for(let n=0;n<256;n++){
+
+let c=n;
+
+for(let k=0;k<8;k++){
+
+if(c&1){
+c=0xEDB88320^(c>>>1);
+}else{
+c=c>>>1;
+}
+
+}
+
+table[n]=c>>>0;
+
+}
+
+return table;
+
+})();
+
+function crc32(bytes){
+
+let crc=0xFFFFFFFF;
+
+for(let i=0;i<bytes.length;i++){
+
+crc=CRC32_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+
+}
+
+return (crc^0xFFFFFFFF)>>>0;
+
+}
+
+/* =====================================================
+   ZIP: ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+===================================================== */
+
+function concatUint8Arrays(arrays){
+
+let totalLength=0;
+
+for(const arr of arrays){
+totalLength+=arr.length;
+}
+
+const result=new Uint8Array(totalLength);
+
+let offset=0;
+
+for(const arr of arrays){
+
+result.set(arr,offset);
+offset+=arr.length;
+
+}
+
+return result;
+
+}
+
+function writeUint16(view,offset,value){
+view.setUint16(offset,value,true);
+}
+
+function writeUint32(view,offset,value){
+view.setUint32(offset,value>>>0,true);
+}
+
+function getDosDateTime(date){
+
+let year=date.getFullYear();
+
+if(year<1980)year=1980;
+if(year>2107)year=2107;
+
+const dosTime=
+(date.getHours()<<11)|
+(date.getMinutes()<<5)|
+Math.floor(date.getSeconds()/2);
+
+const dosDate=
+((year-1980)<<9)|
+((date.getMonth()+1)<<5)|
+date.getDate();
+
+return{
+time:dosTime,
+date:dosDate
+};
+
+}
+
+/* =====================================================
+   ZIP: АРХИВ БЕЗ СЖАТИЯ
+   Метод ZIP 0 (STORE) — стандартный ZIP.
+   CRC32 и центральный каталог формируются вручную.
+===================================================== */
+
+function createZip(files){
+
+const encoder=new TextEncoder();
+
+const localParts=[];
+const centralParts=[];
+
+let localOffset=0;
+
+const now=getDosDateTime(new Date());
+
+for(const file of files){
+
+const nameBytes=encoder.encode(file.name);
+
+const data=
+file.data instanceof Uint8Array?
+file.data:
+encoder.encode(String(file.data));
+
+const checksum=crc32(data);
+
+const localHeader=new Uint8Array(30+nameBytes.length);
+const localView=new DataView(localHeader.buffer);
+
+writeUint32(localView,0,0x04034b50);
+writeUint16(localView,4,20);
+writeUint16(localView,6,0x0800);
+writeUint16(localView,8,0);
+writeUint16(localView,10,now.time);
+writeUint16(localView,12,now.date);
+writeUint32(localView,14,checksum);
+writeUint32(localView,18,data.length);
+writeUint32(localView,22,data.length);
+writeUint16(localView,26,nameBytes.length);
+writeUint16(localView,28,0);
+
+localHeader.set(nameBytes,30);
+
+localParts.push(localHeader);
+localParts.push(data);
+
+/* Центральная запись */
+
+const centralHeader=new Uint8Array(46+nameBytes.length);
+const centralView=new DataView(centralHeader.buffer);
+
+writeUint32(centralView,0,0x02014b50);
+writeUint16(centralView,4,20);
+writeUint16(centralView,6,20);
+writeUint16(centralView,8,0x0800);
+writeUint16(centralView,10,0);
+writeUint16(centralView,12,now.time);
+writeUint16(centralView,14,now.date);
+writeUint32(centralView,16,checksum);
+writeUint32(centralView,20,data.length);
+writeUint32(centralView,24,data.length);
+writeUint16(centralView,28,nameBytes.length);
+writeUint16(centralView,30,0);
+writeUint16(centralView,32,0);
+writeUint16(centralView,34,0);
+writeUint16(centralView,36,0);
+writeUint32(centralView,38,0);
+writeUint32(centralView,42,localOffset);
+
+centralHeader.set(nameBytes,46);
+
+centralParts.push(centralHeader);
+
+localOffset+=localHeader.length+data.length;
+
+}
+
+/* Центральный каталог */
+
+const centralDirectory=concatUint8Arrays(centralParts);
+
+const localData=concatUint8Arrays(localParts);
+
+const endRecord=new Uint8Array(22);
+const endView=new DataView(endRecord.buffer);
+
+writeUint32(endView,0,0x06054b50);
+writeUint16(endView,4,0);
+writeUint16(endView,6,0);
+writeUint16(endView,8,files.length);
+writeUint16(endView,10,files.length);
+writeUint32(endView,12,centralDirectory.length);
+writeUint32(endView,16,localData.length);
+writeUint16(endView,20,0);
+
+return concatUint8Arrays([
+localData,
+centralDirectory,
+endRecord
+]);
+
+}
+
+/* =====================================================
+   СБОРКА И СКАЧИВАНИЕ PWA ZIP
+===================================================== */
+
+async function downloadPwaZip(){
+
+const source=$("sourceCode").value.trim();
+
+if(!source){
+notify("Сначала вставь HTML-код приложения");
+return;
+}
+
+const button=document.querySelector(
+'button[onclick="downloadPwaZip()"]'
+);
+
+if(button){
+button.disabled=true;
+button.textContent="⏳ Создание PWA-пакета...";
+}
+
+$("zipStatus").textContent="Подготовка файлов и PNG-иконок...";
+
+try{
+
+/* Собираем базовый HTML с выбранной темой */
+
+const baseHtml=build();
+
+if(!baseHtml){
+return;
+}
+
+/* Формируем итоговый index.html для размещения на сервере */
+
+const pwaIndex=buildPwaIndex(baseHtml);
+
+/* Рисуем две PNG-иконки */
+
+const icon192=await createPngIcon(192);
+const icon512=await createPngIcon(512);
+
+/* Настоящий JSON-манифест */
+
+const manifest=makePwaManifest();
+const manifestText=JSON.stringify(manifest,null,2);
+
+/* Service Worker */
+
+const serviceWorker=makeServiceWorker();
+
+/* Ровно пять файлов в ZIP */
+
+const files=[
+
+{
+name:"index.html",
+data:new TextEncoder().encode(pwaIndex)
+},
+
+{
+name:"manifest.json",
+data:new TextEncoder().encode(manifestText)
+},
+
+{
+name:"sw.js",
+data:new TextEncoder().encode(serviceWorker)
+},
+
+{
+name:"icon-192.png",
+data:icon192
+},
+
+{
+name:"icon-512.png",
+data:icon512
+}
+
+];
+
+/* Создаем ZIP */
+
+$("zipStatus").textContent="Формирование ZIP-архива...";
+
+const zipBytes=createZip(files);
+
+const zipBlob=new Blob(
+[zipBytes],
+{type:"application/zip"}
+);
+
+const filename=getSlug()+"-pwa.zip";
+
+downloadBlob(zipBlob,filename);
+
+$("zipStatus").textContent=
+"✓ PWA-пакет создан: "+filename+
+". В архиве 5 файлов. Размер: "+
+zipBlob.size.toLocaleString("ru-RU")+" байт.";
+
+notify("PWA ZIP-пакет успешно создан!");
+
+}catch(error){
+
+console.error("PWA ZIP error:",error);
+
+$("zipStatus").textContent=
+"Ошибка сборки PWA-пакета: "+
+(error&&error.message?error.message:"неизвестная ошибка");
+
+notify("Не удалось создать ZIP. Попробуй ещё раз.");
+
+}finally{
+
+if(button){
+button.disabled=false;
+button.textContent="📦 Скачать полноценный PWA-пакет (.zip)";
+}
+
+}
+
+}
+
+/* =====================================================
+   РАБОТА С ПРОЕКТАМИ
+===================================================== */
 
 function readProjects(){
+
 try{
+
 let raw=localStorage.getItem(PROJECTS_KEY);
-return raw?JSON.parse(raw):[];
-}catch(e){return []}
+
+if(raw){
+
+const parsed=JSON.parse(raw);
+
+return Array.isArray(parsed)?parsed:[];
+
+}
+
+/* Перенос проектов из предыдущей версии */
+
+let old=localStorage.getItem("pwa_app_maker_projects_v1");
+
+if(old){
+
+const parsed=JSON.parse(old);
+
+return Array.isArray(parsed)?parsed:[];
+
+}
+
+return [];
+
+}catch(e){
+
+return [];
+
+}
+
 }
 
 function saveProjects(){
+
 try{
-localStorage.setItem(PROJECTS_KEY,JSON.stringify(projects));
+
+localStorage.setItem(
+PROJECTS_KEY,
+JSON.stringify(projects)
+);
+
 return true;
+
 }catch(e){
+
 notify("Хранилище переполнено или недоступно");
 return false;
+
 }
+
 }
 
 function saveCurrentProject(code){
+
 let name=$("appName").value.trim()||"My App";
-let filename=transliterate($("fileName").value)||"my-app";
+
+let filename=getSlug();
+
 let existing=projects.find(p=>p.filename===filename);
+
 let project={
-id:existing?existing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+
+id:existing?
+existing.id:
+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+
 name,
+
 filename,
+
 code,
+
 icon:$("iconText").value.trim()||"🚀",
+
 color:selectedColor,
+
+theme:selectedTheme,
+
 updated:Date.now()
+
 };
-if(existing)Object.assign(existing,project);
-else projects.unshift(project);
+
+if(existing){
+
+Object.assign(existing,project);
+
+}else{
+
+projects.unshift(project);
+
+}
+
 saveProjects();
 renderProjects();
+
 }
+
+/* ПРАВИЛЬНОЕ СКЛОНЕНИЕ СЧЕТЧИКА */
+
+function getProjectWord(number){
+
+const n=Math.abs(number)%100;
+const last=n%10;
+
+if(n>=11&&n<=14){
+return "проектов";
+}
+
+if(last===1){
+return "проект";
+}
+
+if(last>=2&&last<=4){
+return "проекта";
+}
+
+return "проектов";
+
+}
+
+function formatProjectDate(value){
+
+const fallback=new Date().toLocaleString("ru-RU");
+
+if(value===null||value===undefined||value===""){
+return fallback;
+}
+
+const date=new Date(value);
+
+if(!Number.isNaN(date.getTime())){
+return date.toLocaleString("ru-RU");
+}
+
+if(typeof value==="string"&&value.trim()){
+return value.trim();
+}
+
+return fallback;
+
+}
+
+/* ОТОБРАЖЕНИЕ ПРОЕКТОВ */
 
 function renderProjects(){
-$("projectCount").textContent=projects.length+" проектов";
+
+$("projectCount").textContent=
+projects.length+" "+getProjectWord(projects.length);
+
 let list=$("projectsList");
+
 if(!projects.length){
-list.innerHTML='<div class="empty">Пока нет сохраненных проектов.<br>Собери первое приложение!</div>';
+
+list.innerHTML=
+'<div class="empty">Пока нет сохраненных проектов.<br>Собери первое приложение!</div>';
+
 return;
+
 }
+
 list.innerHTML=projects.map(p=>`
+
 <div class="project">
+
 <div class="row">
-<div class="project-name">${escapeXML(p.icon||"🚀")} ${escapeXML(p.name)}</div>
-<span class="version">${escapeXML(p.filename)}.html</span>
+
+<div class="project-name">
+${escapeXML(p.icon||"🚀")} ${escapeXML(p.name||"Без названия")}
 </div>
-<div class="project-meta">Изменено: ${new Date(p.updated).toLocaleString("ru-RU")}</div>
+
+<span class="version">
+${escapeXML(p.filename||"my-app")}.html
+</span>
+
+</div>
+
+<div class="project-meta">
+Изменено: ${escapeXML(formatProjectDate(p.updated))}
+</div>
+
+<div class="project-meta">
+Тема: ${escapeXML((THEMES[p.theme]||THEMES.original).name)}
+</div>
+
 <div class="project-actions">
-<button type="button" class="btn small primary" onclick="loadProject('${p.id}')">Загрузить в редактор</button>
-<button type="button" class="btn small danger" onclick="deleteProject('${p.id}')">Удалить</button>
+
+<button type="button" class="btn small primary" onclick="loadProject('${escapeXML(p.id)}')">
+Загрузить
+</button>
+
+<button type="button" class="btn small danger" onclick="deleteProject('${escapeXML(p.id)}')">
+Удалить
+</button>
+
 </div>
-</div>`).join("");
+
+</div>
+
+`).join("");
+
 }
+
+/* ЗАГРУЗКА ПРОЕКТА */
 
 function loadProject(id){
+
 let p=projects.find(x=>x.id===id);
+
 if(!p)return;
-$("appName").value=p.name;
-$("fileName").value=p.filename;
+
+$("appName").value=p.name||"My App";
+
+$("fileName").value=p.filename||"my-app";
+
 manualFilename=true;
-$("sourceCode").value=p.code;
+
+$("sourceCode").value=p.code||"";
+
 $("iconText").value=p.icon||"🚀";
+
 selectedColor=p.color||"#286bfa";
-document.querySelectorAll(".color").forEach(b=>b.classList.toggle("selected",b.dataset.color===selectedColor));
+
+selectedTheme=THEMES[p.theme]?p.theme:"original";
+
+document.querySelectorAll(".color").forEach(b=>{
+
+b.classList.toggle(
+"selected",
+b.dataset.color===selectedColor
+);
+
+});
+
+loadThemeButtons();
 updateIcon();
+
 builtCode="";
-$("buildStatus").textContent="Проект загружен в редактор. Для новой сборки нажми «Собрать приложение».";
-window.scrollTo({top:0,behavior:"smooth"});
+
+$("buildStatus").textContent=
+"Проект загружен в редактор. Для новой сборки нажми «Собрать приложение».";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
 notify("Проект загружен");
+
 }
 
+/* УДАЛЕНИЕ ПРОЕКТА */
+
 function deleteProject(id){
-showConfirm("Удалить проект?","Сохраненный проект будет удален из списка.",()=>{
+
+showConfirm(
+"Удалить проект?",
+"Сохраненный проект будет удален из списка.",
+()=>{
+
 projects=projects.filter(p=>p.id!==id);
+
 saveProjects();
 renderProjects();
+
 notify("Проект удален");
-});
+
+}
+);
+
+/* МОДАЛЬНОЕ ОКНО */
+
 }
 
 function showConfirm(title,text,callback){
+
 $("modalTitle").textContent=title;
 $("modalText").textContent=text;
+
 $("modalBack").classList.add("show");
+
 $("modalConfirm").onclick=()=>{
+
 $("modalBack").classList.remove("show");
+
 callback();
+
 };
+
 }
 
 function closeModal(){
 $("modalBack").classList.remove("show");
 }
 
+/* ОЧИСТКА РЕДАКТОРА */
+
+function clearCode(){
+
+if(!$("sourceCode").value)return;
+
+showConfirm(
+"Очистить редактор?",
+"Весь HTML-код в редакторе будет удален.",
+()=>{
+
+$("sourceCode").value="";
+builtCode="";
+
+$("buildStatus").textContent="";
+$("clipboardStatus").textContent="";
+$("zipStatus").textContent="";
+
+notify("Редактор очищен");
+
+}
+);
+
+}
+
+/* УДАЛЕНИЕ ВСЕХ ПРОЕКТОВ */
+
 function clearProjects(){
+
 if(!projects.length){
 notify("Список проектов уже пуст");
 return;
 }
-showConfirm("Удалить все проекты?","Все сохраненные проекты будут удалены без возможности восстановления.",()=>{
+
+showConfirm(
+"Удалить все проекты?",
+"Все сохраненные проекты будут удалены без возможности восстановления.",
+()=>{
+
 projects=[];
+
 saveProjects();
 renderProjects();
+
 notify("Список проектов очищен");
-});
+
+}
+);
+
+/* Конец функции */
+
 }
 
+/* =====================================================
+   ИНИЦИАЛИЗАЦИЯ
+===================================================== */
+
 projects=readProjects();
+
 renderProjects();
+
 updateIcon();
+
 updateFilename();
+
+loadThemeButtons();
+
 </script>
+
 </body>
 </html>
