@@ -65,6 +65,11 @@ textarea{height:290px;resize:vertical;font-family:monospace;font-size:12px;line-
 .pill-btn.store-btn small{font-size:9px;color:#8c98b0;font-weight:400}
 .pill-btn.store-btn.selected small{color:#b7ceff}
 
+.export-box{background:#121824;border:1px solid #2b354a;border-radius:12px;padding:12px;margin-top:8px}
+.export-box-title{font-size:12px;font-weight:800;color:#dbe6ff;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.size-inputs{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:end;margin-top:8px}
+.size-x{padding-bottom:11px;font-weight:800;color:#8b97ae;font-size:13px;text-align:center}
+
 .color-control{display:flex;align-items:center;gap:7px}
 .color-swatch-input{width:48px!important;height:42px;padding:3px!important;flex:none;cursor:pointer;border-radius:10px}
 .color-hex-input{flex:1;min-width:0;font-family:monospace;text-transform:lowercase;font-weight:700;letter-spacing:.4px}
@@ -203,7 +208,7 @@ input[type=range]{padding:0;accent-color:#648aff}
    <button type="button" class="pill-btn store-btn" data-platform="googleplay"><span>🟢 Google Play</span><small>66% + assetlinks</small></button>
   </div>
   <div class="hint" id="platformHint">Выбери площадки для автоматической подготовки манифеста, иконок и системных файлов.</div>
-  <button type="button" class="btn gold" id="yandexCoverBtn" style="display:none;margin-top:10px">🖼 Скачать обложку Яндекс Игр 16:9 (800×470)</button>
+  <button type="button" class="btn gold" id="yandexCoverBtn" style="display:none;margin-top:10px">🖼 Скачать обложку Яндекс Игр (800×470)</button>
  </div>
 
  <div class="card">
@@ -363,6 +368,33 @@ input[type=range]{padding:0;accent-color:#648aff}
     </div>
    </div>
   </div>
+
+  <div class="divider"></div>
+  <div class="export-box">
+   <div class="export-box-title">
+    <span>📐 Экспорт иконки в PNG</span>
+    <span class="badge-pill">64–4096 px</span>
+   </div>
+   <div class="seg-4" id="iconSizePresets">
+    <button type="button" class="pill-btn selected" data-iconsize="512x512">512×512<br><small style="color:#8c98b0;font-weight:400">Яндекс / RuStore</small></button>
+    <button type="button" class="pill-btn" data-iconsize="576x576">576×576<br><small style="color:#8c98b0;font-weight:400">VK Games</small></button>
+    <button type="button" class="pill-btn" data-iconsize="278x278">278×278<br><small style="color:#8c98b0;font-weight:400">VK каталог</small></button>
+    <button type="button" class="pill-btn" data-iconsize="1024x1024">1024×1024<br><small style="color:#8c98b0;font-weight:400">HD / App Store</small></button>
+   </div>
+   <div class="size-inputs">
+    <div>
+     <label class="label" for="iconExportWidth">Ширина (px)</label>
+     <input type="number" id="iconExportWidth" min="64" max="4096" value="512" step="1">
+    </div>
+    <div class="size-x">×</div>
+    <div>
+     <label class="label" for="iconExportHeight">Высота (px)</label>
+     <input type="number" id="iconExportHeight" min="64" max="4096" value="512" step="1">
+    </div>
+   </div>
+   <button type="button" class="btn primary" id="downloadIconPngBtn">⬇ Скачать иконку PNG (512×512)</button>
+   <div class="hint">Отрисовка идёт на чистом Canvas строго в заданном разрешении без потери качества.</div>
+  </div>
  </div>
 
  <div class="card">
@@ -461,7 +493,39 @@ input[type=range]{padding:0;accent-color:#648aff}
    <button type="button" class="btn small green" id="filesBtn">⬇ Скачать файлы без ZIP</button>
    <button type="button" class="btn small" id="copyIndexBtn">📋 Копировать index.html</button>
   </div>
-  <button type="button" class="btn gold" id="buildCoverBtn" style="margin-top:8px">🖼 Скачать обложку 16:9 (800×470)</button>
+
+  <div class="divider"></div>
+  <div class="export-box" style="margin-top:0">
+   <div class="export-box-title">
+    <span>🖼 Генератор обложек и баннеров</span>
+    <span class="badge-pill">64–4096 px</span>
+   </div>
+   <div class="seg-4" id="coverSizePresets">
+    <button type="button" class="pill-btn selected" data-coversize="800x470">800×470<br><small style="color:#8c98b0;font-weight:400">Яндекс Игры</small></button>
+    <button type="button" class="pill-btn" data-coversize="1200x630">1200×630<br><small style="color:#8c98b0;font-weight:400">VK / соцсети</small></button>
+    <button type="button" class="pill-btn" data-coversize="1920x1080">1920×1080<br><small style="color:#8c98b0;font-weight:400">16:9 Full HD</small></button>
+    <button type="button" class="pill-btn" data-coversize="1080x1920">1080×1920<br><small style="color:#8c98b0;font-weight:400">9:16 вертикальный</small></button>
+   </div>
+   <div class="size-inputs">
+    <div>
+     <label class="label" for="coverExportWidth">Ширина (px)</label>
+     <input type="number" id="coverExportWidth" min="64" max="4096" value="800" step="1">
+    </div>
+    <div class="size-x">×</div>
+    <div>
+     <label class="label" for="coverExportHeight">Высота (px)</label>
+     <input type="number" id="coverExportHeight" min="64" max="4096" value="470" step="1">
+    </div>
+   </div>
+   <input type="file" class="file-input" id="coverBgFile" accept="image/*">
+   <div class="row" style="margin-top:9px">
+    <button type="button" class="btn small" id="pickCoverBgBtn">🖼 Свой фон обложки</button>
+    <button type="button" class="btn small danger" id="clearCoverBgBtn" style="display:none;flex:0 0 auto">✕ Убрать</button>
+   </div>
+   <div class="hint" id="coverBgStatus">Без фона используется студийный градиент. Картинка масштабируется как object-fit: cover без искажений.</div>
+   <button type="button" class="btn gold" id="buildCoverBtn" style="margin-top:9px">🖼 Скачать обложку PNG (800×470)</button>
+  </div>
+
   <div class="divider"></div>
   <button type="button" class="btn github" id="githubBtn">🚀 Открыть GitHub для загрузки</button>
   <div class="hint">После скачивания распакуй архив, создай репозиторий и загрузи все файлы в его корневую папку.</div>
@@ -542,6 +606,13 @@ let iconZoom=100;
 let iconOffsetX=0;
 let iconOffsetY=0;
 
+let iconExportWidth=512;
+let iconExportHeight=512;
+let coverExportWidth=800;
+let coverExportHeight=470;
+let coverBgData="";
+let loadedCoverBgImg=null;
+
 let bgMode="gradient";
 let gradAngle="diagonal";
 let selectedBackground="gradient-blue";
@@ -558,6 +629,12 @@ let modalCallback=null;
 let previewLandscape=false;
 
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+function normalizeDim(val,fallback){
+ const n=Math.round(Number(val));
+ if(!Number.isFinite(n)||n<=0)return fallback;
+ return clamp(n,64,4096);
+}
 
 function normalizeHex(raw){
  let s=String(raw||"").trim().replace(/^#+/,"").replace(/[^0-9a-fA-F]/g,"");
@@ -750,6 +827,39 @@ document.querySelectorAll("[data-copyhex]").forEach(btn=>{
  });
 });
 
+function updateIconExportUI(syncInputs=true){
+ const w=normalizeDim(iconExportWidth,512);
+ const h=normalizeDim(iconExportHeight,512);
+ iconExportWidth=w;
+ iconExportHeight=h;
+ if(syncInputs){
+  $("iconExportWidth").value=w;
+  $("iconExportHeight").value=h;
+ }
+ const key=w+"x"+h;
+ document.querySelectorAll("[data-iconsize]").forEach(btn=>{
+  btn.classList.toggle("selected",btn.dataset.iconsize===key);
+ });
+ $("downloadIconPngBtn").textContent=`⬇ Скачать иконку PNG (${w}×${h})`;
+}
+
+function updateCoverExportUI(syncInputs=true){
+ const w=normalizeDim(coverExportWidth,800);
+ const h=normalizeDim(coverExportHeight,470);
+ coverExportWidth=w;
+ coverExportHeight=h;
+ if(syncInputs){
+  $("coverExportWidth").value=w;
+  $("coverExportHeight").value=h;
+ }
+ const key=w+"x"+h;
+ document.querySelectorAll("[data-coversize]").forEach(btn=>{
+  btn.classList.toggle("selected",btn.dataset.coversize===key);
+ });
+ $("buildCoverBtn").textContent=`🖼 Скачать обложку PNG (${w}×${h})`;
+ $("yandexCoverBtn").textContent=`🖼 Скачать обложку (${w}×${h})`;
+}
+
 function saveDraft(){
  try{
   const draft={
@@ -763,6 +873,11 @@ function saveDraft(){
    iconZoom,
    iconOffsetX,
    iconOffsetY,
+   iconExportWidth,
+   iconExportHeight,
+   coverExportWidth,
+   coverExportHeight,
+   coverBgData,
    bgMode,
    gradAngle,
    gradColor1:$("gradColor1").value,
@@ -811,6 +926,26 @@ function loadIconImageFromData(dataUrl){
  img.src=dataUrl;
 }
 
+function loadCoverBgFromData(dataUrl){
+ if(!dataUrl){
+  loadedCoverBgImg=null;
+  $("clearCoverBgBtn").style.display="none";
+  $("coverBgStatus").textContent="Без фона используется студийный градиент. Картинка масштабируется как object-fit: cover без искажений.";
+  return;
+ }
+ const img=new Image();
+ img.onload=()=>{
+  loadedCoverBgImg=img;
+  $("clearCoverBgBtn").style.display="inline-flex";
+  $("coverBgStatus").textContent=`✓ Фон загружен (${img.width}×${img.height}). Масштабируется как object-fit: cover.`;
+ };
+ img.onerror=()=>{
+  loadedCoverBgImg=null;
+  $("clearCoverBgBtn").style.display="none";
+ };
+ img.src=dataUrl;
+}
+
 function restoreDraft(){
  try{
   const raw=localStorage.getItem(DRAFT_KEY);
@@ -833,6 +968,11 @@ function restoreDraft(){
   if(Number.isFinite(Number(d.iconZoom)))iconZoom=clamp(Number(d.iconZoom),50,200);
   if(Number.isFinite(Number(d.iconOffsetX)))iconOffsetX=clamp(Number(d.iconOffsetX),-50,50);
   if(Number.isFinite(Number(d.iconOffsetY)))iconOffsetY=clamp(Number(d.iconOffsetY),-50,50);
+  if(Number.isFinite(Number(d.iconExportWidth)))iconExportWidth=normalizeDim(d.iconExportWidth,512);
+  if(Number.isFinite(Number(d.iconExportHeight)))iconExportHeight=normalizeDim(d.iconExportHeight,512);
+  if(Number.isFinite(Number(d.coverExportWidth)))coverExportWidth=normalizeDim(d.coverExportWidth,800);
+  if(Number.isFinite(Number(d.coverExportHeight)))coverExportHeight=normalizeDim(d.coverExportHeight,470);
+  if(typeof d.coverBgData==="string")coverBgData=d.coverBgData;
   if(["solid","gradient"].includes(d.bgMode))bgMode=d.bgMode;
   if(["diagonal","vertical","radial"].includes(d.gradAngle))gradAngle=d.gradAngle;
   if(typeof d.selectedBackground==="string")selectedBackground=d.selectedBackground;
@@ -1070,16 +1210,17 @@ function updateIconControlsVisibility(){
 }
 
 function drawRoundedRectPath(ctx,x,y,w,h,r){
+ const rr=Math.min(r,w/2,h/2);
  ctx.beginPath();
- ctx.moveTo(x+r,y);
- ctx.lineTo(x+w-r,y);
- ctx.quadraticCurveTo(x+w,y,x+w,y+r);
- ctx.lineTo(x+w,y+h-r);
- ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
- ctx.lineTo(x+r,y+h);
- ctx.quadraticCurveTo(x,y+h,x,y+h-r);
- ctx.lineTo(x,y+r);
- ctx.quadraticCurveTo(x,y,x+r,y);
+ ctx.moveTo(x+rr,y);
+ ctx.lineTo(x+w-rr,y);
+ ctx.quadraticCurveTo(x+w,y,x+w,y+rr);
+ ctx.lineTo(x+w,y+h-rr);
+ ctx.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);
+ ctx.lineTo(x+rr,y+h);
+ ctx.quadraticCurveTo(x,y+h,x,y+h-rr);
+ ctx.lineTo(x,y+rr);
+ ctx.quadraticCurveTo(x,y,x+rr,y);
  ctx.closePath();
 }
 
@@ -1099,7 +1240,7 @@ function drawSquirclePath(ctx,x,y,w,h){
 function clipShapePath(ctx,shape,x,y,w,h){
  if(shape==="circle"){
   ctx.beginPath();
-  ctx.arc(x+w/2,y+h/2,w/2,0,Math.PI*2);
+  ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);
   ctx.closePath();
  }else if(shape==="squircle"){
   drawSquirclePath(ctx,x,y,w,h);
@@ -1108,21 +1249,22 @@ function clipShapePath(ctx,shape,x,y,w,h){
   ctx.rect(x,y,w,h);
   ctx.closePath();
  }else{
-  drawRoundedRectPath(ctx,x,y,w,h,w*.22);
+  drawRoundedRectPath(ctx,x,y,w,h,Math.min(w,h)*.22);
  }
 }
 
-function drawIconToCanvas(canvas,size,settings,options={}){
+function drawIconToCanvas(canvas,w,h,settings,options={}){
  const ctx=canvas.getContext("2d");
  if(!ctx)return;
+ const minDim=Math.min(w,h);
  const opaque=options.forceOpaque||settings.platforms.rustore||settings.platforms.googleplay;
  const safeZoneScale=settings.platforms.googleplay?0.66:(settings.platforms.rustore?0.78:1);
 
- ctx.clearRect(0,0,size,size);
+ ctx.clearRect(0,0,w,h);
  ctx.save();
 
  if(!opaque){
-  clipShapePath(ctx,settings.shape,0,0,size,size);
+  clipShapePath(ctx,settings.shape,0,0,w,h);
   ctx.clip();
  }
 
@@ -1131,11 +1273,11 @@ function drawIconToCanvas(canvas,size,settings,options={}){
  if(settings.bgMode==="gradient"){
   let grad;
   if(settings.gradAngle==="vertical"){
-   grad=ctx.createLinearGradient(0,0,0,size);
+   grad=ctx.createLinearGradient(0,0,0,h);
   }else if(settings.gradAngle==="radial"){
-   grad=ctx.createRadialGradient(size/2,size/2,size*.05,size/2,size/2,size*.72);
+   grad=ctx.createRadialGradient(w/2,h/2,minDim*.05,w/2,h/2,Math.max(w,h)*.68);
   }else{
-   grad=ctx.createLinearGradient(0,0,size,size);
+   grad=ctx.createLinearGradient(0,0,w,h);
   }
   grad.addColorStop(0,c1);
   grad.addColorStop(1,c2);
@@ -1143,61 +1285,61 @@ function drawIconToCanvas(canvas,size,settings,options={}){
  }else{
   ctx.fillStyle=c1;
  }
- ctx.fillRect(0,0,size,size);
+ ctx.fillRect(0,0,w,h);
 
  ctx.save();
  if(safeZoneScale<1){
-  ctx.translate(size/2,size/2);
+  ctx.translate(w/2,h/2);
   ctx.scale(safeZoneScale,safeZoneScale);
-  ctx.translate(-size/2,-size/2);
+  ctx.translate(-w/2,-h/2);
  }
 
  if(settings.shadow){
   ctx.shadowColor="rgba(0,0,0,.48)";
-  ctx.shadowBlur=size*.06;
-  ctx.shadowOffsetY=size*.025;
+  ctx.shadowBlur=minDim*.06;
+  ctx.shadowOffsetY=minDim*.025;
  }
  if(settings.glow){
   ctx.shadowColor=settings.frameColor||"#00f5d4";
-  ctx.shadowBlur=size*.09;
+  ctx.shadowBlur=minDim*.09;
   ctx.shadowOffsetY=0;
  }
 
  if(settings.iconSource==="image"&&loadedIconImg){
   const img=loadedIconImg;
-  const baseScale=Math.max(size/img.width,size/img.height);
+  const baseScale=Math.max(w/img.width,h/img.height);
   const scale=baseScale*(settings.iconZoom/100);
   const dw=img.width*scale;
   const dh=img.height*scale;
-  const dx=(size-dw)/2+(settings.iconOffsetX/100)*size;
-  const dy=(size-dh)/2+(settings.iconOffsetY/100)*size;
+  const dx=(w-dw)/2+(settings.iconOffsetX/100)*w;
+  const dy=(h-dh)/2+(settings.iconOffsetY/100)*h;
   ctx.drawImage(img,dx,dy,dw,dh);
  }else{
-  const fontSize=size*(settings.symbolSize/100)*1.65;
+  const fontSize=minDim*(settings.symbolSize/100)*1.65;
   ctx.font=`${fontSize}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Arial,sans-serif`;
   ctx.textAlign="center";
   ctx.textBaseline="middle";
   ctx.fillStyle="#ffffff";
-  ctx.fillText(settings.symbol||"🚀",size/2,size/2,size*.84);
+  ctx.fillText(settings.symbol||"🚀",w/2,h/2,w*.84);
  }
  ctx.restore();
 
  if(settings.vignette){
-  const vg=ctx.createRadialGradient(size/2,size/2,size*.26,size/2,size/2,size*.74);
+  const vg=ctx.createRadialGradient(w/2,h/2,minDim*.26,w/2,h/2,Math.hypot(w,h)*.52);
   vg.addColorStop(0,"rgba(0,0,0,0)");
   vg.addColorStop(1,"rgba(0,0,0,.48)");
   ctx.fillStyle=vg;
-  ctx.fillRect(0,0,size,size);
+  ctx.fillRect(0,0,w,h);
  }
 
  if(settings.gloss){
-  const gl=ctx.createLinearGradient(0,0,0,size*.5);
+  const gl=ctx.createLinearGradient(0,0,0,h*.5);
   gl.addColorStop(0,"rgba(255,255,255,.36)");
   gl.addColorStop(.65,"rgba(255,255,255,.08)");
   gl.addColorStop(1,"rgba(255,255,255,0)");
   ctx.fillStyle=gl;
   ctx.beginPath();
-  ctx.ellipse(size/2,size*.12,size*.58,size*.34,0,0,Math.PI*2);
+  ctx.ellipse(w/2,h*.12,w*.58,h*.34,0,0,Math.PI*2);
   ctx.fill();
  }
 
@@ -1206,45 +1348,45 @@ function drawIconToCanvas(canvas,size,settings,options={}){
   const fc=settings.frameColor||"#00f5d4";
   ctx.save();
   if(settings.iconFrame==="neon-double"){
-   const p1=size*.035,p2=size*.08;
+   const p1=minDim*.035,p2=minDim*.08;
    ctx.strokeStyle=fc;
-   ctx.lineWidth=size*.028;
+   ctx.lineWidth=minDim*.028;
    ctx.shadowColor=fc;
-   ctx.shadowBlur=size*.045;
-   clipShapePath(ctx,frameShape,p1,p1,size-p1*2,size-p1*2);
+   ctx.shadowBlur=minDim*.045;
+   clipShapePath(ctx,frameShape,p1,p1,w-p1*2,h-p1*2);
    ctx.stroke();
-   ctx.lineWidth=size*.016;
+   ctx.lineWidth=minDim*.016;
    ctx.globalAlpha=.75;
-   clipShapePath(ctx,frameShape,p2,p2,size-p2*2,size-p2*2);
+   clipShapePath(ctx,frameShape,p2,p2,w-p2*2,h-p2*2);
    ctx.stroke();
   }else if(settings.iconFrame==="metallic"){
-   const pad=size*.035;
-   const mg=ctx.createLinearGradient(0,0,size,size);
+   const pad=minDim*.035;
+   const mg=ctx.createLinearGradient(0,0,w,h);
    mg.addColorStop(0,"#ffffff");
    mg.addColorStop(.28,"#7d8a9e");
    mg.addColorStop(.52,"#eef4ff");
    mg.addColorStop(.78,"#5a6578");
    mg.addColorStop(1,"#dce5f2");
    ctx.strokeStyle=mg;
-   ctx.lineWidth=size*.048;
-   clipShapePath(ctx,frameShape,pad,pad,size-pad*2,size-pad*2);
+   ctx.lineWidth=minDim*.048;
+   clipShapePath(ctx,frameShape,pad,pad,w-pad*2,h-pad*2);
    ctx.stroke();
   }else if(settings.iconFrame==="gold"){
-   const pad=size*.035;
-   const gg=ctx.createLinearGradient(0,0,size,size);
+   const pad=minDim*.035;
+   const gg=ctx.createLinearGradient(0,0,w,h);
    gg.addColorStop(0,"#ffe89a");
    gg.addColorStop(.45,"#d4921e");
    gg.addColorStop(.75,"#fff1b8");
    gg.addColorStop(1,"#b8740c");
    ctx.strokeStyle=gg;
-   ctx.lineWidth=size*.048;
-   clipShapePath(ctx,frameShape,pad,pad,size-pad*2,size-pad*2);
+   ctx.lineWidth=minDim*.048;
+   clipShapePath(ctx,frameShape,pad,pad,w-pad*2,h-pad*2);
    ctx.stroke();
   }else if(settings.iconFrame==="rounded"){
-   const pad=size*.038;
+   const pad=minDim*.038;
    ctx.strokeStyle=fc;
-   ctx.lineWidth=size*.034;
-   clipShapePath(ctx,frameShape,pad,pad,size-pad*2,size-pad*2);
+   ctx.lineWidth=minDim*.034;
+   clipShapePath(ctx,frameShape,pad,pad,w-pad*2,h-pad*2);
    ctx.stroke();
   }
   ctx.restore();
@@ -1253,26 +1395,26 @@ function drawIconToCanvas(canvas,size,settings,options={}){
  const bText=(settings.badgeText||"").trim().toUpperCase().slice(0,5);
  if(bText){
   ctx.save();
-  const bw=Math.max(size*.32,size*(.14+bText.length*.068));
-  const bh=size*.165;
-  const margin=safeZoneScale<1?size*.18:size*.07;
-  const bx=size-bw-margin;
-  const by=size-bh-margin;
+  const bw=Math.max(minDim*.32,minDim*(.14+bText.length*.068));
+  const bh=minDim*.165;
+  const margin=safeZoneScale<1?minDim*.18:minDim*.07;
+  const bx=w-bw-margin;
+  const by=h-bh-margin;
   ctx.shadowColor="rgba(0,0,0,.45)";
-  ctx.shadowBlur=size*.03;
-  ctx.shadowOffsetY=size*.012;
+  ctx.shadowBlur=minDim*.03;
+  ctx.shadowOffsetY=minDim*.012;
   ctx.fillStyle=settings.badgeColor||"#ff2a5f";
   drawRoundedRectPath(ctx,bx,by,bw,bh,bh*.42);
   ctx.fill();
   ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   ctx.strokeStyle="rgba(255,255,255,.78)";
-  ctx.lineWidth=Math.max(1.2,size*.01);
+  ctx.lineWidth=Math.max(1.2,minDim*.01);
   ctx.stroke();
   ctx.fillStyle="#ffffff";
   ctx.font=`900 ${Math.round(bh*.56)}px Arial,sans-serif`;
   ctx.textAlign="center";
   ctx.textBaseline="middle";
-  ctx.fillText(bText,bx+bw/2,by+bh/2+size*.004,bw*.86);
+  ctx.fillText(bText,bx+bw/2,by+bh/2+minDim*.004,bw*.86);
   ctx.restore();
  }
 
@@ -1282,7 +1424,7 @@ function drawIconToCanvas(canvas,size,settings,options={}){
   ctx.strokeStyle="rgba(255,255,255,.48)";
   ctx.lineWidth=1.5;
   ctx.beginPath();
-  ctx.arc(size/2,size/2,size*.33,0,Math.PI*2);
+  ctx.arc(w/2,h/2,minDim*.33,0,Math.PI*2);
   ctx.stroke();
   ctx.restore();
  }
@@ -1292,7 +1434,7 @@ function drawIconToCanvas(canvas,size,settings,options={}){
 
 function renderIconPreview(){
  updateIconControlsVisibility();
- drawIconToCanvas($("iconCanvas"),192,getSettings(false),{showSafeGuide:true});
+ drawIconToCanvas($("iconCanvas"),192,192,getSettings(false),{showSafeGuide:true});
 }
 
 document.querySelectorAll("[data-iconsrc]").forEach(btn=>{
@@ -1322,6 +1464,133 @@ document.querySelectorAll("[data-badge]").forEach(btn=>{
 });
 
 $("badgeText").addEventListener("input",()=>{renderIconPreview();saveDraft();});
+
+document.querySelectorAll("[data-iconsize]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const [w,h]=btn.dataset.iconsize.split("x").map(Number);
+  iconExportWidth=normalizeDim(w,512);
+  iconExportHeight=normalizeDim(h,512);
+  updateIconExportUI(true);
+  saveDraft();
+ });
+});
+
+$("iconExportWidth").addEventListener("input",()=>{
+ const v=Math.round(Number($("iconExportWidth").value));
+ if(Number.isFinite(v)&&v>=64&&v<=4096){
+  iconExportWidth=v;
+  updateIconExportUI(false);
+  saveDraft();
+ }
+});
+$("iconExportHeight").addEventListener("input",()=>{
+ const v=Math.round(Number($("iconExportHeight").value));
+ if(Number.isFinite(v)&&v>=64&&v<=4096){
+  iconExportHeight=v;
+  updateIconExportUI(false);
+  saveDraft();
+ }
+});
+$("iconExportWidth").addEventListener("blur",()=>{updateIconExportUI(true);saveDraft();});
+$("iconExportHeight").addEventListener("blur",()=>{updateIconExportUI(true);saveDraft();});
+
+$("downloadIconPngBtn").onclick=async()=>{
+ const btn=$("downloadIconPngBtn");
+ btn.disabled=true;
+ try{
+  const w=normalizeDim($("iconExportWidth").value,512);
+  const h=normalizeDim($("iconExportHeight").value,512);
+  iconExportWidth=w;iconExportHeight=h;
+  updateIconExportUI(true);
+  const settings=getSettings();
+  const c=document.createElement("canvas");
+  c.width=w;c.height=h;
+  drawIconToCanvas(c,w,h,settings,{showSafeGuide:false});
+  const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("Ошибка рендера PNG")),"image/png"));
+  c.remove();
+  downloadBlob(blob,`${settings.packageName}-icon-${w}x${h}.png`);
+  toast(`Иконка PNG (${w}×${h}) скачана!`);
+ }catch(err){
+  console.error(err);
+  toast("Не удалось скачать иконку: "+err.message);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+document.querySelectorAll("[data-coversize]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const [w,h]=btn.dataset.coversize.split("x").map(Number);
+  coverExportWidth=normalizeDim(w,800);
+  coverExportHeight=normalizeDim(h,470);
+  updateCoverExportUI(true);
+  saveDraft();
+ });
+});
+
+$("coverExportWidth").addEventListener("input",()=>{
+ const v=Math.round(Number($("coverExportWidth").value));
+ if(Number.isFinite(v)&&v>=64&&v<=4096){
+  coverExportWidth=v;
+  updateCoverExportUI(false);
+  saveDraft();
+ }
+});
+$("coverExportHeight").addEventListener("input",()=>{
+ const v=Math.round(Number($("coverExportHeight").value));
+ if(Number.isFinite(v)&&v>=64&&v<=4096){
+  coverExportHeight=v;
+  updateCoverExportUI(false);
+  saveDraft();
+ }
+});
+$("coverExportWidth").addEventListener("blur",()=>{updateCoverExportUI(true);saveDraft();});
+$("coverExportHeight").addEventListener("blur",()=>{updateCoverExportUI(true);saveDraft();});
+
+$("pickCoverBgBtn").onclick=()=>$("coverBgFile").click();
+$("clearCoverBgBtn").onclick=()=>{
+ coverBgData="";
+ loadCoverBgFromData("");
+ saveDraft();
+ toast("Фон обложки удалён");
+};
+
+$("coverBgFile").addEventListener("change",async e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+ try{
+  const reader=new FileReader();
+  const rawUrl=await new Promise((res,rej)=>{
+   reader.onload=()=>res(reader.result);
+   reader.onerror=()=>rej(new Error("Не удалось прочитать картинку"));
+   reader.readAsDataURL(file);
+  });
+  const tmpImg=await new Promise((res,rej)=>{
+   const im=new Image();
+   im.onload=()=>res(im);
+   im.onerror=()=>rej(new Error("Файл не является изображением"));
+   im.src=rawUrl;
+  });
+  const maxDim=1920;
+  const ratio=Math.min(1,maxDim/Math.max(tmpImg.width,tmpImg.height));
+  const c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(tmpImg.width*ratio));
+  c.height=Math.max(1,Math.round(tmpImg.height*ratio));
+  c.getContext("2d").drawImage(tmpImg,0,0,c.width,c.height);
+  coverBgData=c.toDataURL("image/jpeg",0.9);
+  c.remove();
+  loadedCoverBgImg=tmpImg;
+  $("clearCoverBgBtn").style.display="inline-flex";
+  $("coverBgStatus").textContent=`✓ Загружен фон: ${file.name} (${tmpImg.width}×${tmpImg.height}, object-fit: cover)`;
+  saveDraft();
+  toast("Фон обложки загружен");
+ }catch(err){
+  console.error(err);
+  toast(err.message);
+ }finally{
+  e.target.value="";
+ }
+});
 
 $("pickIconImageBtn").onclick=()=>$("iconImageFile").click();
 $("resetImagePosBtn").onclick=()=>{
@@ -1376,17 +1645,17 @@ $("iconImageFile").addEventListener("change",async e=>{
    im.onerror=()=>rej(new Error("Файл не является изображением"));
    im.src=rawUrl;
   });
-  const maxDim=512;
-  const ratio=Math.min(1,maxDim/Math.max(tmpImg.width,tmpImg.height));
+  const maxStorageDim=512;
+  const ratio=Math.min(1,maxStorageDim/Math.max(tmpImg.width,tmpImg.height));
   const c=document.createElement("canvas");
   c.width=Math.max(1,Math.round(tmpImg.width*ratio));
   c.height=Math.max(1,Math.round(tmpImg.height*ratio));
   c.getContext("2d").drawImage(tmpImg,0,0,c.width,c.height);
   iconImageData=c.toDataURL("image/png");
   c.remove();
-  loadIconImageFromData(iconImageData);
+  loadedIconImg=tmpImg;
   iconSource="image";
-  $("iconImageStatus").textContent="✓ Загружено: "+file.name;
+  $("iconImageStatus").textContent=`✓ Загружено: ${file.name} (${tmpImg.width}×${tmpImg.height})`;
   renderIconPreview();
   saveDraft();
   toast("Иконка из галереи загружена");
@@ -1448,6 +1717,10 @@ function getSettings(normalizePackage=true){
   iconZoom,
   iconOffsetX,
   iconOffsetY,
+  iconExportWidth:normalizeDim(iconExportWidth,512),
+  iconExportHeight:normalizeDim(iconExportHeight,512),
+  coverExportWidth:normalizeDim(coverExportWidth,800),
+  coverExportHeight:normalizeDim(coverExportHeight,470),
   bgMode,
   gradAngle,
   gradColor1:normalizeHex($("gradHex1").value)||$("gradColor1").value,
@@ -1487,7 +1760,7 @@ function createPngIcon(size,settings){
    canvas=document.createElement("canvas");
    canvas.width=size;
    canvas.height=size;
-   drawIconToCanvas(canvas,size,settings,{showSafeGuide:false});
+   drawIconToCanvas(canvas,size,size,settings,{showSafeGuide:false});
    canvas.toBlob(blob=>{
     canvas.remove();
     if(!blob){reject(new Error("Не удалось создать PNG"));return;}
@@ -1503,7 +1776,12 @@ function createPngIcon(size,settings){
 async function generateYandexCover(){
  try{
   const settings=getSettings();
-  const w=800,h=470;
+  const w=normalizeDim($("coverExportWidth").value,800);
+  const h=normalizeDim($("coverExportHeight").value,470);
+  coverExportWidth=w;
+  coverExportHeight=h;
+  updateCoverExportUI(true);
+
   const c=document.createElement("canvas");
   c.width=w;c.height=h;
   const ctx=c.getContext("2d");
@@ -1511,75 +1789,173 @@ async function generateYandexCover(){
   const cA=settings.gradColor1||"#1769ed";
   const cB=settings.bgMode==="gradient"?(settings.gradColor2||settings.accent):settings.accent;
 
-  const bg=ctx.createLinearGradient(0,0,w,h);
-  bg.addColorStop(0,"#0b101b");
-  bg.addColorStop(.5,cA);
-  bg.addColorStop(1,"#090c14");
-  ctx.fillStyle=bg;
-  ctx.fillRect(0,0,w,h);
+  if(loadedCoverBgImg){
+   const img=loadedCoverBgImg;
+   const bgScale=Math.max(w/img.width,h/img.height);
+   const bw=img.width*bgScale;
+   const bh=img.height*bgScale;
+   ctx.drawImage(img,(w-bw)/2,(h-bh)/2,bw,bh);
 
-  ctx.save();
-  ctx.strokeStyle="rgba(255,255,255,.06)";
-  ctx.lineWidth=1;
-  ctx.beginPath();
-  for(let x=0;x<w;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,h);}
-  for(let y=0;y<h;y+=40){ctx.moveTo(0,y);ctx.lineTo(w,y);}
-  ctx.stroke();
+   const scrim=ctx.createLinearGradient(0,0,0,h);
+   scrim.addColorStop(0,"rgba(8,11,19,.52)");
+   scrim.addColorStop(.55,"rgba(8,11,19,.62)");
+   scrim.addColorStop(1,"rgba(8,11,19,.82)");
+   ctx.fillStyle=scrim;
+   ctx.fillRect(0,0,w,h);
+  }else{
+   const bg=ctx.createLinearGradient(0,0,w,h);
+   bg.addColorStop(0,"#0b101b");
+   bg.addColorStop(.5,cA);
+   bg.addColorStop(1,"#090c14");
+   ctx.fillStyle=bg;
+   ctx.fillRect(0,0,w,h);
 
-  const glow=ctx.createRadialGradient(220,h/2,20,220,h/2,280);
-  glow.addColorStop(0,cB+"88");
-  glow.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.fillStyle=glow;
-  ctx.fillRect(0,0,w,h);
-  ctx.restore();
+   ctx.save();
+   const gridStep=Math.max(24,Math.round(Math.min(w,h)/12));
+   ctx.strokeStyle="rgba(255,255,255,.06)";
+   ctx.lineWidth=Math.max(1,Math.min(w,h)*.002);
+   ctx.beginPath();
+   for(let x=0;x<w;x+=gridStep){ctx.moveTo(x,0);ctx.lineTo(x,h);}
+   for(let y=0;y<h;y+=gridStep){ctx.moveTo(0,y);ctx.lineTo(w,y);}
+   ctx.stroke();
 
-  const iconCanvas=document.createElement("canvas");
-  iconCanvas.width=240;iconCanvas.height=240;
-  drawIconToCanvas(iconCanvas,240,settings,{forceOpaque:false,showSafeGuide:false});
-  ctx.save();
-  ctx.shadowColor="rgba(0,0,0,.55)";
-  ctx.shadowBlur=28;
-  ctx.shadowOffsetY=12;
-  ctx.drawImage(iconCanvas,72,(h-240)/2);
-  ctx.restore();
-  iconCanvas.remove();
+   const glowX=w>=h*1.1?w*.28:w*.5;
+   const glowY=w>=h*1.1?h*.5:h*.34;
+   const glowR=Math.max(w,h)*.42;
+   const glow=ctx.createRadialGradient(glowX,glowY,glowR*.07,glowX,glowY,glowR);
+   glow.addColorStop(0,cB+"88");
+   glow.addColorStop(1,"rgba(0,0,0,0)");
+   ctx.fillStyle=glow;
+   ctx.fillRect(0,0,w,h);
+   ctx.restore();
+  }
 
-  const textX=350;
-  ctx.fillStyle="rgba(255,255,255,.15)";
-  drawRoundedRectPath(ctx,textX,128,158,32,16);
-  ctx.fill();
-  ctx.fillStyle="#ffe28a";
-  ctx.font="900 14px Arial,sans-serif";
-  ctx.textBaseline="middle";
-  ctx.fillText(settings.projectType==="game"?"ARCADE · HTML5":"WEB APP · PWA",textX+18,144);
+  const isLandscape=w>=h*1.15;
+  const tagText=settings.projectType==="game"?"ARCADE · HTML5":"WEB APP · PWA";
+  const titleText=settings.name.slice(0,22);
+  const subText=(settings.seoDescription||"Играй прямо сейчас во весь экран!").slice(0,48);
 
-  ctx.fillStyle="#ffffff";
-  ctx.font="900 48px Arial,sans-serif";
-  ctx.shadowColor="rgba(0,0,0,.55)";
-  ctx.shadowBlur=12;
-  ctx.fillText(settings.name.slice(0,22),textX,215,410);
-  ctx.shadowBlur=0;
+  if(isLandscape){
+   const u=Math.min(w/800,h/470);
+   const iconSize=Math.round(236*u);
+   const padX=Math.max(w*.07,(w-(iconSize+44*u+390*u))/2);
+   const iconX=padX;
+   const iconY=(h-iconSize)/2;
 
-  ctx.fillStyle="#cbd8ec";
-  ctx.font="700 18px Arial,sans-serif";
-  const sub=(settings.seoDescription||"Играй прямо сейчас во весь экран!").slice(0,46);
-  ctx.fillText(sub,textX,268,410);
+   const iconCanvas=document.createElement("canvas");
+   iconCanvas.width=iconSize;iconCanvas.height=iconSize;
+   drawIconToCanvas(iconCanvas,iconSize,iconSize,settings,{forceOpaque:false,showSafeGuide:false});
+   ctx.save();
+   ctx.shadowColor="rgba(0,0,0,.55)";
+   ctx.shadowBlur=28*u;
+   ctx.shadowOffsetY=12*u;
+   ctx.drawImage(iconCanvas,iconX,iconY);
+   ctx.restore();
+   iconCanvas.remove();
 
-  const btnGrad=ctx.createLinearGradient(textX,310,textX+210,360);
-  btnGrad.addColorStop(0,"#ffc85b");
-  btnGrad.addColorStop(1,"#ff9a3d");
-  ctx.fillStyle=btnGrad;
-  drawRoundedRectPath(ctx,textX,312,210,50,14);
-  ctx.fill();
-  ctx.fillStyle="#1d1204";
-  ctx.font="900 18px Arial,sans-serif";
-  ctx.fillText("▶  ЗАПУСТИТЬ",textX+36,338);
+   const textX=iconX+iconSize+40*u;
+   const maxTextW=Math.max(120,w-textX-w*.06);
+   const blockTop=h/2-108*u;
+
+   const tagW=Math.min(maxTextW,162*u);
+   const tagH=32*u;
+   ctx.fillStyle="rgba(255,255,255,.16)";
+   drawRoundedRectPath(ctx,textX,blockTop,tagW,tagH,16*u);
+   ctx.fill();
+   ctx.fillStyle="#ffe28a";
+   ctx.font=`900 ${Math.round(14*u)}px Arial,sans-serif`;
+   ctx.textAlign="left";
+   ctx.textBaseline="middle";
+   ctx.fillText(tagText,textX+16*u,blockTop+tagH/2,tagW-28*u);
+
+   ctx.fillStyle="#ffffff";
+   ctx.font=`900 ${Math.round(48*u)}px Arial,sans-serif`;
+   ctx.shadowColor="rgba(0,0,0,.55)";
+   ctx.shadowBlur=12*u;
+   ctx.fillText(titleText,textX,blockTop+86*u,maxTextW);
+   ctx.shadowBlur=0;
+
+   ctx.fillStyle="#cbd8ec";
+   ctx.font=`700 ${Math.round(18*u)}px Arial,sans-serif`;
+   ctx.fillText(subText,textX,blockTop+138*u,maxTextW);
+
+   const btnW=Math.min(maxTextW,216*u);
+   const btnH=50*u;
+   const btnY=blockTop+178*u;
+   const btnGrad=ctx.createLinearGradient(textX,btnY,textX+btnW,btnY+btnH);
+   btnGrad.addColorStop(0,"#ffc85b");
+   btnGrad.addColorStop(1,"#ff9a3d");
+   ctx.fillStyle=btnGrad;
+   drawRoundedRectPath(ctx,textX,btnY,btnW,btnH,14*u);
+   ctx.fill();
+   ctx.fillStyle="#1d1204";
+   ctx.font=`900 ${Math.round(18*u)}px Arial,sans-serif`;
+   ctx.textAlign="center";
+   ctx.fillText("▶  ЗАПУСТИТЬ",textX+btnW/2,btnY+btnH/2,btnW*.88);
+  }else{
+   const minDim=Math.min(w,h);
+   const u=minDim/600;
+   const iconSize=Math.round(Math.min(w*.44,h*.32));
+   const stackH=iconSize+220*u;
+   const startY=Math.max(h*.09,(h-stackH)/2);
+
+   const iconCanvas=document.createElement("canvas");
+   iconCanvas.width=iconSize;iconCanvas.height=iconSize;
+   drawIconToCanvas(iconCanvas,iconSize,iconSize,settings,{forceOpaque:false,showSafeGuide:false});
+   ctx.save();
+   ctx.shadowColor="rgba(0,0,0,.55)";
+   ctx.shadowBlur=28*u;
+   ctx.shadowOffsetY=12*u;
+   ctx.drawImage(iconCanvas,(w-iconSize)/2,startY);
+   ctx.restore();
+   iconCanvas.remove();
+
+   const maxTextW=w*.86;
+   let curY=startY+iconSize+28*u;
+   const tagW=Math.min(maxTextW,180*u);
+   const tagH=32*u;
+   ctx.fillStyle="rgba(255,255,255,.16)";
+   drawRoundedRectPath(ctx,(w-tagW)/2,curY,tagW,tagH,16*u);
+   ctx.fill();
+   ctx.fillStyle="#ffe28a";
+   ctx.font=`900 ${Math.round(14*u)}px Arial,sans-serif`;
+   ctx.textAlign="center";
+   ctx.textBaseline="middle";
+   ctx.fillText(tagText,w/2,curY+tagH/2,tagW*.86);
+
+   curY+=tagH+44*u;
+   ctx.fillStyle="#ffffff";
+   ctx.font=`900 ${Math.round(46*u)}px Arial,sans-serif`;
+   ctx.shadowColor="rgba(0,0,0,.55)";
+   ctx.shadowBlur=12*u;
+   ctx.fillText(titleText,w/2,curY,maxTextW);
+   ctx.shadowBlur=0;
+
+   curY+=44*u;
+   ctx.fillStyle="#cbd8ec";
+   ctx.font=`700 ${Math.round(18*u)}px Arial,sans-serif`;
+   ctx.fillText(subText,w/2,curY,maxTextW);
+
+   curY+=34*u;
+   const btnW=Math.min(maxTextW,240*u);
+   const btnH=52*u;
+   const btnX=(w-btnW)/2;
+   const btnGrad=ctx.createLinearGradient(btnX,curY,btnX+btnW,curY+btnH);
+   btnGrad.addColorStop(0,"#ffc85b");
+   btnGrad.addColorStop(1,"#ff9a3d");
+   ctx.fillStyle=btnGrad;
+   drawRoundedRectPath(ctx,btnX,curY,btnW,btnH,14*u);
+   ctx.fill();
+   ctx.fillStyle="#1d1204";
+   ctx.font=`900 ${Math.round(18*u)}px Arial,sans-serif`;
+   ctx.fillText("▶  ЗАПУСТИТЬ",w/2,curY+btnH/2,btnW*.88);
+  }
 
   const blob=await new Promise(res=>c.toBlob(res,"image/png"));
   c.remove();
   if(!blob)throw new Error("Ошибка генерации обложки");
-  downloadBlob(blob,settings.packageName+"-yandex-800x470.png");
-  toast("Обложка 800×470 скачана!");
+  downloadBlob(blob,`${settings.packageName}-cover-${w}x${h}.png`);
+  toast(`Обложка PNG (${w}×${h}) скачана!`);
  }catch(err){
   console.error(err);
   toast("Не удалось создать обложку: "+err.message);
@@ -2271,6 +2647,10 @@ function saveCurrentProject(code,settings){
   iconZoom:settings.iconZoom,
   iconOffsetX:settings.iconOffsetX,
   iconOffsetY:settings.iconOffsetY,
+  iconExportWidth:settings.iconExportWidth,
+  iconExportHeight:settings.iconExportHeight,
+  coverExportWidth:settings.coverExportWidth,
+  coverExportHeight:settings.coverExportHeight,
   bgMode:settings.bgMode,
   gradAngle:settings.gradAngle,
   gradColor1:settings.gradColor1,
@@ -2421,6 +2801,10 @@ function loadProject(id){
   iconZoom=Number.isFinite(Number(p.iconZoom))?Number(p.iconZoom):100;
   iconOffsetX=Number.isFinite(Number(p.iconOffsetX))?Number(p.iconOffsetX):0;
   iconOffsetY=Number.isFinite(Number(p.iconOffsetY))?Number(p.iconOffsetY):0;
+  iconExportWidth=normalizeDim(p.iconExportWidth,512);
+  iconExportHeight=normalizeDim(p.iconExportHeight,512);
+  coverExportWidth=normalizeDim(p.coverExportWidth,800);
+  coverExportHeight=normalizeDim(p.coverExportHeight,470);
   iconFrame=["none","neon-double","metallic","gold","rounded"].includes(p.iconFrame)?p.iconFrame:"none";
 
   const fCol=normalizeHex(p.frameColor)||"#00f5d4";
@@ -2444,6 +2828,8 @@ function loadProject(id){
   renderPalette();
   updateProjectTypeUI();
   updatePlatformsUI();
+  updateIconExportUI(true);
+  updateCoverExportUI(true);
   renderIconPreview();
   updateEditorInfo();
   detectSourceMetadata($("sourceCode").value);
@@ -2799,6 +3185,7 @@ function initializeApp(){
  recentColors=readRecentColors();
  try{restoreDraft();}catch(e){console.error("Ошибка восстановления черновика",e);}
  try{loadIconImageFromData(iconImageData);}catch(_){}
+ try{loadCoverBgFromData(coverBgData);}catch(_){}
  try{
   renderThemePresets();
   renderRecentColors();
@@ -2807,6 +3194,8 @@ function initializeApp(){
  try{
   updateProjectTypeUI();
   updatePlatformsUI();
+  updateIconExportUI(true);
+  updateCoverExportUI(true);
   renderIconPreview();
   updateEditorInfo();
   detectSourceMetadata($("sourceCode").value);
