@@ -59,11 +59,15 @@ textarea{height:290px;resize:vertical;font-family:monospace;font-size:12px;line-
 .seg-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .seg-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .seg-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media(min-width:460px){.platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pill-btn{padding:10px 6px;border:1px solid #333c50;background:#111621;color:#b8c2d6;border-radius:11px;font-size:11px;font-weight:700;text-align:center;line-height:1.35}
 .pill-btn.selected{border-color:#648aff;background:#233357;color:#fff;box-shadow:0 0 0 1px #648aff55}
-.pill-btn.store-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px}
+.pill-btn.store-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px;min-width:0;overflow-wrap:anywhere}
 .pill-btn.store-btn small{font-size:9px;color:#8c98b0;font-weight:400}
 .pill-btn.store-btn.selected small{color:#b7ceff}
+.gd-box{display:none;margin-top:10px;padding:10px 11px;background:#121824;border:1px solid #364566;border-radius:11px}
+.gd-box.show{display:block}
 
 .export-box{background:#121824;border:1px solid #2b354a;border-radius:12px;padding:12px;margin-top:8px}
 .export-box-title{font-size:12px;font-weight:800;color:#dbe6ff;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -202,12 +206,21 @@ input[type=range]{padding:0;accent-color:#648aff}
 
   <div class="divider"></div>
   <label class="label">Целевые площадки (можно выбрать несколько)</label>
-  <div class="seg-3" id="platformGroup">
+  <div class="platform-grid" id="platformGroup">
    <button type="button" class="pill-btn store-btn" data-platform="yandex"><span>🟡 Яндекс Игры</span><small>/sdk.js + ./</small></button>
-   <button type="button" class="pill-btn store-btn" data-platform="rustore"><span>🔵 RuStore</span><small>Без альфа + TWA</small></button>
+   <button type="button" class="pill-btn store-btn" data-platform="rustore"><span>🔵 RuStore / AppGallery</span><small>Без альфа + TWA</small></button>
    <button type="button" class="pill-btn store-btn" data-platform="googleplay"><span>🟢 Google Play</span><small>66% + assetlinks</small></button>
+   <button type="button" class="pill-btn store-btn" data-platform="vk"><span>🔷 VK Games</span><small>vk-bridge + init</small></button>
+   <button type="button" class="pill-btn store-btn" data-platform="crazygames"><span>🟣 CrazyGames</span><small>sdk-v3 + init</small></button>
+   <button type="button" class="pill-btn store-btn" data-platform="poki"><span>🟠 Poki</span><small>poki-sdk + init</small></button>
+   <button type="button" class="pill-btn store-btn" data-platform="gamedistribution"><span>🔴 GameDistribution</span><small>gd-sdk + gameId</small></button>
   </div>
-  <div class="hint" id="platformHint">Выбери площадки для автоматической подготовки манифеста, иконок и системных файлов.</div>
+  <div class="gd-box" id="gdGameIdWrap">
+   <label class="label" for="gdGameId">GameDistribution Game ID</label>
+   <input id="gdGameId" placeholder="Например: 3f2a1b4c5d6e7f8090a1b2c3d4e5f678">
+   <div class="hint">ID игры из кабинета GameDistribution. Встраивается в официальный загрузчик <code>html5.api.gamedistribution.com/main.min.js</code>.</div>
+  </div>
+  <div class="hint" id="platformHint">Площадки не выбраны — будет собран чистый автономный HTML5/PWA-архив (itch.io, GameJolt, Newgrounds, свой хостинг).</div>
   <button type="button" class="btn gold" id="yandexCoverBtn" style="display:none;margin-top:10px">🖼 Скачать обложку Яндекс Игр (800×470)</button>
  </div>
 
@@ -486,7 +499,7 @@ input[type=range]{padding:0;accent-color:#648aff}
 
  <div class="card">
   <h2>03. Финальная сборка</h2>
-  <div class="hint" id="buildSummaryHint">Студия упакует безопасный изолированный код, манифест, умный Service Worker и PNG-иконки.</div>
+  <div class="hint" id="buildSummaryHint">Чистый автономный HTML5/PWA-пакет (itch.io, GameJolt, Newgrounds, свой хостинг): manifest, умный Service Worker и PNG-иконки.</div>
   <button type="button" class="btn primary" id="zipBtn">📦 Скачать готовый PWA-пакет (.zip)</button>
   <div class="status" id="zipStatus"></div>
   <div class="row" style="margin-top:10px">
@@ -598,7 +611,8 @@ const COLORS=[
 ];
 
 let projectType="app";
-let platforms={yandex:false,rustore:false,googleplay:false};
+let platforms={yandex:false,rustore:false,googleplay:false,vk:false,crazygames:false,poki:false,gamedistribution:false};
+let gdGameId="";
 let iconSource="symbol";
 let iconImageData="";
 let loadedIconImg=null;
@@ -868,6 +882,7 @@ function saveDraft(){
    orientation:$("orientation").value,
    projectType,
    platforms,
+   gdGameId:$("gdGameId").value,
    iconSource,
    iconImageData,
    iconZoom,
@@ -960,9 +975,14 @@ function restoreDraft(){
    platforms={
     yandex:Boolean(d.platforms.yandex),
     rustore:Boolean(d.platforms.rustore),
-    googleplay:Boolean(d.platforms.googleplay)
+    googleplay:Boolean(d.platforms.googleplay),
+    vk:Boolean(d.platforms.vk),
+    crazygames:Boolean(d.platforms.crazygames),
+    poki:Boolean(d.platforms.poki),
+    gamedistribution:Boolean(d.platforms.gamedistribution)
    };
   }
+  if(typeof d.gdGameId==="string"){gdGameId=d.gdGameId;$("gdGameId").value=d.gdGameId;}
   if(["symbol","image"].includes(d.iconSource))iconSource=d.iconSource;
   if(typeof d.iconImageData==="string")iconImageData=d.iconImageData;
   if(Number.isFinite(Number(d.iconZoom)))iconZoom=clamp(Number(d.iconZoom),50,200);
@@ -1105,15 +1125,24 @@ function updatePlatformsUI(){
   btn.classList.toggle("selected",Boolean(platforms[btn.dataset.platform]));
  });
  $("yandexCoverBtn").style.display=platforms.yandex?"flex":"none";
+ $("gdGameIdWrap").classList.toggle("show",Boolean(platforms.gamedistribution));
 
  const active=[];
  if(platforms.yandex)active.push("Яндекс Игры (/sdk.js, ./, ПКМ-блок)");
- if(platforms.rustore)active.push("RuStore (непрозрачные PNG + TWA)");
+ if(platforms.rustore)active.push("RuStore / AppGallery (непрозрачные PNG + TWA)");
  if(platforms.googleplay)active.push("Google Play (Safe Zone 66% + assetlinks.json)");
+ if(platforms.vk)active.push("VK Games (vk-bridge + showPlatformAd)");
+ if(platforms.crazygames)active.push("CrazyGames (sdk-v3 + init)");
+ if(platforms.poki)active.push("Poki (poki-sdk + init)");
+ if(platforms.gamedistribution)active.push("GameDistribution (gd-sdk"+(gdGameId.trim()?": "+gdGameId.trim():"")+")");
 
  $("platformHint").textContent=active.length
   ?"Активно: "+active.join(" · ")
-  :"Выбери одну или несколько площадок для автоматической упаковки.";
+  :"Площадки не выбраны — будет собран чистый автономный HTML5/PWA-архив (itch.io, GameJolt, Newgrounds, свой хостинг).";
+
+ $("buildSummaryHint").textContent=active.length
+  ?"Сборка включит: "+active.join(", ")+" + безопасный manifest, Service Worker и PNG-иконки."
+  :"Чистый автономный HTML5/PWA-пакет (itch.io, GameJolt, Newgrounds, свой хостинг): manifest, умный Service Worker и PNG-иконки.";
 
  $("iconModeBadge").textContent=platforms.googleplay?"66% Safe Zone":platforms.rustore?"Opaque PNG":"2D/PNG";
  renderIconPreview();
@@ -1134,6 +1163,12 @@ document.querySelectorAll("[data-platform]").forEach(btn=>{
   updatePlatformsUI();
   saveDraft();
  });
+});
+
+$("gdGameId").addEventListener("input",()=>{
+ gdGameId=$("gdGameId").value;
+ updatePlatformsUI();
+ saveDraft();
 });
 
 $("appName").addEventListener("input",()=>{
@@ -1712,6 +1747,7 @@ function getSettings(normalizePackage=true){
   orientation:$("orientation").value,
   projectType,
   platforms:{...platforms},
+  gdGameId:$("gdGameId").value.trim(),
   iconSource,
   iconImageData,
   iconZoom,
@@ -2006,6 +2042,99 @@ table{max-width:100%}
 function makeIsolatedBodyScript(settings){
  const blocks=[];
 
+ if(settings.platforms.vk){
+  blocks.push(`
+try{
+ var _vkInited=false;
+ function _initVkBridge(){
+  try{
+   if(!_vkInited&&window.vkBridge&&typeof window.vkBridge.send==="function"){
+    _vkInited=true;
+    window.vkBridge.send("VKWebAppInit").catch(function(){});
+   }
+  }catch(e){}
+ }
+ _initVkBridge();
+ window.addEventListener("load",_initVkBridge,{once:true});
+ window.showPlatformAd=function(type){
+  try{
+   var fmt=(type==="reward"||type==="rewarded")?"reward":"interstitial";
+   if(window.vkBridge&&typeof window.vkBridge.send==="function"){
+    return window.vkBridge.send("VKWebAppShowNativeAds",{ad_format:fmt}).catch(function(){return null;});
+   }
+  }catch(e){}
+  return Promise.resolve(null);
+ };
+}catch(e){}
+`);
+ }
+
+ if(settings.platforms.crazygames){
+  blocks.push(`
+try{
+ var _cgInited=false;
+ function _initCrazyGames(){
+  try{
+   if(!_cgInited&&window.CrazyGames&&window.CrazyGames.SDK&&typeof window.CrazyGames.SDK.init==="function"){
+    _cgInited=true;
+    Promise.resolve(window.CrazyGames?.SDK?.init?.()).catch(function(){});
+   }
+  }catch(e){}
+ }
+ _initCrazyGames();
+ window.addEventListener("load",_initCrazyGames,{once:true});
+}catch(e){}
+`);
+ }
+
+ if(settings.platforms.poki){
+  blocks.push(`
+try{
+ var _pokiInited=false;
+ function _initPoki(){
+  try{
+   if(!_pokiInited&&window.PokiSDK&&typeof window.PokiSDK.init==="function"){
+    _pokiInited=true;
+    Promise.resolve(window.PokiSDK?.init?.()).catch(function(){});
+   }
+  }catch(e){}
+ }
+ _initPoki();
+ window.addEventListener("load",_initPoki,{once:true});
+}catch(e){}
+`);
+ }
+
+ if(settings.platforms.gamedistribution){
+  const gid=JSON.stringify(settings.gdGameId||"");
+  blocks.push(`
+try{
+ window["GD_OPTIONS"]={
+  gameId:${gid},
+  onEvent:function(event){
+   try{
+    if(event&&event.name==="SDK_GAME_PAUSE"){window.dispatchEvent(new CustomEvent("gd-pause"));}
+    else if(event&&event.name==="SDK_GAME_START"){window.dispatchEvent(new CustomEvent("gd-resume"));}
+   }catch(e){}
+  }
+ };
+ (function(d,s,id){
+  try{
+   var js,fjs=d.getElementsByTagName(s)[0];
+   if(d.getElementById(id))return;
+   js=d.createElement(s);
+   js.id=id;
+   js.setAttribute("data-pwa-studio","true");
+   js.src="https://html5.api.gamedistribution.com/main.min.js";
+   js.onerror=function(){};
+   if(fjs&&fjs.parentNode)fjs.parentNode.insertBefore(js,fjs);
+   else if(d.head)d.head.appendChild(js);
+  }catch(e){}
+ })(document,"script","gamedistribution-jssdk");
+}catch(e){}
+`);
+ }
+
  if(settings.projectType==="game"){
   blocks.push(`
 try{
@@ -2171,10 +2300,10 @@ function serializeHTMLDocument(doc){
 
 function removeOldStudioElements(doc){
  doc.querySelectorAll('[data-pwa-app-maker-generated="true"],[data-pwa-studio="true"]').forEach(el=>el.remove());
- doc.querySelectorAll("#pwa-app-maker-service-worker,#pwa-studio-service-worker,#pwa-studio-runtime,#pwa-app-maker-wrapper").forEach(el=>el.remove());
+ doc.querySelectorAll("#pwa-app-maker-service-worker,#pwa-studio-service-worker,#pwa-studio-runtime,#pwa-app-maker-wrapper,#gamedistribution-jssdk").forEach(el=>el.remove());
  doc.querySelectorAll('link[rel="manifest"],link[rel="icon"],link[rel="apple-touch-icon"]').forEach(el=>el.remove());
  doc.querySelectorAll('meta[name="theme-color"],meta[name="mobile-web-app-capable"],meta[name="apple-mobile-web-app-capable"],meta[name="apple-mobile-web-app-status-bar-style"],meta[name="apple-mobile-web-app-title"],meta[name="application-name"],meta[name="msapplication-tap-highlight"],meta[name="description"],meta[name="keywords"],meta[property^="og:"],meta[name^="twitter:"]').forEach(el=>el.remove());
- doc.querySelectorAll('script[src="/sdk.js"]').forEach(el=>el.remove());
+ doc.querySelectorAll('script[src="/sdk.js"],script[src*="vkontakte/vk-bridge"],script[src*="sdk.crazygames.com/crazygames-sdk-v3.js"],script[src*="game-cdn.poki.com/scripts/v2/poki-sdk.js"],script[src*="html5.api.gamedistribution.com"]').forEach(el=>el.remove());
 }
 
 function buildHtml(settings){
@@ -2242,6 +2371,24 @@ function buildHtml(settings){
    sdk.src="/sdk.js";
    sdk.dataset.pwaStudio="true";
    doc.head.appendChild(sdk);
+  }
+  if(settings.platforms.vk){
+   const vkSdk=doc.createElement("script");
+   vkSdk.src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js";
+   vkSdk.dataset.pwaStudio="true";
+   doc.head.appendChild(vkSdk);
+  }
+  if(settings.platforms.crazygames){
+   const cgSdk=doc.createElement("script");
+   cgSdk.src="https://sdk.crazygames.com/crazygames-sdk-v3.js";
+   cgSdk.dataset.pwaStudio="true";
+   doc.head.appendChild(cgSdk);
+  }
+  if(settings.platforms.poki){
+   const pokiSdk=doc.createElement("script");
+   pokiSdk.src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js";
+   pokiSdk.dataset.pwaStudio="true";
+   doc.head.appendChild(pokiSdk);
   }
 
   const style=doc.createElement("style");
@@ -2642,6 +2789,7 @@ function saveCurrentProject(code,settings){
   code,
   projectType:settings.projectType,
   platforms:settings.platforms,
+  gdGameId:settings.gdGameId,
   iconSource:settings.iconSource,
   iconImageData:settings.iconImageData,
   iconZoom:settings.iconZoom,
@@ -2794,8 +2942,18 @@ function loadProject(id){
   selectedShape=["square","squircle","circle","sharp"].includes(p.shape)?p.shape:"square";
   projectType=["game","app"].includes(p.projectType)?p.projectType:"app";
   platforms=p.platforms&&typeof p.platforms==="object"
-   ?{yandex:Boolean(p.platforms.yandex),rustore:Boolean(p.platforms.rustore),googleplay:Boolean(p.platforms.googleplay)}
-   :{yandex:false,rustore:false,googleplay:false};
+   ?{
+     yandex:Boolean(p.platforms.yandex),
+     rustore:Boolean(p.platforms.rustore),
+     googleplay:Boolean(p.platforms.googleplay),
+     vk:Boolean(p.platforms.vk),
+     crazygames:Boolean(p.platforms.crazygames),
+     poki:Boolean(p.platforms.poki),
+     gamedistribution:Boolean(p.platforms.gamedistribution)
+    }
+   :{yandex:false,rustore:false,googleplay:false,vk:false,crazygames:false,poki:false,gamedistribution:false};
+  gdGameId=typeof p.gdGameId==="string"?p.gdGameId:"";
+  $("gdGameId").value=gdGameId;
   iconSource=["symbol","image"].includes(p.iconSource)?p.iconSource:"symbol";
   iconImageData=typeof p.iconImageData==="string"?p.iconImageData:"";
   iconZoom=Number.isFinite(Number(p.iconZoom))?Number(p.iconZoom):100;
